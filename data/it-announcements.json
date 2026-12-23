@@ -13,7 +13,7 @@
       "code": [
         "{",
         "  \"type\": \"maintenance\",",
-        "  \"date\": \"2025-08-05\",",
+        "  \"date\": \"2027-01-05\",",
         "  \"title\": \"New Firewall Installation\",",
         "  \"content\": \"We will be installing a new firewall on Tuesday. No major downtime is expected.\"",
         "},"
@@ -23,40 +23,34 @@
 
   "announcements": [
     {
-      "type": "maintenance",
-      "date": "2025-12-10",
-      "title": "FileZilla Server Update (DDN)",
-      "content": "We will be applying critical security patches to the FileZilla server in Dehradun tonight at 10 PM. A brief disconnection of 5-10 minutes is expected."
-    },
-    {
-      "type": "maintenance",
-      "date": "2025-07-28",
-      "title": "Planned Internet Upgrade (Noida)",
-      "content": "Our Internet Service Provider will be performing an upgrade on Monday in the Noida office. Expect brief disconnections between 9 AM and 10 AM."
-    },
-    {
       "type": "alert",
-      "date": "2025-07-24",
-      "title": "Phishing Alert",
-      "content": "A new phishing email is circulating. It claims to be from 'HR Department' about salary slips. Please do NOT click any links and report it to IT immediately."
+      "date": "2026-12-18",
+      "title": "Anti-Phishing & USB Port Security",
+      "content": "Do not click suspicious links claiming urgent HR/salary action or connect personal USB drives. Forward phishing emails to IT immediately and unplug LAN if malware is suspected."
+    },
+    {
+      "type": "info",
+      "date": "2026-12-14",
+      "title": "In-House Server Storage Reminder",
+      "content": "Save all official project files strictly on the Company In-House Server. Files stored on Desktop or C: drive are NOT backed up and cannot be recovered after hardware failure."
+    },
+    {
+      "type": "info",
+      "date": "2026-12-10",
+      "title": "Password Policy: 10+ Chars / 90 Days",
+      "content": "All workstations require a minimum 10-character complex password (Uppercase, Lowercase, Number & Symbol) rotated every 90 days (last 10 blocked). 5 wrong attempts lock account for 15 minutes."
     },
     {
       "type": "maintenance",
-      "date": "2025-07-22",
-      "title": "Saturday Maintenance",
-      "content": "This Saturday, from 2 PM to 4 PM, the main server will be under maintenance. SAP and file storage will be unavailable during this time."
+      "date": "2026-12-05",
+      "title": "Year-End Backup & FileZilla Patching",
+      "content": "Scheduled security updates for the FileZilla server (DDN) and main backup storage are performed during off-shift maintenance windows with minimal disruption."
     },
     {
       "type": "info",
-      "date": "2025-07-20",
-      "title": "New Antivirus Rollout",
-      "content": "Starting next week, we will be upgrading all systems to the new Sophos Antivirus. No action is required from your side."
-    },
-    {
-      "type": "info",
-      "date": "2025-07-18",
-      "title": "Updated Password Policy",
-      "content": "As part of our continuous security improvement, the mandatory password length has been increased to 12 characters. Please update your password at the next prompt."
+      "date": "2026-11-28",
+      "title": "PBL Connect v2.1 Intranet Upgrade",
+      "content": "Use Ctrl+K anywhere on PBL Connect to instantly search modules, employees, notices, and holidays. Raise IT tickets with your exact Asset ID (e.g., NOD-PRD-012) for faster dispatch."
     }
   ]
 }
