@@ -2,722 +2,806 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Suggestion Box - PBL Connect</title>
-    
-    <link rel="icon" href="assets/images/pbl-logo.png" type="image/png"> 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Global Config & Styles -->
-    <script src="config.js"></script>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Digital Suggestion Box | PBL Connect (Noida HQ)</title>
+    <link rel="icon" type="image/png" href="assets/images/pbl-logo.png">
 
-    <!-- Libraries -->
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="config.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
 
     <style>
-        /* =========================================
-           CORE STYLES
-           ========================================= */
         :root {
-            --theme-primary: #3191d1;
-            --bad-color: #e74c3c;
-            --good-color: #2ecc71;
+            --accent: #0ea5e9;
+            --accent-glow: rgba(14, 165, 233, 0.35);
+            --accent-soft: rgba(14, 165, 233, 0.13);
+            --accent-grad: linear-gradient(135deg, #0284c7 0%, #0ea5e9 55%, #06b6d4 100%);
+            --strip-grad: linear-gradient(90deg, #0ea5e9, #06b6d4, #3b82f6);
+        }
+        html, body {
+            margin: 0; padding: 0; background-color: transparent !important;
+            font-family: 'Inter', sans-serif; overflow: hidden; -webkit-font-smoothing: antialiased;
+        }
+        #particles-js { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; background: transparent !important; }
+        .custom-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+        .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 10px; }
+        .dark .custom-scroll::-webkit-scrollbar-thumb { background: rgba(51, 65, 85, 0.8); }
+
+        @keyframes modalPop {
+            0% { transform: scale(0.95) translateY(14px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        .modal-shell { animation: modalPop 0.34s cubic-bezier(0.16, 1, 0.3, 1); }
+
+        .type-radio:focus-visible + .type-card,
+        .dept-radio:focus-visible + .dept-card {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
         }
 
-    body {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    overflow-y: auto;
-    background-color: transparent !important; /* 👈 Transparent taaki dark blur dikhe */
-}
-
-        #particles-js {
-            position: fixed; width: 100%; height: 100%;
-            background-color: transparent !important; /* 👈 Particles transparent background par chalenge */
-            z-index: 0; top: 0; left: 0;
-            pointer-events: none;
+        .type-radio:checked + .type-card {
+            border-color: var(--t-color) !important; background: var(--t-bg) !important;
+            box-shadow: 0 10px 24px -6px var(--t-shadow), inset 0 0 0 1px var(--t-color);
+            transform: translateY(-2px);
         }
+        .dark .type-radio:checked + .type-card { background: var(--t-bg-dark) !important; }
+        .type-radio:checked + .type-card .t-icon { transform: scale(1.08) rotate(-4deg); box-shadow: 0 6px 16px var(--t-shadow); }
+        .type-radio:checked + .type-card .t-check { opacity: 1; transform: scale(1); }
 
-        .main-container {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    z-index: 1;
-}
-
-        /* 🚀 Close X Button on Modal Header */
-        .modal-close-btn {
-            position: absolute;
-            top: 22px;
-            right: 24px;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            font-size: 15px;
-            transition: all 0.25s ease;
-            backdrop-filter: blur(8px);
-            z-index: 10;
+        .dept-radio:checked + .dept-card {
+            border-color: var(--d-color) !important; background: var(--d-bg) !important;
+            color: var(--d-color) !important; box-shadow: 0 6px 16px -4px var(--d-shadow);
+            transform: translateY(-1.5px);
         }
-        .modal-close-btn:hover {
-            background: rgba(239, 68, 68, 0.85); /* Red hover */
-            border-color: rgba(239, 68, 68, 1);
-            transform: rotate(90deg) scale(1.05);
+        .dark .dept-radio:checked + .dept-card { background: var(--d-bg-dark) !important; }
+
+        .btn-accent { background: var(--accent-grad); box-shadow: 0 10px 24px -6px var(--accent-glow); }
+        .btn-accent:hover:not(:disabled) { filter: brightness(1.07); transform: translateY(-2px); }
+        .dropdown-item.active-focus { background-color: var(--accent-soft); color: var(--accent); font-weight: 700; }
+
+        .ticket-stub-divider { position: relative; border-top: 2px dashed rgba(148, 163, 184, 0.45); }
+        .ticket-stub-divider::before, .ticket-stub-divider::after {
+            content: ''; position: absolute; top: -11px; width: 20px; height: 20px; border-radius: 50%;
+            background: rgba(255, 255, 255, 0.95); border: 1px solid rgba(14, 165, 233, 0.25);
         }
+        .dark .ticket-stub-divider::before, .dark .ticket-stub-divider::after { background: #0b1222; }
+        .ticket-stub-divider::before { left: -34px; }
+        .ticket-stub-divider::after { right: -34px; }
 
-        /* =========================================
-           CARD & FORM
-           ========================================= */
-        /* Card Parent - Ispe Relative hona zaroori hai */
-.suggestion-card {
-    width: 100%;
-    max-width: 900px;
-    background: var(--surface-color);
-    border-radius: 20px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,0,0,0.05);
-    display: flex;
-    flex-direction: column;
-    animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-    
-    /* 👇 SABSE IMPORTANT FIX */
-    position: relative;  
-    overflow: hidden; 
-}
+        #toastBar { transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1); }
 
-/* Success Message - Isko hawa mein card ke upar tairna chahiye */
-.success-overlay {
-    position: absolute; /* Isse ye card ke upar aayega, neeche nahi */
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: var(--surface-color); /* Card ka background match karega */
-    border-radius: 20px;
-    
-    display: none; /* Shuru mein gayab rahega */
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    z-index: 50;
-    text-align: center;
-}
-
-        @keyframes slideUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-
-        .card-hero {
-    background: linear-gradient(135deg, var(--theme-primary) 0%, #8e44ad 100%);
-    color: #fff;
-    padding: 30px 35px; /* 👈 Padding bohot kam kar di */
-    border-radius: 20px 20px 0 0;
-    position: relative;
-    overflow: hidden;
-    transition: background 0.5s ease;
-    text-align: center; 
-    box-shadow: inset 0 -10px 20px rgba(0,0,0,0.1);
-}
-
-.card-hero h2 { 
-    margin: 0; 
-    font-size: 1.5em; /* 👈 Font size 2em se 1.5em kar diya */
-    font-weight: 700; 
-    display: flex; 
-    align-items: center; 
-    justify-content: center;
-    gap: 10px; 
-    text-shadow: 0 4px 10px rgba(0,0,0,0.2); 
-}
-
-/* 👇 NAYA CODE: Sirf Bulb Icon ko Yellow Glow denge */
-.card-hero h2 i {
-    color: #f1c40f; /* Bright Yellow */
-    text-shadow: 0 0 15px rgba(241, 196, 15, 0.6); /* Glow Effect */
-}
-        .card-hero p { margin: 5px 0 0; opacity: 0.95; font-size: 1em; font-weight: 400; }
-
-        .card-body { 
-    /* Bottom padding ko 30px kar diya */
-    /* Isse button ke neeche white area dikhega */
-    padding: 20px 30px 30px 30px; 
-    z-index: 1; 
-    display: flex;          /* 👇 Ensure layout stays vertical */
-    flex-direction: column; /* 👇 Content flows down */
-}
-
-        .identity-grid {
-    display: grid;
-    grid-template-columns: 1.5fr 1.5fr 0.8fr;
-    gap: 15px;
-    margin-bottom: 10px; /* 👈 Gap kam kar diya */
-}
-
-/* 👇 NAYA RULE: Saare form groups ka gap kam karne ke liye */
-.form-group {
-    margin-bottom: 5px !important; /* Forcefully 25px se 15px kar diya */
-    position: relative;
-}
-
-        label { 
-            font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.8px; 
-            color: var(--text-light); font-weight: 700; margin-bottom: 8px; display: block; 
-        }
-
-        .input-box {
-            width: 100%; height: 50px; padding: 0 15px; font-size: 0.95em;
-            border: 1px solid var(--border-color); border-radius: 12px; outline: none;
-            background: #f8f9fa; color: var(--text-dark);
-            font-family: inherit; font-weight: 500;
-            transition: all 0.3s ease;
-        }
-        .input-box:focus { background: #fff; border-color: var(--theme-primary); box-shadow: 0 0 0 4px rgba(var(--primary-color-rgb), 0.1); }
-        .input-box[readonly] { background: #e9ecef; color: #6c757d; cursor: not-allowed; border-color: transparent; }
-
-        /* Dropdown */
-        .form-group { position: relative; }
-        .dropdown-list {
-            position: absolute; top: 105%; left: 0; width: 100%;
-            background: var(--surface-color); border-radius: 12px;
-            max-height: 220px; overflow-y: auto; z-index: 9999; display: none;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.15); border: 1px solid var(--border-color);
-        }
-        .dropdown-list.active { display: block; }
-        .dropdown-item { padding: 12px 20px; cursor: pointer; font-size: 0.9em; color: var(--text-dark); border-bottom: 1px solid #f1f1f1; transition: 0.1s; }
-        .dropdown-item:hover, .dropdown-item.focused { background: var(--theme-primary); color: #fff; padding-left: 25px; font-weight: 600; }
-
-        textarea.input-box { height: 60px; padding: 10px 15px; resize: none; line-height: 1.4; }
-
-        /* Chips */
-        .dept-options { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 30px; }
-        .dept-chip input { display: none; }
-        .chip-label {
-            display: flex; align-items: center; gap: 8px;
-            padding: 10px 20px; background: var(--surface-color);
-            border: 1px solid var(--border-color); border-radius: 50px;
-            font-size: 0.85em; font-weight: 600; color: var(--text-light);
-            cursor: pointer; transition: 0.2s; box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        }
-        .chip-label:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
-        
-        /* Chip Colors */
-        .dept-chip input[value="Production"]:checked + .chip-label { background: #fff3e0; color: #e67e22; border-color: #e67e22; }
-        .dept-chip input[value="IT Dept"]:checked + .chip-label { background: #e3f2fd; color: #3498db; border-color: #3498db; }
-        .dept-chip input[value="HR Dept"]:checked + .chip-label { background: #fce4ec; color: #e84393; border-color: #e84393; }
-        .dept-chip input[value="Facility"]:checked + .chip-label { background: #e8f5e9; color: #27ae60; border-color: #27ae60; }
-        .dept-chip input[value="General"]:checked + .chip-label { background: #eceff1; color: #607d8b; border-color: #607d8b; }
-
-        /* Button */
-        .submit-btn {
-            width: 100%; padding: 16px; border: none; border-radius: 12px;
-            background: var(--theme-primary); color: #fff;
-            font-size: 1.1em; font-weight: 600; cursor: pointer;
-            transition: 0.3s; display: flex; align-items: center; justify-content: center; gap: 10px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-        }
-        .submit-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(0,0,0,0.2); filter: brightness(1.1); }
-
-        .footer { 
-    padding: 5px 10px 15px 10px; /* 👈 Padding bohot kam kar di */
-    margin-top: 0; 
-    font-size: 0.85em; /* Font thoda chhota kiya taaki fit aaye */
-    z-index: 1000; 
-    background: transparent; 
-    border: none; 
-    text-align: center; 
-    flex-shrink: 0;
-    color: var(--text-light);
-}
-
-        /* THEME SWITCHER FIXES */
-        .theme-switcher { position: fixed; bottom: 30px; right: 30px; z-index: 10000 !important; }
-        
-        .theme-fab {
-            width: 60px; height: 60px;
-            background-color: var(--theme-primary);
-            color: #fff; border-radius: 50%; border: none;
-            display: flex; justify-content: center; align-items: center;
-            font-size: 1.8em; box-shadow: 0 5px 20px rgba(0,0,0,0.2);
-            cursor: pointer; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        .theme-fab:hover { transform: scale(1.1) rotate(20deg); }
-        
-        .theme-options {
-            position: absolute; bottom: 80px; right: 0;
-            background-color: var(--surface-color);
-            padding: 20px; border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-            opacity: 0; visibility: hidden; pointer-events: none;
-            transform: translateY(20px); transition: all 0.3s ease;
-            width: 240px; border: 1px solid var(--border-color);
-        }
-        
-        .theme-switcher.active .theme-options { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
-        .theme-options h4 { margin: 0 0 15px; text-align: center; font-size: 1em; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
-        .color-bar-container { display: flex; width: 100%; height: 30px; border-radius: 15px; overflow: hidden; margin-bottom: 20px; border: 1px solid var(--border-color); }
-        .color-segment { flex: 1; height: 100%; cursor: pointer; transition: transform 0.2s; }
-        .color-segment:hover { transform: scaleY(1.2); }
-
-        @media (max-width: 768px) {
-            .identity-grid { grid-template-columns: 1fr; gap: 10px; }
-            body { overflow-y: auto; height: auto; }
-        }
-		/* --- FEEDBACK TYPE SPECIFIC COLORS --- */
-        
-        /* Improvement (Green) */
-        .dept-chip input[value="Improvement"]:checked + .chip-label { 
-            background: #e8f5e9; 
-            color: #2ecc71; 
-            border-color: #2ecc71; 
-            box-shadow: 0 4px 10px rgba(46, 204, 113, 0.2); 
-        }
-
-        /* Complaint (Red) */
-        .dept-chip input[value="Complaint"]:checked + .chip-label { 
-            background: #fdedec; 
-            color: #e74c3c; 
-            border-color: #e74c3c; 
-            box-shadow: 0 4px 10px rgba(231, 76, 60, 0.2); 
-        }
-
-        /* Appreciation (Yellow/Gold) */
-        .dept-chip input[value="Appreciation"]:checked + .chip-label { 
-            background: #fef9e7; 
-            color: #f1c40f; 
-            border-color: #f1c40f; 
-            box-shadow: 0 4px 10px rgba(241, 196, 15, 0.2); 
+        @media (prefers-reduced-motion: reduce) {
+            .modal-shell { animation: none; }
+            #particles-js { display: none !important; }
         }
     </style>
 </head>
-<body data-theme="light">
+
+<body onclick="if(event.target === this || event.target.id === 'particles-js') closeModalWindow()"
+      class="h-[100dvh] w-screen flex items-center justify-center p-2 sm:p-3.5 text-slate-800 dark:text-slate-100 select-none cursor-pointer relative">
 
     <div id="particles-js"></div>
 
-    
-    <!-- Theme Switcher -->
-    <div class="theme-switcher" id="theme-switcher">
-        <button class="theme-fab" id="theme-fab-btn"><i class="fas fa-palette"></i></button>
-        <div class="theme-options" id="theme-options-panel">
-            <h4>Color Palette</h4>
-            <div class="color-bar-container" id="color-bar-container"></div>
-            <div class="mode-toggle"><span id="mode-toggle-label">Light Mode</span><label class="switch"><span class="sun"><svg viewBox="0 0 24 24"><g fill="#ffd43b"><circle r="5" cy="12" cx="12"></circle><path d="m21 13h-1a1 1 0 0 1 0-2h1a1 1 0 0 1 0 2zm-17 0h-1a1 1 0 0 1 0-2h1a1 1 0 0 1 0 2zm13.66-5.66a1 1 0 0 1-.66-.29 1 1 0 0 1 0-1.41l.71-.71a1 1 0 1 1 1.41 1.41l-.71.71a1 1 0 0 1-.75.29zm-12.02 12.02a1 1 0 0 1-.71-.29 1 1 0 0 1 0-1.41l.71-.66a1 1 0 0 1 1.41 1.41l-.71.71a1 1 0 0 1-.7.24zm6.36-14.36a1 1 0 0 1-1-1v-1a1 1 0 0 1 2 0v1a1 1 0 0 1-1 1zm0 17a1 1 0 0 1-1-1v-1a1 1 0 0 1 2 0v1a1 1 0 0 1-1 1zm-5.66-14.66a1 1 0 0 1-.7-.29l-.71-.71a1 1 0 0 1 1.41-1.41l.71.71a1 1 0 0 1 0 1.41 1 1 0 0 1-.71.29zm12.02 12.02a1 1 0 0 1-.7-.29l-.66-.71a1 1 0 0 1 1.36-1.36l.71.71a1 1 0 0 1 0 1.41 1 1 0 0 1-.71.24z"></path></g></svg></span><span class="moon"><svg viewBox="0 0 384 512"><path d="m223.5 32c-123.5 0-223.5 100.3-223.5 224s100 224 223.5 224c60.6 0 115.5-24.2 155.8-63.4 5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6-96.9 0-175.5-78.8-175.5-176 0-65.8 36-123.1 89.3-153.3 6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"></path></svg></span><input type="checkbox" class="input" id="dark-mode-toggle"><span class="slider"></span></label></div>
+    <div onclick="event.stopPropagation()"
+         class="modal-shell w-full max-w-[1100px] 2xl:max-w-[1240px] max-h-[96vh] bg-white/95 dark:bg-[#0b1222]/95 backdrop-blur-2xl rounded-[1.85rem] border border-slate-200/90 dark:border-white/10 shadow-[0_28px_70px_-15px_rgba(15,23,42,0.42)] dark:shadow-[0_30px_80px_-15px_rgba(0,0,0,0.85)] overflow-hidden flex flex-col relative z-10 cursor-default">
+
+        <div id="topAccentStrip" class="h-1 w-full transition-all duration-300 shrink-0" style="background: var(--strip-grad);"></div>
+
+        <!-- HEADER -->
+        <div class="px-5 sm:px-6 py-3 border-b border-slate-200/80 dark:border-white/10 flex items-center justify-between gap-3 bg-gradient-to-r from-sky-50/85 via-white to-cyan-50/55 dark:from-[#0f172a] dark:via-[#0b1222] dark:to-[#0d2233] shrink-0">
+            <div class="flex items-center gap-3 min-w-0">
+                <div id="headerIconBox" class="w-11 h-11 rounded-2xl text-white flex items-center justify-center text-lg shadow-lg border border-white/25 shrink-0 transition-all duration-300" style="background: var(--accent-grad);">
+                    <i class="fa-solid fa-lightbulb"></i>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h2 class="font-heading font-black text-lg sm:text-[21px] tracking-tight text-slate-900 dark:text-white leading-none">
+                            Digital <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-cyan-500 dark:from-sky-400 dark:to-cyan-300">Suggestion Box</span>
+                        </h2>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[9.5px] font-mono font-bold uppercase tracking-wider bg-sky-50 dark:bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-200/85 dark:border-sky-500/30">
+                            NOIDA HQ
+                        </span>
+                        <span id="headerPrivacyBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[9.5px] font-mono font-bold uppercase tracking-wider bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/30">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> IDEAS &amp; VOICE
+                        </span>
+                    </div>
+                    <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5 truncate">
+                        Share workplace upgrades, concerns, or shoutouts — switch to Anonymous Mode anytime.
+                    </p>
+                </div>
+            </div>
+
+            <button type="button" onclick="closeModalWindow()" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/20 dark:hover:text-rose-300 text-slate-400 flex items-center justify-center transition-all active:scale-90 border border-slate-200/75 dark:border-slate-700 group shrink-0" title="Close (Esc)">
+                <i class="fa-solid fa-xmark text-sm group-hover:rotate-90 transition-transform duration-200"></i>
+            </button>
+        </div>
+
+        <!-- PROGRESS RIBBON -->
+        <div id="progressRibbon" class="px-5 sm:px-6 py-2 bg-slate-50/90 dark:bg-slate-900/55 border-b border-slate-200/80 dark:border-white/5 flex flex-wrap items-center justify-between gap-2 shrink-0">
+            <div class="flex items-center gap-2.5 sm:gap-4 text-xs font-bold">
+                <div id="step1" class="flex items-center gap-1.5 text-slate-400 transition-colors"><span class="step-circle w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-[10px] font-mono flex items-center justify-center">1</span><span>Identity</span></div>
+                <i class="fa-solid fa-chevron-right text-[8px] text-slate-300 dark:text-slate-700"></i>
+                <div id="step2" class="flex items-center gap-1.5 text-slate-400 transition-colors"><span class="step-circle w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-[10px] font-mono flex items-center justify-center">2</span><span>Type</span></div>
+                <i class="fa-solid fa-chevron-right text-[8px] text-slate-300 dark:text-slate-700"></i>
+                <div id="step3" class="flex items-center gap-1.5 text-slate-400 transition-colors"><span class="step-circle w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-[10px] font-mono flex items-center justify-center">3</span><span>Concerned Dept</span></div>
+                <i class="fa-solid fa-chevron-right text-[8px] text-slate-300 dark:text-slate-700"></i>
+                <div id="step4" class="flex items-center gap-1.5 text-slate-400 transition-colors"><span class="step-circle w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-[10px] font-mono flex items-center justify-center">4</span><span>Your Idea</span></div>
+            </div>
+            <span class="hidden sm:inline text-[10.5px] font-mono text-slate-500 dark:text-slate-400"><kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold text-slate-700 dark:text-slate-200">Ctrl</kbd>+<kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold text-slate-700 dark:text-slate-200">↵</kbd> Submit</span>
+        </div>
+
+        <!-- MAIN BODY -->
+        <div id="modalScrollBody" class="flex-1 overflow-y-auto custom-scroll p-3.5 sm:p-5">
+            <form id="suggestionForm" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                <input type="hidden" name="formType" value="suggestion">
+
+                <!-- LEFT COLUMN (7 COLS) -->
+                <div class="lg:col-span-7 flex flex-col gap-3.5">
+
+                    <!-- Identity Card with Prominent Named vs Anonymous Segmented Switch -->
+                    <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-user-shield text-sky-500 text-sm"></i>
+                                <h3 class="font-heading font-black text-[13px] uppercase tracking-wider text-slate-700 dark:text-slate-200">Identity Mode</h3>
+                            </div>
+                            <!-- Segmented Switch -->
+                            <div class="flex bg-slate-200/80 dark:bg-slate-800 p-1 rounded-xl border border-slate-300/60 dark:border-slate-700 text-xs font-bold gap-1">
+                                <button type="button" id="btnNamedMode" onclick="setIdentityMode(false)"
+                                        class="px-3 py-1 rounded-lg transition-all bg-white dark:bg-slate-700 text-sky-700 dark:text-sky-300 shadow-sm flex items-center gap-1.5">
+                                    <i class="fa-solid fa-user text-[10px]"></i><span>With My Name</span>
+                                </button>
+                                <button type="button" id="btnAnonMode" onclick="setIdentityMode(true)"
+                                        class="px-3 py-1 rounded-lg transition-all text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white flex items-center gap-1.5">
+                                    <i class="fa-solid fa-user-secret text-[10px]"></i><span>Anonymous</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Anonymous Mode Notice -->
+                        <div id="anonBanner" class="hidden p-3.5 rounded-xl bg-gradient-to-r from-indigo-50 to-sky-50/60 dark:from-indigo-950/40 dark:to-slate-900 border border-indigo-200/90 dark:border-indigo-500/35 text-xs text-indigo-800 dark:text-indigo-200 flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-base shrink-0 shadow-sm"><i class="fa-solid fa-user-secret"></i></div>
+                            <div>
+                                <strong class="block text-[13px]">Anonymous Mode Active — Zero Identity Stored</strong>
+                                <span class="text-[11.5px] opacity-90">Your name, department &amp; PF code are completely excluded from this submission.</span>
+                            </div>
+                        </div>
+
+                        <!-- Named Mode Fields -->
+                        <div id="identityFields" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                            <div class="sm:col-span-6 relative dropdown-wrapper">
+                                <label for="searchBox" class="block text-[10.5px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Employee Name / PF <span class="text-rose-500">*</span></label>
+                                <div class="relative">
+                                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-sky-500/80 text-xs pointer-events-none"></i>
+                                    <input type="text" id="searchBox" autocomplete="off" placeholder="Search Noida HQ name or PF..."
+                                           class="w-full h-10 pl-9 pr-9 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-800 dark:text-white outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 shadow-sm transition">
+                                    <button type="button" id="clearNameBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-rose-500 hover:text-rose-600 text-base"><i class="fa-solid fa-circle-xmark"></i></button>
+                                </div>
+                                <div id="dropdown" class="hidden absolute top-[calc(100%+6px)] left-0 w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-2xl z-50 max-h-52 overflow-y-auto custom-scroll p-1.5"></div>
+                                <input type="hidden" id="fullName" name="Name">
+                            </div>
+                            <div class="sm:col-span-3">
+                                <label for="department" class="block text-[10.5px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Department</label>
+                                <input type="text" id="department" name="UserDepartment" readonly placeholder="--" class="w-full h-10 px-3 rounded-xl bg-slate-100/95 dark:bg-slate-800/60 border border-slate-200/85 dark:border-slate-700/80 text-sm font-semibold text-slate-600 dark:text-slate-300 outline-none cursor-default">
+                            </div>
+                            <div class="sm:col-span-3">
+                                <label for="pfCode" class="block text-[10.5px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">PF Code</label>
+                                <input type="text" id="pfCode" name="PF Code" readonly placeholder="--" class="w-full h-10 px-3 rounded-xl bg-slate-100/95 dark:bg-slate-800/60 border border-slate-200/85 dark:border-slate-700/80 text-xs font-mono font-bold text-slate-600 dark:text-slate-300 outline-none cursor-default">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Feedback Type (Accessible sr-only Radios + Rich Cards) -->
+                    <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-wand-magic-sparkles text-sky-500 text-sm"></i><h3 class="font-heading font-black text-[13px] uppercase tracking-wider text-slate-700 dark:text-slate-200">Type of Feedback</h3></div>
+                            <span class="px-2 py-0.5 rounded-full bg-slate-200/75 dark:bg-slate-800 text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400">Required</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <label class="cursor-pointer group"><input type="radio" name="SuggestionType" value="Improvement" class="sr-only type-radio">
+                                <div class="type-card relative p-3.5 rounded-2xl bg-gradient-to-br from-emerald-50/60 via-white to-white dark:from-emerald-950/20 dark:via-slate-800/85 dark:to-slate-800/85 border border-slate-200/95 dark:border-slate-700/80 flex sm:flex-col items-center sm:text-center gap-3 sm:gap-2 transition-all hover:border-emerald-400 hover:shadow-md" style="--t-color:#10b981;--t-bg:#ecfdf5;--t-bg-dark:rgba(16,185,129,0.16);--t-shadow:rgba(16,185,129,0.32);">
+                                    <span class="t-check opacity-0 scale-50 transition-all absolute top-2.5 right-2.5 w-[18px] h-[18px] rounded-full bg-emerald-500 text-white text-[9px] flex items-center justify-center shadow-sm"><i class="fa-solid fa-check"></i></span>
+                                    <div class="t-icon w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 text-white flex items-center justify-center text-base shadow-md shadow-emerald-500/20 transition-transform shrink-0"><i class="fa-solid fa-lightbulb"></i></div>
+                                    <div><span class="text-[13px] font-extrabold text-slate-800 dark:text-white block">Improvement</span><span class="text-[10.5px] text-slate-500 dark:text-slate-400 block mt-0.5">Ideas &amp; upgrades</span></div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer group"><input type="radio" name="SuggestionType" value="Complaint" class="sr-only type-radio">
+                                <div class="type-card relative p-3.5 rounded-2xl bg-gradient-to-br from-rose-50/60 via-white to-white dark:from-rose-950/20 dark:via-slate-800/85 dark:to-slate-800/85 border border-slate-200/95 dark:border-slate-700/80 flex sm:flex-col items-center sm:text-center gap-3 sm:gap-2 transition-all hover:border-rose-400 hover:shadow-md" style="--t-color:#f43f5e;--t-bg:#fff1f2;--t-bg-dark:rgba(244,63,94,0.16);--t-shadow:rgba(244,63,94,0.32);">
+                                    <span class="t-check opacity-0 scale-50 transition-all absolute top-2.5 right-2.5 w-[18px] h-[18px] rounded-full bg-rose-500 text-white text-[9px] flex items-center justify-center shadow-sm"><i class="fa-solid fa-check"></i></span>
+                                    <div class="t-icon w-10 h-10 rounded-xl bg-gradient-to-br from-rose-400 to-red-600 text-white flex items-center justify-center text-base shadow-md shadow-rose-500/20 transition-transform shrink-0"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                                    <div><span class="text-[13px] font-extrabold text-slate-800 dark:text-white block">Complaint</span><span class="text-[10.5px] text-slate-500 dark:text-slate-400 block mt-0.5">Report an issue</span></div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer group"><input type="radio" name="SuggestionType" value="Appreciation" class="sr-only type-radio">
+                                <div class="type-card relative p-3.5 rounded-2xl bg-gradient-to-br from-amber-50/60 via-white to-white dark:from-amber-950/20 dark:via-slate-800/85 dark:to-slate-800/85 border border-slate-200/95 dark:border-slate-700/80 flex sm:flex-col items-center sm:text-center gap-3 sm:gap-2 transition-all hover:border-amber-400 hover:shadow-md" style="--t-color:#f59e0b;--t-bg:#fffbeb;--t-bg-dark:rgba(245,158,11,0.16);--t-shadow:rgba(245,158,11,0.32);">
+                                    <span class="t-check opacity-0 scale-50 transition-all absolute top-2.5 right-2.5 w-[18px] h-[18px] rounded-full bg-amber-500 text-white text-[9px] flex items-center justify-center shadow-sm"><i class="fa-solid fa-check"></i></span>
+                                    <div class="t-icon w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-base shadow-md shadow-amber-500/20 transition-transform shrink-0"><i class="fa-solid fa-heart"></i></div>
+                                    <div><span class="text-[13px] font-extrabold text-slate-800 dark:text-white block">Appreciation</span><span class="text-[10.5px] text-slate-500 dark:text-slate-400 block mt-0.5">Praise &amp; shoutout</span></div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Concerned Dept (6 Clean Balanced Options) -->
+                    <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-sitemap text-sky-500 text-sm"></i><h3 class="font-heading font-black text-[13px] uppercase tracking-wider text-slate-700 dark:text-slate-200">Concerned Department</h3></div>
+                            <span class="px-2 py-0.5 rounded-full bg-slate-200/75 dark:bg-slate-800 text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400">Required</span>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                            <label class="cursor-pointer"><input type="radio" name="TargetDept" value="Production" class="sr-only dept-radio"><div class="dept-card px-3 py-2.5 rounded-xl bg-white dark:bg-slate-800/85 border border-slate-200 dark:border-slate-700 text-[12.5px] font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2.5 shadow-sm transition hover:border-orange-400" style="--d-color:#ea580c;--d-bg:#fff7ed;--d-bg-dark:rgba(234,88,12,0.16);--d-shadow:rgba(234,88,12,0.22);"><i class="fa-solid fa-cogs text-orange-500"></i> <span>Production</span></div></label>
+                            <label class="cursor-pointer"><input type="radio" name="TargetDept" value="IT Dept" class="sr-only dept-radio"><div class="dept-card px-3 py-2.5 rounded-xl bg-white dark:bg-slate-800/85 border border-slate-200 dark:border-slate-700 text-[12.5px] font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2.5 shadow-sm transition hover:border-blue-400" style="--d-color:#2563eb;--d-bg:#eff6ff;--d-bg-dark:rgba(37,99,235,0.16);--d-shadow:rgba(37,99,235,0.22);"><i class="fa-solid fa-laptop-code text-blue-500"></i> <span>IT Dept</span></div></label>
+                            <label class="cursor-pointer"><input type="radio" name="TargetDept" value="HR Dept" class="sr-only dept-radio"><div class="dept-card px-3 py-2.5 rounded-xl bg-white dark:bg-slate-800/85 border border-slate-200 dark:border-slate-700 text-[12.5px] font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2.5 shadow-sm transition hover:border-pink-400" style="--d-color:#db2777;--d-bg:#fdf2f8;--d-bg-dark:rgba(219,39,119,0.16);--d-shadow:rgba(219,39,119,0.22);"><i class="fa-solid fa-users text-pink-500"></i> <span>HR Dept</span></div></label>
+                            <label class="cursor-pointer"><input type="radio" name="TargetDept" value="Facility" class="sr-only dept-radio"><div class="dept-card px-3 py-2.5 rounded-xl bg-white dark:bg-slate-800/85 border border-slate-200 dark:border-slate-700 text-[12.5px] font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2.5 shadow-sm transition hover:border-emerald-400" style="--d-color:#059669;--d-bg:#ecfdf5;--d-bg-dark:rgba(5,150,105,0.16);--d-shadow:rgba(5,150,105,0.22);"><i class="fa-solid fa-building text-emerald-500"></i> <span>Facility</span></div></label>
+                            <label class="cursor-pointer"><input type="radio" name="TargetDept" value="Admin / Finance" class="sr-only dept-radio"><div class="dept-card px-3 py-2.5 rounded-xl bg-white dark:bg-slate-800/85 border border-slate-200 dark:border-slate-700 text-[12.5px] font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2.5 shadow-sm transition hover:border-violet-400" style="--d-color:#7c3aed;--d-bg:#f5f3ff;--d-bg-dark:rgba(124,58,237,0.16);--d-shadow:rgba(124,58,237,0.22);"><i class="fa-solid fa-file-invoice-dollar text-violet-500"></i> <span>Admin / Fin.</span></div></label>
+                            <label class="cursor-pointer"><input type="radio" name="TargetDept" value="Overall / Management" class="sr-only dept-radio"><div class="dept-card px-3 py-2.5 rounded-xl bg-white dark:bg-slate-800/85 border border-slate-200 dark:border-slate-700 text-[12.5px] font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2.5 shadow-sm transition hover:border-sky-400" style="--d-color:#0284c7;--d-bg:#f0f9ff;--d-bg-dark:rgba(2,132,199,0.16);--d-shadow:rgba(2,132,199,0.22);"><i class="fa-solid fa-globe text-sky-500"></i> <span>Overall / Mgmt</span></div></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN (5 COLS) -->
+                <div class="lg:col-span-5 flex flex-col gap-3.5">
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-sky-950 text-white border border-slate-700/80 shadow-lg relative overflow-hidden">
+                        <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-sky-500/20 rounded-full blur-2xl pointer-events-none"></div>
+                        <div class="flex items-start gap-3 relative z-10">
+                            <div class="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-sm shrink-0 border border-sky-400/20"><i class="fa-solid fa-shield-heart"></i></div>
+                            <div>
+                                <h4 class="font-heading font-black text-xs uppercase tracking-wider text-sky-300">Direct Leadership Review</h4>
+                                <p class="text-[11.5px] text-slate-300 leading-relaxed mt-1">Every submission goes directly for constructive review. Turn on <strong>Anonymous</strong> anytime for complete privacy.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 flex flex-col gap-3 shadow-sm">
+                        <!-- Optional 1-Line Topic / Subject -->
+                        <div>
+                            <label for="topicInput" class="block text-[10.5px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Topic / Subject <span class="text-slate-400 font-normal">(Optional)</span></label>
+                            <input type="text" id="topicInput" maxlength="80" placeholder="e.g. Floor AC, Chair Repair, Citrix Shortcut, Team Shoutout..."
+                                   class="w-full h-10 px-3.5 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-800 dark:text-white outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 shadow-sm transition">
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label for="suggestion" class="text-[10.5px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Your Suggestion / Message <span class="text-rose-500">*</span></label>
+                                <span id="charCount" class="text-[10.5px] font-mono font-bold text-rose-500">0 / 20 min</span>
+                            </div>
+                            <textarea id="suggestion" name="Suggestion" required maxlength="1500" rows="4" placeholder="Describe your idea, concern, or appreciation clearly so leadership can act on it..."
+                                      class="w-full p-3 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-sm text-slate-800 dark:text-white outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 resize-none leading-relaxed shadow-sm transition custom-scroll"></textarea>
+                            <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden mt-2">
+                                <div id="charProgressBar" class="h-full rounded-full bg-rose-500 transition-all duration-300" style="width: 0%;"></div>
+                            </div>
+                            <div id="starterChips" class="flex flex-wrap gap-1.5 mt-2.5"></div>
+                        </div>
+
+                        <button type="submit" id="submitBtn" class="btn-accent w-full py-3 px-5 rounded-2xl text-white font-heading font-extrabold text-[15px] tracking-wide flex items-center justify-center gap-2.5 transition-all active:scale-95 disabled:opacity-55">
+                            <span>Submit Suggestion</span> <i class="fa-solid fa-paper-plane text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- PERFORATED DIGITAL RECEIPT VIEW -->
+            <div id="receiptView" class="hidden max-w-xl mx-auto py-3">
+                <div class="rounded-3xl bg-gradient-to-br from-sky-50/90 via-white to-indigo-50/60 dark:from-sky-950/30 dark:via-slate-900 dark:to-slate-900 border border-sky-300/70 dark:border-sky-500/30 shadow-xl overflow-hidden">
+                    <div class="px-6 py-5 bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 text-white flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-2xl shrink-0"><i class="fa-solid fa-circle-check"></i></div>
+                            <div class="min-w-0">
+                                <span class="text-[9.5px] font-mono uppercase tracking-widest text-sky-100 block">Noida HQ Leadership Desk</span>
+                                <h3 class="font-heading font-black text-xl leading-tight">Thank You for Sharing!</h3>
+                            </div>
+                        </div>
+                        <div class="text-right font-mono shrink-0"><span class="text-[9px] uppercase text-sky-100 block">Ref ID</span><span id="recRefId" class="text-sm font-black bg-black/25 px-2.5 py-1 rounded-lg">SUG-0000</span></div>
+                    </div>
+                    <div class="p-6 flex flex-col gap-4">
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700"><span class="text-[9px] font-mono uppercase text-slate-400 block">Submitted By</span><strong id="recName" class="text-slate-800 dark:text-white truncate block mt-0.5">--</strong></div>
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700"><span class="text-[9px] font-mono uppercase text-slate-400 block">Feedback Type</span><strong id="recType" class="text-sky-600 dark:text-sky-400 block mt-0.5">--</strong></div>
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 col-span-2 sm:col-span-1"><span class="text-[9px] font-mono uppercase text-slate-400 block">Concerned Dept</span><strong id="recTarget" class="text-slate-800 dark:text-white block mt-0.5">--</strong></div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 text-xs">
+                            <span class="text-[9px] font-mono uppercase text-slate-400 block mb-1">Recorded Message</span>
+                            <p id="recMessage" class="text-slate-700 dark:text-slate-200 font-medium leading-relaxed"></p>
+                        </div>
+                        <div class="ticket-stub-divider pt-4 flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-[11px] text-slate-500 dark:text-slate-400"><i class="fa-solid fa-envelope-circle-check text-emerald-500 mr-1"></i> Status: <strong class="text-slate-700 dark:text-slate-200">Under Review</strong></span>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="copySuggestionReceipt()" id="copyReceiptBtn" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold transition flex items-center gap-1.5"><i class="fa-solid fa-copy"></i> <span>Copy Receipt</span></button>
+                                <button type="button" onclick="location.reload()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-md transition flex items-center gap-1.5"><i class="fa-solid fa-plus"></i> <span>Share Another</span></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="toastBar" class="pointer-events-none opacity-0 translate-y-6 absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-2xl border border-slate-700 dark:border-slate-200 flex items-center gap-2.5 text-xs font-bold z-50">
+            <i id="toastIcon" class="fa-solid fa-circle-exclamation text-rose-400"></i>
+            <span id="toastMsg">Message</span>
         </div>
     </div>
+	
+	<script>
+        function escHtml(str) {
+            if (typeof window.pblEscapeHtml === 'function') return window.pblEscapeHtml(str);
+            return String(str ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        }
 
-    <div class="main-container" onclick="if(event.target === this) closeModalWindow()">
-        <form id="suggestionForm" class="suggestion-card" onclick="event.stopPropagation()">
-            
-            <div class="card-hero" style="position: relative;">
-                <!-- 🚀 Top Right Close 'X' Button -->
-                <button type="button" onclick="closeModalWindow()" class="modal-close-btn" title="Close">
-                    <i class="fas fa-times"></i>
-                </button>
+        function syncTheme() {
+            const isDark = localStorage.getItem('theme') === 'dark' ||
+                (window.parent && window.parent !== window && window.parent.document?.documentElement?.classList?.contains('dark'));
+            document.documentElement.classList.toggle('dark', isDark);
+        }
+        syncTheme();
+        window.addEventListener('storage', (e) => { if (e.key === 'theme') syncTheme(); });
 
-                <h2><i class="fas fa-lightbulb"></i> The Digital Suggestion Box</h2>
-                <p>Share without hesitation. We are digitizing transparency to build a smarter, faster, and better PBL.</p>
-            </div>
+        var APP_VERSION = window.PBL_APP_VERSION || 'v2.6';
+        var SCRIPT_URL = window.SCRIPT_URL || window.PBL_MASTER_API_URL ||
+            "https://script.google.com/macros/s/AKfycbzS9ap4lNjf14O7rVPqKGIF6HeySpEfQUQ1UEG7qdP-BdIeouWaf5nyKHhB8jERTHlGtg/exec";
 
-            <div class="card-body">
-                <div class="identity-grid">
-                    <div class="form-group">
-                        <label>Employee Name <span style="color:var(--bad-color)">*</span></label>
-                        <input type="text" id="searchBox" class="input-box" placeholder="Search name..." autocomplete="off" required>
-                        <div id="dropdown" class="dropdown-list"></div>
-                        <input type="hidden" id="fullName" name="Name">
-                    </div>
-                    <div class="form-group">
-					<label>Department</label>
-					<input type="text" id="department" name="UserDepartment" class="input-box" readonly placeholder="--">
-					</div>
-                    <div class="form-group">
-                        <label>PF Code</label>
-                        <input type="text" id="pfCode" name="PF Code" class="input-box" readonly placeholder="--">
-                    </div>
-                </div>
-				<!-- ⭐ NEW: FEEDBACK TYPE SECTION START ⭐ -->
-                <div class="form-group" style="margin-bottom: 20px;">
-                    <label style="margin-bottom: 10px;">Type of Feedback</label>
-                    <div class="dept-options" style="gap: 10px;">
-                        <label class="dept-chip">
-                            <input type="radio" name="SuggestionType" value="Improvement">
-                            <span class="chip-label"><i class="fas fa-lightbulb"></i> Improvement</span>
-                        </label>
-                        <label class="dept-chip">
-                            <input type="radio" name="SuggestionType" value="Complaint">
-                            <span class="chip-label"><i class="fas fa-exclamation-circle"></i> Complaint</span>
-                        </label>
-                        <label class="dept-chip">
-                            <input type="radio" name="SuggestionType" value="Appreciation">
-                            <span class="chip-label"><i class="fas fa-heart"></i> Appreciation</span>
-                        </label>
-                    </div>
-                </div>
-                <!-- ⭐ NEW SECTION END ⭐ -->
+        const moodThemes = {
+            "Improvement": {
+                color: "#10b981", glow: "rgba(16,185,129,0.35)", soft: "rgba(16,185,129,0.13)",
+                grad: "linear-gradient(135deg, #059669 0%, #10b981 55%, #14b8a6 100%)",
+                strip: "linear-gradient(90deg, #059669, #10b981, #14b8a6)",
+                icon: "fa-solid fa-lightbulb",
+                starters: [
+                    { label: "Workflow upgrade", text: "We can streamline our daily workflow by " },
+                    { label: "Portal / Tool idea", text: "A helpful portal or tool upgrade would be " },
+                    { label: "Workspace / Facility", text: "Workspace or facility improvement idea: " }
+                ]
+            },
+            "Complaint": {
+                color: "#f43f5e", glow: "rgba(244,63,94,0.35)", soft: "rgba(244,63,94,0.13)",
+                grad: "linear-gradient(135deg, #e11d48 0%, #f43f5e 55%, #fb7185 100%)",
+                strip: "linear-gradient(90deg, #e11d48, #f43f5e, #fb7185)",
+                icon: "fa-solid fa-triangle-exclamation",
+                starters: [
+                    { label: "Floor / Process issue", text: "I would like to highlight a recurring issue regarding " },
+                    { label: "System / Seating", text: "There is a workstation or facility concern about " },
+                    { label: "Urgent concern", text: "Please review and resolve the following matter: " }
+                ]
+            },
+            "Appreciation": {
+                color: "#f59e0b", glow: "rgba(245,158,11,0.35)", soft: "rgba(245,158,11,0.13)",
+                grad: "linear-gradient(135deg, #d97706 0%, #f59e0b 55%, #fbbf24 100%)",
+                strip: "linear-gradient(90deg, #d97706, #f59e0b, #fbbf24)",
+                icon: "fa-solid fa-heart",
+                starters: [
+                    { label: "Team shoutout", text: "Big appreciation and shoutout to " },
+                    { label: "Helpful support", text: "Thank you to the team for great support with " },
+                    { label: "Positive change", text: "Really appreciate the recent positive change in " }
+                ]
+            }
+        };
 
-                <div class="form-group" style="margin-bottom: 25px;">
-                    <label>Your Suggestion / Idea <span style="color:var(--bad-color)">*</span></label>
-                    <textarea id="suggestion" name="Suggestion" class="input-box" placeholder="Describe your idea in detail..." required></textarea>
-                    <div style="text-align:right; font-size:0.75em; margin-top:5px; font-weight:600;">
-                        <span id="charCount" style="color:var(--bad-color); transition:0.3s;">0 / 20 chars</span>
-                    </div>
-                </div>
+        const defaultStarters = [
+            { label: "Workflow idea", text: "I would like to suggest an improvement regarding " },
+            { label: "Facility / Seating", text: "Workspace or facility feedback regarding " },
+            { label: "Team shoutout", text: "A quick shoutout and appreciation for " }
+        ];
 
-                <div class="form-group">
-                    <label style="margin-bottom: 12px;">Which Department Does This Concern?</label>
-                    <div class="dept-options">
-                        <label class="dept-chip"><input type="radio" name="TargetDept" value="Production"><span class="chip-label"><i class="fas fa-cogs"></i> Production Dept</span></label>
-                        <label class="dept-chip"><input type="radio" name="TargetDept" value="IT Dept"><span class="chip-label"><i class="fas fa-laptop-code"></i> IT Dept</span></label>
-                        <label class="dept-chip"><input type="radio" name="TargetDept" value="HR Dept"><span class="chip-label"><i class="fas fa-users"></i> HR Dept</span></label>
-                        <label class="dept-chip"><input type="radio" name="TargetDept" value="Facility"><span class="chip-label"><i class="fas fa-building"></i> Facility Dept</span></label>
-                        <label class="dept-chip"><input type="radio" name="TargetDept" value="General"><span class="chip-label"><i class="fas fa-globe"></i> Overall</span></label>
-                    </div>
-                </div>
+        let employeeRecords = [];
+        let isAnonymousMode = false;
+        let isNameSelected = false;
+        let lastReceiptText = "";
 
-                <button type="submit" id="submitBtn" class="submit-btn">
-                    <i class="fas fa-paper-plane"></i> Submit Suggestion
-                </button>
-            </div>
+        async function fetchWithTimeout(url, options = {}, timeoutMs = 15000) {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+            try {
+                return await fetch(url, { ...options, signal: ctrl.signal });
+            } finally {
+                clearTimeout(timer);
+            }
+        }
 
-            <!-- Success Overlay -->
-            <div id="successOverlay" class="success-overlay">
-                <div class="success-icon-animate"><i class="fas fa-check-circle"></i></div>
-                <h3 style="color:var(--text-dark); font-size: 1.8em;">Thank You!</h3>
-                <p style="color:var(--text-light); opacity:0.8;">Your suggestion has been successfully recorded.</p>
-                <button type="button" class="submit-btn" style="width:auto; margin-top:20px; padding:10px 30px;" onclick="location.reload()">Submit Another</button>
-                <a href="index.html" style="margin-top:15px; font-size:0.9em; color:var(--theme-primary); text-decoration:none; font-weight:600;">Back to Home</a>
-            </div>
+        // Noida HQ Only + Duplicate-Safe Employee Loader
+        async function loadEmployeeData() {
+            const seenKeys = new Set();
+            const addEmp = (rec) => {
+                if (!rec.fullName) return;
+                const loc = String(rec.location || '').toLowerCase();
+                const pf = String(rec.pfCode || '').trim();
+                if (loc && loc !== 'noida') return;
+                if (pf.toUpperCase().startsWith('UK/')) return;
 
-        </form>
-    </div>
+                const normName = rec.fullName.toLowerCase().replace(/\s+/g, ' ').trim();
+                const pfKey = pf ? `pf:${pf.toLowerCase()}` : null;
+                const nameKey = `nm:${normName}`;
 
+                if (pfKey && seenKeys.has(pfKey)) return;
+                if (!pfKey && seenKeys.has(nameKey)) return;
+                if (!pfKey && employeeRecords.some(e => e.fullName.toLowerCase() === normName)) return;
 
-    <script src="assets/js/config.js"></script>
-    <!-- NOTE: Removing the external script.js reference to avoid conflicts with inline theme logic. 
-         We will include the necessary logic inline. -->
-    <!-- <script src="assets/js/script.js"></script> -->
+                if (pfKey) seenKeys.add(pfKey);
+                seenKeys.add(nameKey);
+                employeeRecords.push({
+                    fullName: rec.fullName.trim(),
+                    pfCode: pf,
+                    department: rec.department || 'Production',
+                    location: rec.location || 'Noida'
+                });
+            };
 
-    <script>
-        // SCRIPT_URL ab config.js se auto-load hoga
+            try {
+                const loc = await fetchWithTimeout(`data/employees.json?v=${APP_VERSION}`, {}, 8000);
+                if (loc.ok) {
+                    const arr = await loc.json();
+                    arr.forEach(e => addEmp(e));
+                }
+            } catch {}
+
+            try {
+                const res = await fetchWithTimeout(`${SCRIPT_URL}?action=getEmployeeList`, {}, 10000);
+                const data = await res.json();
+                const raw = Array.isArray(data) ? data : (data.employees || data.data || []);
+                raw.forEach(item => {
+                    if (typeof item === 'object' && item !== null) {
+                        const rawName = String(item.fullName || item.name || '');
+                        const pfMatch = rawName.match(/\(PF:\s*([^)•]+)/i);
+                        const extractedPf = pfMatch ? pfMatch[1].trim() : '';
+                        const cleanName = rawName.split(' (PF:')[0].trim();
+                        addEmp({
+                            fullName: cleanName,
+                            pfCode: item.pfCode || item.code || extractedPf || '',
+                            department: item.department || 'Production',
+                            location: item.location || ''
+                        });
+                    }
+                });
+            } catch {}
+
+            employeeRecords.sort((a, b) => a.fullName.localeCompare(b.fullName));
+        }
+
+        function setIdentityMode(isAnon) {
+            isAnonymousMode = !!isAnon;
+            const btnNamed = document.getElementById('btnNamedMode');
+            const btnAnon = document.getElementById('btnAnonMode');
+            const banner = document.getElementById('anonBanner');
+            const fields = document.getElementById('identityFields');
+            const badge = document.getElementById('headerPrivacyBadge');
+
+            if (isAnonymousMode) {
+                btnAnon.className = 'px-3 py-1 rounded-lg transition-all bg-indigo-600 text-white shadow-sm flex items-center gap-1.5';
+                btnNamed.className = 'px-3 py-1 rounded-lg transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center gap-1.5';
+                banner.classList.remove('hidden');
+                fields.classList.add('hidden');
+                document.getElementById('dropdown').classList.add('hidden');
+                badge.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[9.5px] font-mono font-bold uppercase tracking-wider bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-500/30';
+                badge.innerHTML = '<i class="fa-solid fa-user-secret text-[9px]"></i> ANONYMOUS MODE';
+            } else {
+                btnNamed.className = 'px-3 py-1 rounded-lg transition-all bg-white dark:bg-slate-700 text-sky-700 dark:text-sky-300 shadow-sm flex items-center gap-1.5';
+                btnAnon.className = 'px-3 py-1 rounded-lg transition-all text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white flex items-center gap-1.5';
+                banner.classList.add('hidden');
+                fields.classList.remove('hidden');
+                badge.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[9.5px] font-mono font-bold uppercase tracking-wider bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/30';
+                badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> IDEAS &amp; VOICE';
+                setTimeout(() => document.getElementById('searchBox').focus(), 60);
+            }
+            updateProgressSteps();
+        }
+
+        function selectEmployeeObj(emp) {
+            const sBox = document.getElementById('searchBox');
+            sBox.value = emp.pfCode ? `${emp.fullName} (${emp.pfCode})` : emp.fullName;
+            document.getElementById('fullName').value = emp.fullName;
+            document.getElementById('department').value = emp.department || 'Production';
+            document.getElementById('pfCode').value = emp.pfCode || 'N/A';
+            document.getElementById('dropdown').classList.add('hidden');
+            lockInput(sBox, true);
+            isNameSelected = true;
+            document.getElementById('clearNameBtn').classList.remove('hidden');
+            updateProgressSteps();
+        }
+
+        function resetEmployeeField() {
+            const sBox = document.getElementById('searchBox');
+            sBox.value = '';
+            document.getElementById('fullName').value = '';
+            document.getElementById('department').value = '';
+            document.getElementById('pfCode').value = '';
+            lockInput(sBox, false);
+            isNameSelected = false;
+            document.getElementById('clearNameBtn').classList.add('hidden');
+            updateProgressSteps();
+        }
+
+        function lockInput(el, locked) {
+            el.readOnly = locked;
+            el.classList.toggle('bg-sky-50/70', locked);
+            el.classList.toggle('dark:bg-sky-950/30', locked);
+            el.classList.toggle('border-sky-400', locked);
+            el.classList.toggle('text-sky-700', locked);
+            el.classList.toggle('dark:text-sky-300', locked);
+        }
+
+        function renderStarterChips(starters) {
+            const chipsEl = document.getElementById('starterChips');
+            chipsEl.innerHTML = '';
+            (starters || defaultStarters).forEach(item => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 hover:bg-sky-50 hover:text-sky-700 dark:hover:bg-sky-500/20 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-slate-600 dark:text-slate-300 shadow-sm transition active:scale-95';
+                btn.textContent = `+ ${item.label}`;
+                btn.onclick = () => {
+                    const el = document.getElementById('suggestion');
+                    el.value = item.text;
+                    el.dispatchEvent(new Event('input'));
+                    el.focus();
+                };
+                chipsEl.appendChild(btn);
+            });
+        }
+
+        function applyMoodTheme(type) {
+            const theme = moodThemes[type]; if (!theme) return;
+            const root = document.documentElement;
+            root.style.setProperty('--accent', theme.color);
+            root.style.setProperty('--accent-glow', theme.glow);
+            root.style.setProperty('--accent-soft', theme.soft);
+            root.style.setProperty('--accent-grad', theme.grad);
+            document.getElementById('topAccentStrip').style.background = theme.strip;
+            const iconBox = document.getElementById('headerIconBox');
+            iconBox.style.background = theme.grad;
+            iconBox.innerHTML = `<i class="${theme.icon}"></i>`;
+            renderStarterChips(theme.starters);
+        }
+
+        function updateProgressSteps() {
+            const s1 = isAnonymousMode || (isNameSelected && !!document.getElementById('fullName').value);
+            const s2 = !!document.querySelector('input[name="SuggestionType"]:checked');
+            const s3 = !!document.querySelector('input[name="TargetDept"]:checked');
+            const s4 = document.getElementById('suggestion').value.trim().length >= 20;
+            [s1, s2, s3, s4].forEach((done, idx) => {
+                const el = document.getElementById(`step${idx + 1}`);
+                const circle = el.querySelector('.step-circle');
+                if (done) {
+                    el.classList.remove('text-slate-400'); el.classList.add('text-emerald-600', 'dark:text-emerald-400');
+                    circle.className = 'step-circle w-5 h-5 rounded-full bg-emerald-500 text-white text-[9px] font-mono flex items-center justify-center shadow-sm';
+                    circle.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else {
+                    el.classList.add('text-slate-400'); el.classList.remove('text-emerald-600', 'dark:text-emerald-400');
+                    circle.className = 'step-circle w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-[10px] font-mono flex items-center justify-center';
+                    circle.textContent = idx + 1;
+                }
+            });
+        }
+
+        function copySuggestionReceipt() {
+            if (!lastReceiptText) return;
+            const fb = () => {
+                const ta = document.createElement('textarea');
+                ta.value = lastReceiptText;
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); } catch {}
+                document.body.removeChild(ta);
+            };
+            if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(lastReceiptText).catch(fb);
+            else fb();
+            const btn = document.getElementById('copyReceiptBtn');
+            btn.innerHTML = '<i class="fa-solid fa-check text-emerald-500"></i> <span>Copied!</span>';
+            setTimeout(() => { btn.innerHTML = '<i class="fa-solid fa-copy"></i> <span>Copy Receipt</span>'; }, 2000);
+        }
+
+        let toastTimer;
+        function showToast(msg, type = 'error') {
+            clearTimeout(toastTimer);
+            const bar = document.getElementById('toastBar');
+            document.getElementById('toastMsg').textContent = msg;
+            document.getElementById('toastIcon').className = type === 'success' ? 'fa-solid fa-circle-check text-emerald-400' : 'fa-solid fa-circle-exclamation text-rose-400';
+            bar.classList.remove('opacity-0', 'translate-y-6'); bar.classList.add('opacity-100', 'translate-y-0');
+            toastTimer = setTimeout(() => { bar.classList.add('opacity-0', 'translate-y-6'); bar.classList.remove('opacity-100', 'translate-y-0'); }, 3200);
+        }
+
+        function closeModalWindow() {
+            try {
+                if (window.parent && window.parent !== window) {
+                    window.parent.postMessage({ action: 'closePblModal' }, '*');
+                    if (window.parent.Alpine) {
+                        const hubData = window.parent.Alpine.$data(window.parent.document.body) || window.parent.Alpine.$data(window.parent.document.querySelector('[x-data]'));
+                        if (hubData && typeof hubData.closeApp === 'function') { hubData.closeApp(); return; }
+                    }
+                }
+            } catch {
+                if (window.parent && window.parent !== window) { window.parent.postMessage({ action: 'closePblModal' }, '*'); return; }
+            }
+            if (window.opener) window.close();
+            else if (window.parent === window) window.location.href = 'index.html';
+        }
 
         document.addEventListener('DOMContentLoaded', () => {
-            
-            // 1. PARTICLES INIT
-            if (window.particlesJS) {
+            loadEmployeeData();
+            renderStarterChips(defaultStarters);
+            setTimeout(() => document.getElementById('searchBox').focus(), 250);
+
+            if (window.particlesJS && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 particlesJS("particles-js", {
-                    "particles": {
-                        "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
-                        "color": { "value": "#3191d1" },
-                        "shape": { "type": "circle" },
-                        "opacity": { "value": 0.5, "random": false },
-                        "size": { "value": 3, "random": true },
-                        "line_linked": { "enable": true, "distance": 150, "color": "#3191d1", "opacity": 0.4, "width": 1 },
-                        "move": { "enable": true, "speed": 3, "direction": "none", "random": false, "straight": false, "out_mode": "out", "bounce": false }
-                    },
-                    "interactivity": {
-                        "detect_on": "canvas",
-                        "events": { "onhover": { "enable": true, "mode": "repulse" }, "onclick": { "enable": true, "mode": "push" }, "resize": true },
-                        "modes": { "grab": { "distance": 400, "line_linked": { "opacity": 1 } }, "bubble": { "distance": 400, "size": 40, "duration": 2, "opacity": 8, "speed": 3 }, "repulse": { "distance": 200, "duration": 0.4 }, "push": { "particles_nb": 4 }, "remove": { "particles_nb": 2 } }
-                    },
-                    "retina_detect": true
+                    particles: { number: { value: 45, density: { enable: true, value_area: 900 } }, color: { value: "#38bdf8" }, shape: { type: "circle" }, opacity: { value: 0.35 }, size: { value: 2.5, random: true }, line_linked: { enable: true, distance: 145, color: "#38bdf8", opacity: 0.24, width: 1 }, move: { enable: true, speed: 1.6, out_mode: "out" } },
+                    interactivity: { detect_on: "window", events: { onhover: { enable: true, mode: "repulse" }, onclick: { enable: false }, resize: true }, modes: { repulse: { distance: 105, duration: 0.4 } } },
+                    retina_detect: true
                 });
             }
 
-            // 2. THEME & CLOCK LOGIC
-            function setupThemeSwitcher() {
-                const themeSwitcher = document.getElementById('theme-switcher');
-                const colorBarContainer = document.getElementById('color-bar-container');
-                const darkModeToggle = document.getElementById('dark-mode-toggle');
-                const themeFabBtn = document.getElementById('theme-fab-btn');
-                const root = document.documentElement;
-
-                if (!themeSwitcher) return;
-
-                const colorThemes = [ 
-    { name: 'Default Blue', color: '#3191d1', rgb: '49, 145, 209' }, 
-    { name: 'Teal', color: '#008080', rgb: '0, 128, 128' }, 
-    { name: 'Purple', color: '#8e44ad', rgb: '142, 68, 173'}, 
-    { name: 'PBL Green', color: '#27ae60', rgb: '39, 174, 96' }, 
-    { name: 'Modern Orange', color: '#d35400', rgb: '211, 84, 0' }, 
-    { name: 'Professional Indigo', color: '#34495e', rgb: '52, 73, 94' }, 
-    { name: 'Crimson Red', color: '#c0392b', rgb: '192, 57, 43'}, 
-    { name: 'Magenta', color: '#d81b60', rgb: '216, 27, 96' } 
-];
-                
-                const applyTheme = (color, rgb) => { 
-                    root.style.setProperty('--theme-primary', color); 
-                    root.style.setProperty('--primary-color', color); 
-                    root.style.setProperty('--primary-color-rgb', rgb); 
-                    localStorage.setItem('pbl-theme-color', color); 
-                    localStorage.setItem('pbl-theme-rgb', rgb); 
-                };
-                
-                colorBarContainer.innerHTML = colorThemes.map(t => `<div class="color-segment" onclick="applyTheme('${t.color}', '${t.rgb}')" style="background-color: ${t.color};" title="${t.name}"></div>`).join('');
-                
-                // Force Assign onclick via JS to ensure it works
-                const segments = colorBarContainer.querySelectorAll('.color-segment');
-                segments.forEach((seg, index) => {
-                    const theme = colorThemes[index];
-                    seg.onclick = (e) => {
-                        e.stopPropagation();
-                        applyTheme(theme.color, theme.rgb);
-                    };
-                });
-
-                themeFabBtn.addEventListener('click', (e) => { 
-                    e.stopPropagation(); 
-                    themeSwitcher.classList.toggle('active'); 
-                });
-                
-                document.addEventListener('click', (e) => { 
-                    if (!themeSwitcher.contains(e.target)) themeSwitcher.classList.remove('active'); 
-                });
-                
-                darkModeToggle.addEventListener('change', () => { 
-                    const mode = darkModeToggle.checked ? 'dark' : 'light';
-                    root.setAttribute('data-theme', mode); 
-                    localStorage.setItem('pbl-theme-mode', mode); 
-                });
-
-                // Load Saved Settings
-                const savedColor = localStorage.getItem('pbl-theme-color'), savedRgb = localStorage.getItem('pbl-theme-rgb'), savedMode = localStorage.getItem('pbl-theme-mode');
-                if (savedColor && savedRgb) applyTheme(savedColor, savedRgb);
-                if (savedMode) { root.setAttribute('data-theme', savedMode); darkModeToggle.checked = (savedMode === 'dark'); }
-            }
-
-            function updateClocks() {
-                const now = new Date();
-                const indiaTime = new Date(now.toLocaleString("en-US", {timeZone: "Asia/Kolkata"}));
-                document.getElementById('india-hour').textContent = indiaTime.getHours().toString().padStart(2, '0');
-                document.getElementById('india-minute').textContent = indiaTime.getMinutes().toString().padStart(2, '0');
-                document.getElementById('india-ampm').textContent = indiaTime.getHours() >= 12 ? 'PM' : 'AM';
-                document.querySelector('#india-clock .date').textContent = indiaTime.toLocaleDateString('en-GB');
-                
-                const germanTime = new Date(now.toLocaleString("en-US", {timeZone: "Europe/Berlin"}));
-                document.getElementById('german-hour').textContent = germanTime.getHours().toString().padStart(2, '0');
-                document.getElementById('german-minute').textContent = germanTime.getMinutes().toString().padStart(2, '0');
-                document.getElementById('german-ampm').textContent = germanTime.getHours() >= 12 ? 'PM' : 'AM';
-                document.querySelector('#german-clock .date').textContent = germanTime.toLocaleDateString('en-GB');
-            }
-
-            // 3. CHARACTER COUNTER LOGIC
-            const suggestionInput = document.getElementById('suggestion');
-            const charCountDisplay = document.getElementById('charCount');
-            const minLength = 20;
-
-            suggestionInput.addEventListener('input', function() {
-                const currentLength = this.value.length;
-                charCountDisplay.textContent = `${currentLength} / ${minLength} chars`;
-
-                if (currentLength < minLength) {
-                    charCountDisplay.style.color = "#e74c3c"; // Red
-                } else {
-                    charCountDisplay.style.color = "#2ecc71"; // Green
-                }
-            });
-
-            // 4. SEARCH & KEYBOARD NAV LOGIC
-            const searchBox = document.getElementById('searchBox'), dropdown = document.getElementById('dropdown');
-            let employeeList = [];
+            const searchBox = document.getElementById('searchBox');
+            const dropdown = document.getElementById('dropdown');
             let currentFocus = -1;
 
-            // 🚀 Safe Employee Data Fetcher
-            async function loadEmployeeData() {
-                try {
-                    const res = await fetch(`${SCRIPT_URL}?action=getEmployeeList`);
-                    const data = await res.json();
-                    const raw = Array.isArray(data) ? data : (data.employees || data.data || []);
-                    // Object ho ya string, safe readable string me convert karna
-                    employeeList = raw.map(item => (typeof item === 'object' && item !== null) ? (item.name || item.fullName || '') : String(item)).filter(Boolean);
-                } catch (e) { 
-                    console.error("Failed to load employees", e); 
-                }
-            }
-
-            searchBox.addEventListener('input', function() {
+            searchBox.addEventListener('input', function () {
                 const val = this.value.toLowerCase().trim();
-                dropdown.innerHTML = '';
-                currentFocus = -1;
-                if (val.length > 0) {
-                    if (!Array.isArray(employeeList)) return;
-                    // Safe filter jo kabhi crash nahi hoga
-                    const matches = employeeList.filter(n => {
-                        const str = (typeof n === 'object' && n !== null) ? (n.name || '') : String(n);
-                        return str.toLowerCase().includes(val);
+                dropdown.innerHTML = ''; currentFocus = -1;
+                if (!val) { dropdown.classList.add('hidden'); return; }
+                const matches = employeeRecords.filter(e =>
+                    e.fullName.toLowerCase().includes(val) ||
+                    e.pfCode.toLowerCase().includes(val) ||
+                    e.department.toLowerCase().includes(val)
+                ).slice(0, 25);
+
+                if (matches.length > 0) {
+                    dropdown.classList.remove('hidden');
+                    matches.forEach(emp => {
+                        const div = document.createElement('div');
+                        div.className = 'dropdown-item px-3 py-2 rounded-lg text-xs cursor-pointer text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-slate-800 flex items-center justify-between gap-2 transition';
+                        div.innerHTML = `<div class="min-w-0"><span class="font-semibold block truncate text-[13px]">${escHtml(emp.fullName)}</span><span class="text-[10px] text-slate-400">${escHtml(emp.department)} • Noida HQ</span></div><span class="font-mono text-[10.5px] text-sky-600 dark:text-sky-400 shrink-0">${escHtml(emp.pfCode || 'N/A')}</span>`;
+                        div.onclick = () => selectEmployeeObj(emp);
+                        dropdown.appendChild(div);
                     });
-
-                    if (matches.length > 0) {
-                        dropdown.classList.add('active');
-                        matches.forEach(item => {
-                            const nameStr = (typeof item === 'object' && item !== null) ? (item.name || '') : String(item);
-                            const div = document.createElement('div');
-                            div.className = 'dropdown-item';
-                            const parts = nameStr.split(' (PF:');
-                            div.innerHTML = parts.length > 1 ? `${parts[0]} <span style="font-size:0.8em;color:#888;">PF: ${parts[1].replace(')', '')}</span>` : nameStr;
-                            div.onclick = () => selectEmployee(nameStr);
-                            dropdown.appendChild(div);
-                        });
-                    } else dropdown.classList.remove('active');
-                } else dropdown.classList.remove('active');
-            });
-
-            // 🚀 Universal Bulletproof Auto-Fill for PF & Dept
-            async function selectEmployee(nameStr) {
-                // 1. Dropdown string se Name aur PF Code extract karna: "Ramesh Kumar (PF: DL/25629/xxx)"
-                const parts = nameStr.split(/\s*\(PF:\s*/i);
-                const cleanName = parts[0].trim();
-                const extractedPf = parts[1] ? parts[1].replace(")", "").trim() : "";
-
-                searchBox.value = cleanName;
-                document.getElementById('fullName').value = cleanName;
-                dropdown.classList.remove('active');
-                document.getElementById('suggestion').focus();
-
-                // 2. Instant UI populate (Network delay se pehle hi PF fill ho jayega)
-                document.getElementById('pfCode').value = extractedPf || "Fetching...";
-                document.getElementById('department').value = "Fetching...";
-
-                // 3. API se Department aur verify kiya hua PF Code fetch karna
-                try {
-                    const res = await fetch(`${SCRIPT_URL}?action=getEmployeeDetails&name=${encodeURIComponent(cleanName)}`);
-                    const data = await res.json();
-                    const emp = (data && data.data) ? data.data : data;
-
-                    if (emp && (emp.name || emp.department || emp.pfCode)) {
-                        document.getElementById('department').value = emp.department || emp.dept || "Production";
-                        // Kisi bhi key me PF code mile (pfCode / empId / pf), use karo ya extractedPf fallback
-                        const resolvedPf = emp.pfCode || emp.empId || emp.employeeId || emp.pf || emp.PF || extractedPf;
-                        document.getElementById('pfCode').value = (resolvedPf && resolvedPf !== "undefined") ? resolvedPf : (extractedPf || "--");
-                    } else {
-                        if (extractedPf) document.getElementById('pfCode').value = extractedPf;
-                        document.getElementById('department').value = "Production";
-                    }
-                } catch(e) {
-                    console.warn("Details fetch failed, using fallback:", e);
-                    document.getElementById('pfCode').value = extractedPf || "--";
-                    document.getElementById('department').value = "Production";
-                }
-            }
-
-            // Keyboard Navigation (Single & Clean)
-            searchBox.addEventListener('keydown', function(e) {
-                let items = dropdown.getElementsByClassName('dropdown-item');
-                if (e.key === 'ArrowDown') {
-                    currentFocus++;
-                    addActive(items);
-                } else if (e.key === 'ArrowUp') {
-                    currentFocus--;
-                    addActive(items);
-                } else if (e.key === 'Enter') {
-                    e.preventDefault();
-                    if (currentFocus > -1 && items[currentFocus]) {
-                        items[currentFocus].click();
-                    }
+                } else {
+                    dropdown.innerHTML = '<div class="px-3 py-2.5 text-xs text-slate-400 text-center">No Noida HQ employee found</div>';
+                    dropdown.classList.remove('hidden');
                 }
             });
 
-            function addActive(x) {
-                if (!x) return false;
-                removeActive(x);
-                if (currentFocus >= x.length) currentFocus = 0;
-                if (currentFocus < 0) currentFocus = x.length - 1;
-                x[currentFocus].classList.add('focused');
-                x[currentFocus].scrollIntoView({ block: 'nearest' });
+            searchBox.addEventListener('keydown', function (e) {
+                const items = dropdown.getElementsByClassName('dropdown-item');
+                if (!items.length || dropdown.classList.contains('hidden')) return;
+                if (e.key === 'ArrowDown') { e.preventDefault(); currentFocus++; highlight(items); }
+                else if (e.key === 'ArrowUp') { e.preventDefault(); currentFocus--; highlight(items); }
+                else if (e.key === 'Enter') { e.preventDefault(); (currentFocus > -1 ? items[currentFocus] : items[0])?.click(); searchBox.blur(); }
+            });
+            function highlight(items) {
+                for (let i = 0; i < items.length; i++) items[i].classList.remove('active-focus');
+                if (currentFocus >= items.length) currentFocus = 0;
+                if (currentFocus < 0) currentFocus = items.length - 1;
+                items[currentFocus].classList.add('active-focus');
+                items[currentFocus].scrollIntoView({ block: 'nearest' });
             }
 
-            function removeActive(x) {
-                for (let i = 0; i < x.length; i++) {
-                    x[i].classList.remove('focused');
-                }
-            }
+            document.getElementById('clearNameBtn').onclick = () => {
+                resetEmployeeField();
+                searchBox.focus();
+            };
 
+            // Capture phase (true) closes dropdown immediately when clicking anywhere inside modal-shell
             document.addEventListener('click', (e) => {
-                if (!e.target.closest('.form-group')) dropdown.classList.remove('active');
-            });
+                const wrap = searchBox.closest('.dropdown-wrapper');
+                if (wrap && !wrap.contains(e.target)) dropdown.classList.add('hidden');
+            }, true);
 
-            // 5. SUBMIT LOGIC
-            document.getElementById('suggestionForm').addEventListener('submit', (e) => {
-                e.preventDefault();
-                const btn = document.getElementById('submitBtn');
-                const name = document.getElementById('searchBox').value;
-                // ... (Variables section)
-const suggestion = document.getElementById('suggestion').value;
-const department = document.querySelector('input[name="TargetDept"]:checked');
-// 👇 NEW VARIABLE
-const feedbackType = document.querySelector('input[name="SuggestionType"]:checked');
+            document.querySelectorAll('input[name="SuggestionType"]').forEach(r => r.addEventListener('change', function () {
+                applyMoodTheme(this.value);
+                updateProgressSteps();
+            }));
+            document.querySelectorAll('input[name="TargetDept"]').forEach(r => r.addEventListener('change', updateProgressSteps));
 
-// ... (Validation section)
-if (!name) { 
-    alert("Please select your Employee Name."); 
-    return; 
-}
-// 👇 NEW CHECK ADDED HERE
-if (!feedbackType) {
-    alert("Please select a Type of Feedback (Improvement, Complaint, etc).");
-    return;
-}
-if (suggestion.length < 20) { 
-    alert("Suggestion is too short (min 20 chars). Please explain more."); 
-    return; 
-}
-if (!department) { 
-    alert("Please select a Department."); 
-    return; 
-}
-// ...
-
-                btn.disabled = true;
-                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-
-                const formData = new FormData(e.target);
-                const data = Object.fromEntries(formData.entries());
-                data['Department'] = data['TargetDept']; 
-
-                fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(data) })
-                .then(res => res.json())
-                .then(result => {
-                    if (result.status === 'success') {
-                        confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
-                        document.getElementById('successOverlay').style.display = 'flex';
-                    } else {
-                        alert("Error: " + result.message);
-                        btn.disabled = false; btn.innerHTML = 'Submit Suggestion';
-                    }
-                })
-                .catch(err => {
-                    alert("Network Error.");
-                    btn.disabled = false; btn.innerHTML = 'Submit Suggestion';
-                });
-            });
-
-            // 🚀 CLEAN INIT (Crash-Free: Dead clock & missing footer calls removed)
-            setupThemeSwitcher();
-            loadEmployeeData();
-        });
-      		
-		function closeModalWindow() {
-            try {
-                if (window.parent) {
-                    const parentApp = window.parent.Alpine && window.parent.document.querySelector('[x-data]') 
-                        ? window.parent.Alpine.$data(window.parent.document.querySelector('[x-data]')) 
-                        : null;
-                    if (parentApp && typeof parentApp.closeApp === 'function') {
-                        parentApp.closeApp();
-                        return;
-                    }
+            document.getElementById('suggestion').addEventListener('input', function () {
+                const len = this.value.trim().length, minLen = 20;
+                const badge = document.getElementById('charCount'), bar = document.getElementById('charProgressBar');
+                bar.style.width = Math.min(100, Math.round((len / minLen) * 100)) + '%';
+                if (len >= minLen) {
+                    badge.textContent = `${len} chars ✓`;
+                    badge.className = 'text-[10.5px] font-mono font-bold text-emerald-500';
+                    bar.className = 'h-full rounded-full bg-emerald-500 transition-all duration-300';
+                } else {
+                    badge.textContent = `${len} / ${minLen} min`;
+                    badge.className = 'text-[10.5px] font-mono font-bold text-rose-500';
+                    bar.className = 'h-full rounded-full bg-rose-500 transition-all duration-300';
                 }
-            } catch (e) {}
-            window.close();
-        }
-		
+                updateProgressSteps();
+            });
+
+            // Submit Handler (Synced 100% with Code.gs + 18s Timeout + Zero LocalStorage Leak)
+            let isSubmitting = false;
+            document.getElementById('suggestionForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (isSubmitting) return;
+
+                const name = isAnonymousMode ? 'Anonymous' : document.getElementById('fullName').value;
+                const feedbackType = document.querySelector('input[name="SuggestionType"]:checked');
+                const targetDept = document.querySelector('input[name="TargetDept"]:checked');
+                const topic = document.getElementById('topicInput').value.trim();
+                const text = document.getElementById('suggestion').value.trim();
+
+                if (!isAnonymousMode && (!isNameSelected || !name)) return showToast("Please select your Employee Name or switch to Anonymous.");
+                if (!feedbackType) return showToast("Please select a Type of Feedback.");
+                if (!targetDept) return showToast("Please select the Concerned Department.");
+                if (text.length < 20) return showToast("Suggestion is too short — please write at least 20 characters.");
+
+                isSubmitting = true;
+                const btn = document.getElementById('submitBtn');
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> <span>Sending Feedback...</span>';
+
+                const formattedSuggestion = topic ? `[${topic}] - ${text}` : text;
+                const data = {
+                    action: 'suggestion',
+                    formType: 'suggestion',
+                    Name: isAnonymousMode ? 'Anonymous' : name,
+                    UserDepartment: isAnonymousMode ? 'Confidential' : (document.getElementById('department').value || 'Production'),
+                    'PF Code': isAnonymousMode ? 'ANON' : (document.getElementById('pfCode').value || 'N/A'),
+                    SuggestionType: feedbackType.value,
+                    TargetDept: targetDept.value,
+                    Department: targetDept.value,
+                    Suggestion: formattedSuggestion
+                };
+
+                try {
+                    const res = await fetchWithTimeout(SCRIPT_URL, { method: 'POST', body: JSON.stringify(data) }, 18000);
+                    const result = await res.json();
+                    if (result.status !== 'success') throw new Error(result.message || "Submission failed.");
+
+                    const refId = result.suggestionId || `SUG-${Date.now()}`;
+                    document.getElementById('recRefId').textContent = refId;
+                    document.getElementById('recName').textContent = isAnonymousMode ? 'Anonymous (Private)' : data.Name;
+                    document.getElementById('recType').textContent = data.SuggestionType;
+                    document.getElementById('recTarget').textContent = data.TargetDept;
+                    document.getElementById('recMessage').textContent = formattedSuggestion;
+
+                    lastReceiptText = `PBL Digital Suggestion Receipt (Noida HQ)\nRef ID: ${refId}\nSubmitted By: ${isAnonymousMode ? 'Anonymous' : data.Name}\nFeedback Type: ${data.SuggestionType}\nConcerned Dept: ${data.TargetDept}\nMessage: "${formattedSuggestion}"`;
+
+                    document.getElementById('suggestionForm').classList.add('hidden');
+                    document.getElementById('progressRibbon').classList.add('hidden');
+                    document.getElementById('receiptView').classList.remove('hidden');
+                    if (typeof confetti === 'function') confetti({ particleCount: 150, spread: 75, origin: { y: 0.6 }, zIndex: 99999 });
+                } catch (err) {
+                    const msg = err?.name === 'AbortError'
+                        ? 'Request timed out (18s). Check network before retrying.'
+                        : ('Error: ' + (err.message || 'Network Error'));
+                    showToast(msg);
+                    isSubmitting = false;
+                    btn.disabled = false;
+                    btn.innerHTML = '<span>Submit Suggestion</span> <i class="fa-solid fa-paper-plane text-sm"></i>';
+                }
+            });
+        });
+
+        // Smart Keyboard Shortcuts (Ctrl+Enter submits; Esc closes dropdown -> modal)
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                const form = document.getElementById('suggestionForm');
+                if (!form.classList.contains('hidden')) {
+                    e.preventDefault();
+                    form.requestSubmit();
+                }
+                return;
+            }
+            if (e.key === 'Escape') {
+                const drop = document.getElementById('dropdown');
+                if (!drop.classList.contains('hidden')) { drop.classList.add('hidden'); return; }
+                closeModalWindow();
+            }
+        });
     </script>
 </body>
 </html>
