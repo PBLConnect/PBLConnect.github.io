@@ -1,20 +1,68 @@
 [
   {
-    "title": "Attendance Card Signing",
-    "text": "Sign your physical card at the Guard Room desk before entering office premises. Unsigned entries will be marked absent.",
-    "date": "2026-09-09",
+    "title": "IT, ISO & POSH Awareness Training",
+    "text": "Mandatory Annual IT Security, ISO/GDPR & POSH Awareness Training is scheduled for Monday, 11th Jan 2027. Attendance is compulsory for all Noida & Dehradun staff.",
+    "date": "2027-01-11",
+    "author": "IT & HR Department"
+  },
+  {
+    "title": "90-Day Password Security Policy",
+    "text": "All workstations require a minimum 10-character complex password (Upper, Lower, Number & Symbol) rotated every 90 days (last 10 blocked). 5 wrong attempts lock account for 15 minutes — never share credentials.",
+    "date": "2026-12-10",
+    "author": "IT Department"
+  },
+  {
+    "title": "Workstation Lock & Clean Desk Policy",
+    "text": "Always lock your screen (Win + L) whenever stepping away from your desk and keep sensitive client printouts secured as per ISO & GDPR standards.",
+    "date": "2026-12-12",
+    "author": "IT Department"
+  },
+  {
+    "title": "In-House Server File Storage Rule",
+    "text": "Save all official project files strictly on the Company In-House Server. Local Desktop and C: drive data are not backed up and cannot be recovered on failure.",
+    "date": "2026-12-14",
+    "author": "IT Department"
+  },
+  {
+    "title": "Daily Attendance Card & Punctuality",
+    "text": "All employees must sign their physical attendance card at the Guard Room desk upon arrival. Unsigned or missing entries will be treated as absent.",
+    "date": "2026-12-15",
     "author": "HR Department"
   },
   {
-    "title": "Lock Your Workstation",
-    "text": "Always lock your screen (Win + L) when stepping away from your desk. Leaving systems unlocked violates security policy.",
-    "date": "2026-09-10",
+    "title": "Anti-Phishing & USB Security Alert",
+    "text": "Do not click suspicious links, open unknown attachments, or connect personal USB devices. Forward phishing emails to IT and unplug LAN immediately if malware is suspected.",
+    "date": "2026-12-18",
     "author": "IT Department"
   },
   {
-    "title": "IT Awareness Training",
-    "text": "Mandatory Annual IT Awareness Training is scheduled for Monday, 12th Oct 2026. All staff must attend the session.",
-    "date": "2026-10-12",
+    "title": "Daily Output Form Submission",
+    "text": "All production team members must submit their completed records and hours on the PBL Connect Daily Output Form before logging off their shift.",
+    "date": "2026-12-21",
+    "author": "HR & Operations"
+  },
+  {
+    "title": "Christmas & New Year Celebration",
+    "text": "Wishing everyone a joyful holiday season! Note that 25th Dec (Christmas) and 1st Jan (New Year) are Restricted Holidays — apply at least 3 days in advance via Leave Hub.",
+    "date": "2026-12-24",
+    "author": "HR Department"
+  },
+  {
+    "title": "IT Ticket Dispatch for Floor Support",
+    "text": "For any hardware, Citrix, printer, or network issue, please raise a ticket via PBL Connect with your exact Asset ID (e.g., NOD-PRD-xxx) for fast engineer assignment.",
+    "date": "2027-01-04",
     "author": "IT Department"
+  },
+  {
+    "title": "Annual Leave Cycle Reset (31st March)",
+    "text": "All PL, CL, and SL leave balances will reset on 31st March 2027 for the new financial year. Check your live remaining balance anytime in the Leave Policy or Leave Hub.",
+    "date": "2027-03-31",
+    "author": "HR Department"
+  },
+  {
+    "title": "Annual Leave Encashment Payout",
+    "text": "All remaining PL, CL, and SL leaves as of 31st March will be encashed on 15th April 2027 with a performance-linked bonus of 0% to +40% extra payout.",
+    "date": "2027-04-15",
+    "author": "HR Department"
   }
 ]
