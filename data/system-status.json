@@ -6,7 +6,7 @@
       "1. 'systems' list mein uss system ko dhoondhe jiska status badalna hai.",
       "2. Uska 'status' inme se ek karein: 'ok' (sab theek hai), 'warn' (slow hai ya problem hai), ya 'down' (band hai).",
       "3. Icon, color aur default message apne aap templates se aa jayenge.",
-      "4. (Optional) Agar koi khaas message dena hai, to ek nayi line add karein: \"message\": \"Yahan apna message likhein.\""
+      "4. (Optional) Sirf jab status 'warn' ya 'down' ho tab alag se \"message\" line add karein."
     ],
     "example_ok": {
       "tip": "Example 1: Agar Internet theek kaam kar raha hai, to bas itna likhein:",
@@ -26,31 +26,29 @@
   },
 
   "systems": [
-    { 
-      "name": "Internet Leased Line", 
-      "status": "ok" 
+    {
+      "name": "Internet Leased Line",
+      "status": "ok"
     },
-    { 
-      "name": "FileZilla Server (DDN)", 
-      "status": "ok" 
+    {
+      "name": "FileZilla Server (DDN)",
+      "status": "ok"
     },
     {
       "name": "Citrix (Web Page)",
-      "status": "warn",
-      "message": "We are observing slow login times. The team is investigating."
+      "status": "ok"
     },
-    { 
-      "name": "Rediff Mail", 
-      "status": "down" 
+    {
+      "name": "Rediff Mail",
+      "status": "ok"
     },
-    { 
-      "name": "DC & ADC", 
-      "status": "ok" 
+    {
+      "name": "DC & ADC",
+      "status": "ok"
     },
     {
       "name": "PBL (Linux Server)",
-      "status": "ok",
-      "message": "The server is currently under emergency maintenance. Please wait."
+      "status": "ok"
     }
   ]
 }
