@@ -122,7 +122,7 @@ window.PBL_LEADER_CUSTOM_PIN = "";
 window.pblVerifyLeaderKey = function (input) {
     const clean = String(input || "").trim();
     if (!clean) return false;
-    if (window.PBL_LEADER_CUSTOM_PIN && clean === window.PBL_LEADER_CUSTOM_PIN) return true;
+    if (window.PBL_LEADER_CUSTOM_PIN) return clean === window.PBL_LEADER_CUSTOM_PIN;
     return window.pblVerifyStreamKey(clean);
 };
 
