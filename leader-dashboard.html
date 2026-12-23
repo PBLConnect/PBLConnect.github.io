@@ -606,24 +606,41 @@
             toastTimer = setTimeout(() => { bar.classList.add('opacity-0', 'translate-y-6'); bar.classList.remove('opacity-100', 'translate-y-0'); }, 2800);
         }
 
-        // --- 1. LEADER AUTH GATE (+ 1-Time 30s Handoff from 'vikas' shortcut!) ---
+        // --- 1. LEADER AUTH GATE (Hash + localStorage 1-Time 60s Handoff from 'vikas') ---
         function checkLeaderGate() {
             const gate = document.getElementById('leaderAuthGate');
             if (sessionStorage.getItem('pbl_leader_auth') === 'granted') {
                 gate.classList.remove('show');
                 return true;
             }
+
+            let grantedByHandoff = false;
+
+            // Check 1: URL hash handoff (#h=timestamp) — works even if localStorage blocked
+            const hashMatch = window.location.hash.match(/#h=(\d+)/);
+            if (hashMatch) {
+                const hashTs = parseInt(hashMatch[1], 10);
+                try { history.replaceState(null, '', window.location.pathname); } catch {}
+                if (hashTs > 0 && Math.abs(Date.now() - hashTs) <= 60000) {
+                    grantedByHandoff = true;
+                }
+            }
+
+            // Check 2: localStorage handoff backup
             try {
-                const handoffTs = parseInt(localStorage.getItem('pbl_leader_handoff') || '0', 10);
-                if (handoffTs > 0) {
+                const lsTs = parseInt(localStorage.getItem('pbl_leader_handoff') || '0', 10);
+                if (lsTs > 0) {
                     localStorage.removeItem('pbl_leader_handoff');
-                    if (Date.now() - handoffTs <= 30000) {
-                        sessionStorage.setItem('pbl_leader_auth', 'granted');
-                        gate.classList.remove('show');
-                        return true;
-                    }
+                    if (Math.abs(Date.now() - lsTs) <= 60000) grantedByHandoff = true;
                 }
             } catch {}
+
+            if (grantedByHandoff) {
+                sessionStorage.setItem('pbl_leader_auth', 'granted');
+                gate.classList.remove('show');
+                return true;
+            }
+
             gate.classList.add('show');
             setTimeout(() => document.getElementById('leaderPassInput')?.focus(), 80);
             return false;
