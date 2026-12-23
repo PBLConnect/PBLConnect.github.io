@@ -1722,8 +1722,10 @@
                     buffer = (buffer + e.key.toLowerCase()).slice(-secret.length);
                     if (buffer === secret) {
                         buffer = '';
-                        showToast('Launching Leader Mission Control...', 'success');
-                        window.open('leader-dashboard.html', '_blank', 'noopener,noreferrer');
+                        const ts = Date.now();
+                        try { localStorage.setItem('pbl_leader_handoff', String(ts)); } catch {}
+                        showToast('Launching Mission Control (Auto-Unlock)...', 'success');
+                        window.open(`leader-dashboard.html?t=${ts}#h=${ts}`, '_blank', 'noopener,noreferrer');
                     }
                 }
             });
