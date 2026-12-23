@@ -13,7 +13,7 @@ var MASTER_API_URL = window.PBL_MASTER_API_URL;
 var LEAVE_API_URL = window.PBL_MASTER_API_URL;
 
 // 🔹 App Version (Cache versioning ke liye - Date.now() ki jagah)
-window.PBL_APP_VERSION = "v2.6";
+window.PBL_APP_VERSION = "v2.7";
 
 // 🔹 Unified Theme Storage Key (Har page ab same key use karega)
 window.PBL_THEME_KEY = "theme";
