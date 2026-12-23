@@ -2,788 +2,1810 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apply Leave - PBL Connect</title>
-    
-    <!-- Favicon -->
-    <link rel="icon" href="assets/images/pbl-logo.png" type="image/png"> 
-    
-    <!-- Icons & Fonts -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Global Styles -->
-    <link rel="stylesheet" href="assets/css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Leave &amp; Policy Hub | PBL Connect (Noida HQ)</title>
+    <link rel="icon" type="image/png" href="assets/images/pbl-logo.png">
 
-    <!-- Config & Libraries -->
     <script src="config.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <!-- 🌌 Particles.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
 
     <style>
-        /* =========================================
-           1. DASHBOARD VARIABLES & THEME
-           ========================================= */
-        :root {
-            /* Default Violet Theme */
-            --primary: #6c5ce7; 
-            --primary-light: #a29bfe;
-            --bg-body: transparent; /* 👈 NAYA: Transparent for parent iframe blending */
-            --surface: #ffffff;
-            --text-main: #2d3436;
-            --text-muted: #636e72;
-            --border: #e2e8f0;
-            
-            --shadow-soft: 0 10px 40px rgba(0,0,0,0.08);
-            --inner-shadow: inset 2px 2px 5px rgba(0,0,0,0.03);
-            
-            /* Leave Colors */
-            --casual-color: #00b894;
-            --sick-color: #ff7675;
-            --privilege-color: #fdcb6e;
-            --lwp-color: #74b9ff;
-            
-            /* Wallet Gradients */
-            --grad-default: linear-gradient(135deg, #6c5ce7, #a29bfe);
-            --grad-casual: linear-gradient(135deg, #00b894, #55efc4);
-            --grad-sick: linear-gradient(135deg, #ff7675, #fab1a0);
-            --grad-privilege: linear-gradient(135deg, #fdcb6e, #ffeaa7);
-            --grad-lwp: linear-gradient(135deg, #74b9ff, #0984e3);
+        :root, [data-accent="blue"] {
+            --accent: #10b981;
+            --accent-glow: rgba(16, 185, 129, 0.35);
+            --accent-soft: rgba(16, 185, 129, 0.13);
+            --wallet-grad: linear-gradient(135deg, #059669 0%, #10b981 55%, #14b8a6 100%);
+        }
+        [data-accent="indigo"] {
+            --accent: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.35);
+            --accent-soft: rgba(99, 102, 241, 0.13);
+            --wallet-grad: linear-gradient(135deg, #4f46e5 0%, #6366f1 55%, #8b5cf6 100%);
+        }
+        [data-accent="emerald"] {
+            --accent: #10b981;
+            --accent-glow: rgba(16, 185, 129, 0.35);
+            --accent-soft: rgba(16, 185, 129, 0.13);
+            --wallet-grad: linear-gradient(135deg, #059669 0%, #10b981 55%, #14b8a6 100%);
+        }
+        [data-accent="rose"] {
+            --accent: #f43f5e;
+            --accent-glow: rgba(244, 63, 94, 0.35);
+            --accent-soft: rgba(244, 63, 94, 0.13);
+            --wallet-grad: linear-gradient(135deg, #e11d48 0%, #f43f5e 55%, #fb7185 100%);
         }
 
-        [data-theme="dark"] {
-            --surface: #0f172a;
-            --text-main: #f1f1f1;
-            --text-muted: #94a3b8;
-            --border: #1e293b;
+        html, body {
+            margin: 0; padding: 0; background-color: transparent !important;
+            font-family: 'Inter', sans-serif; overflow: hidden; -webkit-font-smoothing: antialiased;
         }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
-
-        /* 🚀 BACKGROUND LOCK & CENTER FIX (Makes it look like a Popup) */
-        body {
-            background-color: var(--bg-body);
-            color: var(--text-main);
-            height: 100vh;
-            display: flex;
-            align-items: center;    
-            justify-content: center; 
-            overflow: hidden; 
-            padding: 15px;
-            position: relative;
-        }
-
-        /* 🌌 Particles Canvas */
-        #particles-js {
-            position: fixed;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
-        [data-theme="dark"] ::-webkit-scrollbar-thumb { background: #334155; }
-
-        /* 🚀 NAYA POPUP CONTAINER (Same as IT Ticket) */
-        .popup-modal-container {
-            width: 100%;
-            max-width: 1000px;
-            max-height: 90vh;  
-            background: var(--surface);
-            border-radius: 24px;
-            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.3), 0 0 0 1px rgba(0,0,0,0.05);
-            display: flex;
-            flex-direction: column;
-            overflow: hidden; 
-            animation: modalPop 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            position: relative;
-        }
-        [data-theme="dark"] .popup-modal-container { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.1); }
+        #particles-js { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; background: transparent !important; }
+        .custom-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+        .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 10px; }
+        .dark .custom-scroll::-webkit-scrollbar-thumb { background: rgba(51, 65, 85, 0.8); }
 
         @keyframes modalPop {
-            0% { transform: scale(0.95) translateY(20px); opacity: 0; }
+            0% { transform: scale(0.95) translateY(14px); opacity: 0; }
             100% { transform: scale(1) translateY(0); opacity: 1; }
         }
+        .modal-shell { animation: modalPop 0.34s cubic-bezier(0.16, 1, 0.3, 1); }
 
-        /* HEADER INSIDE POPUP */
-        .page-header {
-            padding: 20px 25px;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: rgba(125, 125, 125, 0.03);
-            flex-shrink: 0;
+        .leave-radio:focus-visible + .leave-card {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+        .leave-radio:checked + .leave-card {
+            border-color: var(--l-color) !important; background: var(--l-bg) !important;
+            box-shadow: 0 10px 24px -6px var(--l-shadow), inset 0 0 0 1px var(--l-color);
+            transform: translateY(-2px);
+        }
+        .dark .leave-radio:checked + .leave-card { background: var(--l-bg-dark) !important; }
+        .leave-radio:checked + .leave-card .l-icon { transform: scale(1.08) rotate(-4deg); box-shadow: 0 6px 16px var(--l-shadow); }
+        .leave-radio:checked + .leave-card .l-check { opacity: 1; transform: scale(1); }
+
+        .wallet-card { background: var(--wallet-grad); position: relative; overflow: hidden; transition: background 0.45s ease; }
+        .wallet-card::before {
+            content: ''; position: absolute; top: -55%; right: -35%; width: 190%; height: 190%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, transparent 55%); pointer-events: none;
         }
 
-        .header-left { display: flex; align-items: center; gap: 15px; }
+        .btn-accent { background: var(--wallet-grad); box-shadow: 0 10px 24px -6px var(--accent-glow); }
+        .btn-accent:hover:not(:disabled) { filter: brightness(1.07); transform: translateY(-2px); }
+        .dropdown-item.active-focus { background-color: var(--accent-soft); color: var(--accent); font-weight: 700; }
 
-        .header-icon {
-            width: 45px; height: 45px;
-            background: linear-gradient(135deg, var(--primary), var(--primary-light));
-            color: white; border-radius: 12px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.4em; box-shadow: 0 8px 16px rgba(108, 92, 231, 0.3);
+        /* Policy Accordion & Encashment Slider */
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.34s cubic-bezier(0.4, 0, 0.2, 1); }
+        .accordion-item.active .accordion-content { max-height: 620px; }
+        .accordion-item.active .arrow-icon { transform: rotate(180deg); }
+        .accordion-item.active { border-color: rgba(244, 63, 94, 0.48); }
+        .pf-item.active-focus { background-color: rgba(244, 63, 94, 0.18); color: #fda4af; }
+
+        input[type="range"].bonus-slider {
+            -webkit-appearance: none; height: 6px; border-radius: 99px;
+            background: linear-gradient(90deg, #10b981, #f59e0b, #f43f5e); outline: none;
+        }
+        input[type="range"].bonus-slider::-webkit-slider-thumb {
+            -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%;
+            background: #fff; border: 3px solid #e11d48;
+            box-shadow: 0 2px 8px rgba(225, 29, 72, 0.45); cursor: pointer;
         }
 
-        .page-header h2 { font-size: 1.3em; font-weight: 800; line-height: 1.2; letter-spacing: -0.5px; margin: 0; color: var(--text-main); }
-        .page-header p { font-size: 0.8em; color: var(--text-muted); font-weight: 500; margin-top: 2px;}
+        /* Flatpickr Calendar Polish + Holiday Indicators */
+        .flatpickr-calendar { border-radius: 16px !important; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.22) !important; border: 1px solid #e2e8f0 !important; font-family: 'Inter', sans-serif !important; }
+        .flatpickr-day.selected, .flatpickr-day.startRange, .flatpickr-day.endRange { background: var(--accent) !important; border-color: var(--accent) !important; color: #fff !important; }
+        .flatpickr-day.inRange { background: var(--accent-soft) !important; border-color: transparent !important; box-shadow: -5px 0 0 var(--accent-soft), 5px 0 0 var(--accent-soft) !important; }
+        .flatpickr-day.pbl-govt-hol { background: rgba(16, 185, 129, 0.14); color: #047857; font-weight: 800; border: 1px solid rgba(16, 185, 129, 0.4); }
+        .flatpickr-day.pbl-rh-hol { background: rgba(245, 158, 11, 0.16); color: #b45309; font-weight: 800; border: 1px solid rgba(245, 158, 11, 0.45); }
+        .flatpickr-day.pbl-sunday { color: #e11d48 !important; opacity: 0.72; }
+        .dark .flatpickr-calendar { background: #0f172a !important; border-color: #334155 !important; color: #e2e8f0 !important; }
+        .dark .flatpickr-months .flatpickr-month, .dark .flatpickr-current-month .flatpickr-monthDropdown-months, .dark .flatpickr-weekdays, .dark span.flatpickr-weekday { background: #0f172a !important; color: #94a3b8 !important; fill: #94a3b8 !important; }
+        .dark .flatpickr-day { color: #e2e8f0 !important; }
+        .dark .flatpickr-day:hover { background: #1e293b !important; border-color: #334155 !important; }
+        .dark .flatpickr-day.pbl-govt-hol { background: rgba(16, 185, 129, 0.22); color: #6ee7b7 !important; }
+        .dark .flatpickr-day.pbl-rh-hol { background: rgba(245, 158, 11, 0.22); color: #fcd34d !important; }
+        .dark .flatpickr-day.flatpickr-disabled, .dark .flatpickr-day.prevMonthDay, .dark .flatpickr-day.nextMonthDay { color: #475569 !important; }
+        .dark .flatpickr-months .flatpickr-prev-month, .dark .flatpickr-months .flatpickr-next-month { fill: #cbd5e1 !important; color: #cbd5e1 !important; }
 
-        /* Close Button for parent iframe */
-        .close-app-btn {
-            width: 35px; height: 35px; border-radius: 50%; background: var(--border);
-            display: flex; align-items: center; justify-content: center;
-            color: var(--text-muted); cursor: pointer; border: none;
-            transition: 0.2s; font-size: 1.2em;
+        .ticket-stub-divider { position: relative; border-top: 2px dashed rgba(148, 163, 184, 0.45); }
+        .ticket-stub-divider::before, .ticket-stub-divider::after {
+            content: ''; position: absolute; top: -11px; width: 20px; height: 20px; border-radius: 50%;
+            background: rgba(255, 255, 255, 0.95); border: 1px solid rgba(16, 185, 129, 0.25);
         }
-        .close-app-btn:hover { background: #e74c3c; color: white; transform: rotate(90deg); }
+        .dark .ticket-stub-divider::before, .dark .ticket-stub-divider::after { background: #0b1222; }
+        .ticket-stub-divider::before { left: -34px; }
+        .ticket-stub-divider::after { right: -34px; }
 
-        /* SCROLLABLE FORM AREA */
-        .form-scroll-area {
-            padding: 20px 25px;
-            overflow-y: auto;
-            flex: 1;
-        }
+        #toastBar { transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1); }
 
-        .dashboard-grid {
-    display: grid;
-    grid-template-columns: 1.8fr 1fr; 
-    gap: 25px;
-    align-items: start; /* 👈 NAYA: Ye line boxes ko stretch hone aur khali space banne se rokegi */
-}
-
-        /* === LEFT COLUMN: APPLICATION FORM === */
-        .application-card {
-            background: rgba(125, 125, 125, 0.02);
-            border-radius: 20px;
-            padding: 20px 25px;
-            border: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
+        @media (prefers-reduced-motion: reduce) {
+            .modal-shell { animation: none; }
+            #particles-js { display: none !important; }
         }
 
-        .section-heading {
-            font-size: 0.8em; font-weight: 700; color: var(--text-muted);
-            text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px;
-            display: flex; align-items: center; gap: 8px;
+        @media print {
+            body { overflow: visible !important; background: #fff !important; height: auto !important; }
+            #particles-js, .no-print { display: none !important; }
+            .modal-shell { max-height: none !important; max-width: 100% !important; box-shadow: none !important; border: none !important; }
+            .print-expand { max-height: none !important; overflow: visible !important; }
+            .accordion-content { max-height: none !important; }
         }
-        .section-heading i { color: var(--primary); font-size: 1.2em; }
-
-        /* Identity Row */
-        .identity-row {
-            display: grid; grid-template-columns: 1.5fr 1fr 0.8fr; gap: 15px;
-            padding-bottom: 20px; border-bottom: 1px dashed var(--border);
-        }
-
-        .input-group label { display: block; font-size: 0.7em; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
-        .modern-input {
-            width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border);
-            background: var(--surface); color: var(--text-main); font-weight: 500; font-size: 0.85em;
-            transition: all 0.3s ease; height: 40px; outline: none;
-        }
-        .modern-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.1); }
-        .modern-input.locked { background: rgba(125, 125, 125, 0.03); cursor: default; border-color: transparent; color: var(--text-muted); pointer-events: none; }
-
-        /* Leave Grid */
-        .leave-selector {
-            display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 10px;
-        }
-        .leave-btn {
-            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-            height: 110px; padding: 15px; border-radius: 16px; background: var(--surface);
-            border: 2px solid var(--border); box-shadow: 0 4px 6px rgba(0,0,0,0.02);
-            cursor: pointer; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-        }
-        .leave-option:hover .leave-btn { transform: translateY(-3px); border-color: #cbd5e1; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
-
-        .leave-btn .icon-box {
-            width: 45px; height: 45px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.4em; color: #fff; transition: transform 0.3s ease;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
-        .leave-label { font-size: 0.85em; font-weight: 600; color: var(--text-main); text-align: center; transition: color 0.3s ease; }
-
-        .leave-option:nth-child(1) .icon-box { background: var(--grad-casual); }
-        .leave-option:nth-child(2) .icon-box { background: var(--grad-sick); }
-        .leave-option:nth-child(3) .icon-box { background: var(--grad-privilege); }
-        .leave-option:nth-child(4) .icon-box { background: var(--grad-lwp); }
-
-        .leave-option input { display: none; }
-
-        .leave-option:nth-child(1) input:checked + .leave-btn { background-color: #ecfdf5; border-color: var(--casual-color); }
-        .leave-option:nth-child(2) input:checked + .leave-btn { background-color: #fef2f2; border-color: var(--sick-color); }
-        .leave-option:nth-child(3) input:checked + .leave-btn { background-color: #fffbeb; border-color: var(--privilege-color); }
-        .leave-option:nth-child(4) input:checked + .leave-btn { background-color: #eff6ff; border-color: var(--lwp-color); }
-
-        .leave-option input:checked + .leave-btn { box-shadow: 0 8px 20px rgba(0,0,0,0.05); transform: translateY(-3px); }
-        .leave-option input:checked + .leave-btn .icon-box { transform: scale(1.1) rotate(5deg); }
-        .leave-option:nth-child(1) input:checked + .leave-btn { color: var(--casual-color); }
-        .leave-option:nth-child(2) input:checked + .leave-btn { color: var(--sick-color); }
-        .leave-option:nth-child(3) input:checked + .leave-btn { color: var(--privilege-color); }
-        .leave-option:nth-child(4) input:checked + .leave-btn { color: var(--lwp-color); }
-        .leave-option input:checked + .leave-btn .leave-label { color: currentColor; }
-
-        /* Schedule Section */
-        .date-section {
-            background: var(--surface); border: 1px solid var(--border);
-            border-radius: 14px; padding: 15px 20px;
-            border-left: 5px solid var(--primary); transition: border-color 0.3s ease;
-        }
-        .date-row { display: grid; grid-template-columns: 1.5fr 1fr; gap: 15px; }
-        .date-wrapper { position: relative; }
-        .date-wrapper i { position: absolute; left: 12px; top: 52%; transform: translateY(-50%); color: var(--primary); font-size: 1em; pointer-events: none; }
-        .date-wrapper input { padding-left: 35px; cursor: pointer; }
-
-        /* === RIGHT COLUMN: SIDEBAR WIDGETS === */
-        .sidebar-stack { display: flex; flex-direction: column; gap: 20px; }
-
-        /* Dynamic Leave Wallet */
-        .balance-wallet {
-            background: var(--grad-default); border-radius: 16px; padding: 20px; color: #fff;
-            position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.15); overflow: hidden; 
-            display: none; animation: slideInRight 0.5s ease; transition: background 0.5s ease;
-        }
-        .balance-wallet::before { content:''; position:absolute; top:-40px; right:-40px; width:120px; height:120px; background:rgba(255,255,255,0.15); border-radius:50%; backdrop-filter: blur(5px); }
-        .wallet-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; position: relative; z-index: 2; }
-        .wallet-header h3 { margin: 0; font-size: 0.85em; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
-        
-        .wallet-main { text-align: center; margin-bottom: 15px; position: relative; z-index: 2; }
-        .wallet-main .days { font-size: 3em; font-weight: 800; line-height: 0.9; text-shadow: 2px 2px 10px rgba(0,0,0,0.1); }
-        .wallet-main .label { font-size: 0.65em; opacity: 0.9; font-weight: 600; margin-top: 5px; text-transform: uppercase; letter-spacing: 1px;}
-
-        .balance-pills { display: flex; justify-content: space-between; gap: 8px; position: relative; z-index: 2; }
-        .bal-pill { 
-            background: rgba(0,0,0,0.2); padding: 10px 5px; border-radius: 10px; flex: 1; text-align: center; 
-            backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.1);
-        }
-        .bal-pill strong { display: block; font-size: 1.2em; font-weight: 800; line-height: 1; margin-bottom: 2px; }
-        .bal-pill span { font-size: 0.6em; text-transform: uppercase; opacity: 0.9; font-weight: 700; }
-
-        /* Action Card */
-        .action-card {
-            background: rgba(125, 125, 125, 0.02); border-radius: 16px; padding: 20px;
-            border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; gap: 15px;
-        }
-        textarea.modern-input { height: 90px; resize: none; }
-
-        /* Summary Ticket */
-        .summary-ticket {
-            background: var(--surface); border: 1px dashed var(--border);
-            padding: 12px 15px; border-radius: 12px;
-            display: none; align-items: center; justify-content: space-between;
-        }
-        .st-left { display: flex; align-items: center; gap: 10px; }
-        .st-icon { font-size: 1.2em; color: var(--text-muted); }
-        .st-text h4 { margin: 0; font-size: 0.7em; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
-        .st-text p { margin: 2px 0 0; font-size: 0.85em; font-weight: 600; color: var(--text-main); }
-        .st-right { background: rgba(125, 125, 125, 0.05); padding: 6px 10px; border-radius: 8px; font-weight: 700; font-size: 0.9em; }
-
-        /* Submit Button */
-        .submit-btn {
-            width: 100%; padding: 12px; border: none; border-radius: 12px;
-            background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: #fff;
-            font-size: 1em; font-weight: 700; cursor: pointer;
-            box-shadow: 0 8px 16px rgba(108, 92, 231, 0.3);
-            transition: all 0.3s ease; display: flex; justify-content: center; align-items: center; gap: 8px;
-            flex-shrink: 0;
-        }
-        .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(108, 92, 231, 0.4); }
-        .submit-btn:disabled { background: #b2bec3; cursor: not-allowed; box-shadow: none; transform: none; }
-
-        /* Success Card (Compact) */
-        .success-card {
-            background: var(--surface); border-left: 5px solid #00b894; border-radius: 10px;
-            padding: 12px 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-            display: none; align-items: center; justify-content: space-between;
-            animation: fadeIn 0.4s ease; border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
-        }
-        .success-left { display: flex; align-items: center; gap: 10px; }
-        .success-icon { width: 30px; height: 30px; border-radius: 50%; background: #eef2ff; color: #00b894; display: flex; align-items: center; justify-content: center; font-size: 1em; }
-        .success-text h3 { margin: 0; font-size: 0.9em; color: var(--text-main); font-weight: 800;}
-        .success-text p { margin: 0; font-size: 0.7em; color: var(--text-muted); }
-        .compact-btn { padding: 6px 12px; border-radius: 6px; font-size: 0.75em; font-weight: 700; cursor: pointer; border: 1px solid var(--border); background: var(--bg-body); transition: 0.2s; color: var(--text-main); }
-        .compact-btn:hover { background: #00b894; color: white; border-color: #00b894;}
-
-        /* Dropdown & Utils */
-        .dropdown-wrapper { position: relative; }
-        .dropdown-list {
-            position: absolute; top: 105%; left: 0; width: 100%;
-            background: var(--surface); border-radius: 10px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15); z-index: 1000;
-            max-height: 180px; overflow-y: auto; display: none; padding: 5px; border: 1px solid var(--border);
-        }
-        .dropdown-list.active { display: block; }
-        .dropdown-item { padding: 8px 12px; cursor: pointer; border-bottom: 1px solid var(--border); font-size: 0.85em; border-radius: 6px; }
-        .dropdown-item:hover { background: rgba(125, 125, 125, 0.05); color: var(--primary); }
-        .clear-btn { position: absolute; right: 12px; top: 12px; color: #e74c3c; cursor: pointer; display: none; z-index: 10; font-size: 1.1em; }
-
-        @keyframes slideInRight { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
-
-        /* Toast */
-        .toast-notification {
-            position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(100px);
-            background: var(--surface); padding: 10px 20px; border-radius: 50px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3); border-left: 5px solid #e74c3c;
-            display: flex; align-items: center; gap: 12px; z-index: 9999; opacity: 0; transition: 0.4s; pointer-events: none;
-        }
-
-        /* Mobile */
-        @media (max-width: 900px) {
-            body { padding: 10px; }
-            .popup-modal-container { max-height: 95vh; border-radius: 16px; }
-            .dashboard-grid { grid-template-columns: 1fr; gap: 15px; }
-            .identity-row { grid-template-columns: 1fr; gap: 10px; padding-bottom: 15px; }
-            .leave-selector { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-            .date-row { grid-template-columns: 1fr; gap: 10px; }
-            .page-header { padding: 15px 20px; }
-            .form-scroll-area { padding: 15px 20px; }
-            .leave-btn { height: 90px; padding: 10px; }
-            .leave-btn .icon-box { width: 35px; height: 35px; font-size: 1.1em; }
-        }
-        
-        #page-loader { display: none !important; } /* Hidden inside iframe to prevent weird overlays */
     </style>
 </head>
-<body data-theme="light"> 
-    
-    <!-- 🌌 Particles Background Canvas -->
+
+<body onclick="if(event.target === this || event.target.id === 'particles-js') closeModalWindow()"
+      class="h-[100dvh] w-screen flex items-center justify-center p-2 sm:p-3.5 text-slate-800 dark:text-slate-100 select-none cursor-pointer relative">
+
     <div id="particles-js"></div>
 
-    <!-- 🚀 NAYA POPUP CONTAINER -->
-    <div class="popup-modal-container" style="position: relative; z-index: 10;">
-        
-        <!-- Header -->
-        <div class="page-header">
-            <div class="header-left">
-                <div class="header-icon"><i class="fa-solid fa-umbrella-beach"></i></div>
-                <div>
-                    <h2>Apply Leave</h2>
-                    <p>Request time off, track approvals, and manage balance.</p>
+    <div onclick="event.stopPropagation()"
+         class="modal-shell w-full max-w-[1120px] 2xl:max-w-[1260px] max-h-[96vh] bg-white/95 dark:bg-[#0b1222]/95 backdrop-blur-2xl rounded-[1.85rem] border border-slate-200/90 dark:border-white/10 shadow-[0_28px_70px_-15px_rgba(15,23,42,0.42)] dark:shadow-[0_30px_80px_-15px_rgba(0,0,0,0.85)] overflow-hidden flex flex-col relative z-10 cursor-default">
+
+        <div id="topAccentStrip" class="h-1 w-full transition-all duration-300 shrink-0" style="background: var(--wallet-grad);"></div>
+
+        <!-- HEADER -->
+        <div class="px-5 sm:px-6 py-3 border-b border-slate-200/80 dark:border-white/10 flex items-center justify-between gap-3 bg-gradient-to-r from-emerald-50/80 via-white to-teal-50/50 dark:from-[#0f172a] dark:via-[#0b1222] dark:to-[#0f2424] shrink-0">
+            <div class="flex items-center gap-3 min-w-0">
+                <div id="headerIconBox" class="w-11 h-11 rounded-2xl text-white flex items-center justify-center text-lg shadow-lg border border-white/25 shrink-0 transition-all duration-300" style="background: var(--wallet-grad);">
+                    <i class="fa-solid fa-umbrella-beach"></i>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h2 class="font-heading font-black text-lg sm:text-[21px] tracking-tight text-slate-900 dark:text-white leading-none">
+                            Leave <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-500 dark:from-emerald-400 dark:to-teal-300">&amp; Policy Hub</span>
+                        </h2>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[9.5px] font-mono font-bold uppercase tracking-wider bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/30">
+                            NOIDA HQ • FY APR–MAR
+                        </span>
+                        <span id="resetPill" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[9.5px] font-mono font-bold bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-500/30" title="Annual Reset & 15 Apr Encashment">
+                            <i class="fa-solid fa-coins text-[9px]"></i>
+                            <span id="resetCountdownText">31 Mar: --d</span>
+                        </span>
+                    </div>
+                    <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5 truncate">
+                        Apply leave, check Ref ID status, review annual policy rules &amp; estimate 15th April encashment.
+                    </p>
                 </div>
             </div>
-            <!-- X Button for closing iframe safely (Alpine 3 Direct Logic) -->
-			<button type="button" class="close-app-btn" onclick="try { window.parent.Alpine.$data(window.parent.document.body).closeApp(); } catch(e) { window.location.href='index.html'; }">
-				<i class="fa-solid fa-xmark"></i>
-			</button>
+
+            <div class="flex items-center gap-2 shrink-0 no-print">
+                <!-- 3-Tab Mode Switcher -->
+                <div class="flex bg-slate-100/95 dark:bg-slate-800/90 p-1 rounded-xl border border-slate-200/90 dark:border-slate-700 text-xs font-bold gap-0.5">
+                    <button type="button" id="tab-apply" onclick="switchMode('apply')" class="px-3 py-1.5 rounded-lg transition-all bg-white dark:bg-slate-700 text-emerald-600 dark:text-emerald-300 shadow-sm flex items-center gap-1.5">
+                        <i class="fa-solid fa-pen text-[10px]"></i><span class="hidden sm:inline">Apply</span>
+                    </button>
+                    <button type="button" id="tab-status" onclick="switchMode('status')" class="px-3 py-1.5 rounded-lg transition-all text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-magnifying-glass text-[10px]"></i><span class="hidden sm:inline">Status</span>
+                    </button>
+                    <button type="button" id="tab-policy" onclick="switchMode('policy')" class="px-3 py-1.5 rounded-lg transition-all text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white flex items-center gap-1.5" title="Policy & Encashment">
+                        <i class="fa-solid fa-file-contract text-[10px]"></i><span class="hidden sm:inline">Policy</span><span class="hidden lg:inline">&nbsp;&amp; Encash</span>
+                    </button>
+                </div>
+
+                <!-- Print Policy Button (Auto-shown on Policy tab) -->
+                <button type="button" id="printPolicyBtn" onclick="window.print()" class="hidden items-center justify-center w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300 transition active:scale-95" title="Print Leave Policy">
+                    <i class="fa-solid fa-print text-xs"></i>
+                </button>
+
+                <button type="button" onclick="closeModalWindow()" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/20 dark:hover:text-rose-300 text-slate-400 flex items-center justify-center transition-all active:scale-90 border border-slate-200/75 dark:border-slate-700 group" title="Close (Esc)">
+                    <i class="fa-solid fa-xmark text-sm group-hover:rotate-90 transition-transform duration-200"></i>
+                </button>
+            </div>
         </div>
 
-        <div class="form-scroll-area custom-scroll">
-            <form id="leaveForm" class="dashboard-grid">
+        <!-- PROGRESS RIBBON (Apply Mode) -->
+        <div id="progressRibbon" class="px-5 sm:px-6 py-2 bg-slate-50/90 dark:bg-slate-900/55 border-b border-slate-200/80 dark:border-white/5 flex flex-wrap items-center justify-between gap-2 shrink-0 no-print">
+            <div class="flex items-center gap-2.5 sm:gap-4 text-xs font-bold">
+                <div id="step1" class="flex items-center gap-1.5 text-slate-400 transition-colors"><span class="step-circle w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-[10px] font-mono flex items-center justify-center">1</span><span>Identity</span></div>
+                <i class="fa-solid fa-chevron-right text-[8px] text-slate-300 dark:text-slate-700"></i>
+                <div id="step2" class="flex items-center gap-1.5 text-slate-400 transition-colors"><span class="step-circle w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-[10px] font-mono flex items-center justify-center">2</span><span>Leave Type</span></div>
+                <i class="fa-solid fa-chevron-right text-[8px] text-slate-300 dark:text-slate-700"></i>
+                <div id="step3" class="flex items-center gap-1.5 text-slate-400 transition-colors"><span class="step-circle w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-[10px] font-mono flex items-center justify-center">3</span><span>Schedule</span></div>
+                <i class="fa-solid fa-chevron-right text-[8px] text-slate-300 dark:text-slate-700"></i>
+                <div id="step4" class="flex items-center gap-1.5 text-slate-400 transition-colors"><span class="step-circle w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-[10px] font-mono flex items-center justify-center">4</span><span>Reason</span></div>
+            </div>
+            <span class="hidden sm:inline text-[10.5px] font-mono text-slate-500 dark:text-slate-400"><kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold text-slate-700 dark:text-slate-200">Ctrl</kbd>+<kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold text-slate-700 dark:text-slate-200">↵</kbd> Submit</span>
+        </div>
+
+        <!-- VITAL POLICY RIBBON (Policy Mode) -->
+        <div id="policyVitalRibbon" class="hidden px-5 sm:px-6 py-2.5 bg-slate-50/85 dark:bg-slate-900/55 border-b border-slate-200/75 dark:border-white/5 grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4 shrink-0 text-xs">
+            <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><span class="text-slate-500 dark:text-slate-400 font-medium">CL / SL:</span><span class="font-bold font-mono text-slate-800 dark:text-white">7 + 7 Days</span></div>
+            <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-amber-500"></span><span class="text-slate-500 dark:text-slate-400 font-medium">PL / RH:</span><span class="font-bold font-mono text-slate-800 dark:text-white">18 PL • 2 RH</span></div>
+            <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-rose-500"></span><span class="text-slate-500 dark:text-slate-400 font-medium">Reset &amp; Payout:</span><span class="font-bold font-mono text-rose-600 dark:text-rose-400">31 Mar → 15 Apr</span></div>
+            <div class="flex items-center gap-2 justify-end"><span class="text-[11px] font-mono text-slate-500 dark:text-slate-400"><i class="fa-solid fa-bolt text-amber-500 mr-1"></i> Bonus: <strong class="text-emerald-600 dark:text-emerald-400">0% to +40%</strong></span></div>
+        </div>
+
+        <!-- MAIN BODY -->
+        <div id="modalScrollBody" class="print-expand flex-1 overflow-y-auto custom-scroll p-3.5 sm:p-5">
+
+            <!-- VIEW 1: APPLY LEAVE FORM -->
+            <form id="leaveForm" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
                 <input type="hidden" name="formType" value="leave">
+                <input type="hidden" id="startDate" name="StartDate">
+                <input type="hidden" id="endDate" name="EndDate">
 
-                <!-- LEFT COLUMN: APPLICATION FORM -->
-                <div class="application-card">
-                    
-                    <div class="section-heading"><i class="fas fa-user-circle"></i> Identity</div>
-                    
-                    <div class="identity-row">
-                        <div class="input-group">
-                            <label>Employee Name <span style="color:red">*</span></label>
-                            <div class="dropdown-wrapper">
-                                <input type="text" id="searchBox" class="modern-input" placeholder="Search your name..." autocomplete="off">
-                                <i class="fas fa-times-circle clear-btn" id="clearNameBtn"></i>
-                                <div id="dropdown" class="dropdown-list custom-scroll"></div>
+                <!-- LEFT (7 COLS) -->
+                <div class="lg:col-span-7 flex flex-col gap-3.5">
+
+                    <!-- Identity -->
+                    <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-user-circle text-emerald-500 text-sm"></i><h3 class="font-heading font-black text-[13px] uppercase tracking-wider text-slate-700 dark:text-slate-200">Employee Identity (Noida HQ)</h3></div>
+                            <span class="text-[10px] font-mono text-slate-400">PF-Synced</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                            <div class="sm:col-span-6 relative dropdown-wrapper">
+                                <label for="searchBox" class="block text-[10.5px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Employee Name / PF <span class="text-rose-500">*</span></label>
+                                <div class="relative">
+                                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-500/80 text-xs pointer-events-none"></i>
+                                    <input type="text" id="searchBox" autocomplete="off" placeholder="Search Noida HQ name or PF..."
+                                           class="w-full h-10 pl-9 pr-9 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-800 dark:text-white outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 shadow-sm transition">
+                                    <button type="button" id="clearNameBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-rose-500 hover:text-rose-600 text-base"><i class="fa-solid fa-circle-xmark"></i></button>
+                                </div>
+                                <div id="dropdown" class="hidden absolute top-[calc(100%+6px)] left-0 w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-2xl z-50 max-h-52 overflow-y-auto custom-scroll p-1.5"></div>
+                                <input type="hidden" id="fullName" name="FullName">
                             </div>
-                            <input type="hidden" id="fullName" name="FullName">
-                        </div>
-                        <div class="input-group">
-                            <label>Department</label>
-                            <input type="text" id="department" name="Department" class="modern-input locked" readonly placeholder="--">
-                        </div>
-                        <div class="input-group">
-                            <label>PF Code</label>
-                            <input type="text" id="pfCode" name="EmployeeID" class="modern-input locked" readonly placeholder="--">
+                            <div class="sm:col-span-3">
+                                <label for="department" class="block text-[10.5px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Department</label>
+                                <input type="text" id="department" name="Department" readonly placeholder="--" class="w-full h-10 px-3 rounded-xl bg-slate-100/95 dark:bg-slate-800/60 border border-slate-200/85 dark:border-slate-700/80 text-sm font-semibold text-slate-600 dark:text-slate-300 outline-none cursor-default">
+                            </div>
+                            <div class="sm:col-span-3">
+                                <label for="pfCode" class="block text-[10.5px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">PF Code</label>
+                                <input type="text" id="pfCode" name="EmployeeID" readonly placeholder="--" class="w-full h-10 px-3 rounded-xl bg-slate-100/95 dark:bg-slate-800/60 border border-slate-200/85 dark:border-slate-700/80 text-xs font-mono font-bold text-slate-600 dark:text-slate-300 outline-none cursor-default">
+                            </div>
                         </div>
                     </div>
 
-                    <div class="section-heading"><i class="fas fa-layer-group"></i> Select Leave Type</div>
-
-                    <div class="leave-selector">
-                        <label class="leave-option"><input type="radio" name="LeaveType" value="Casual"><div class="leave-btn"><div class="icon-box"><i class="fas fa-umbrella-beach"></i></div><span class="leave-label">Casual</span></div></label>
-                        <label class="leave-option"><input type="radio" name="LeaveType" value="Sick"><div class="leave-btn"><div class="icon-box"><i class="fas fa-pills"></i></div><span class="leave-label">Sick</span></div></label>
-                        <label class="leave-option"><input type="radio" name="LeaveType" value="Privilege"><div class="leave-btn"><div class="icon-box"><i class="fas fa-plane"></i></div><span class="leave-label">Privilege</span></div></label>
-                        <label class="leave-option"><input type="radio" name="LeaveType" value="LWP"><div class="leave-btn"><div class="icon-box"><i class="fas fa-ban"></i></div><span class="leave-label">LWP</span></div></label>
+                    <!-- Leave Type (Sends CL / ML / PL / LWP to match Code.gs!) -->
+                    <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-layer-group text-emerald-500 text-sm"></i><h3 class="font-heading font-black text-[13px] uppercase tracking-wider text-slate-700 dark:text-slate-200">Select Leave Type</h3></div>
+                            <span class="px-2 py-0.5 rounded-full bg-slate-200/75 dark:bg-slate-800 text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400">Required</span>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                            <label class="cursor-pointer group"><input type="radio" name="LeaveType" value="CL" class="sr-only leave-radio">
+                                <div class="leave-card relative p-3 rounded-2xl bg-gradient-to-br from-emerald-50/60 via-white to-white dark:from-emerald-950/20 dark:via-slate-800/85 dark:to-slate-800/85 border border-slate-200/95 dark:border-slate-700/80 flex flex-col items-center justify-center gap-2 h-[96px] transition-all hover:border-emerald-400 hover:shadow-md" style="--l-color:#10b981;--l-bg:#ecfdf5;--l-bg-dark:rgba(16,185,129,0.16);--l-shadow:rgba(16,185,129,0.32);">
+                                    <span class="l-check opacity-0 scale-50 transition-all absolute top-2 right-2 w-[18px] h-[18px] rounded-full bg-emerald-500 text-white text-[9px] flex items-center justify-center shadow-sm"><i class="fa-solid fa-check"></i></span>
+                                    <div class="l-icon w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 text-white flex items-center justify-center text-base shadow-md shadow-emerald-500/20 transition-transform"><i class="fa-solid fa-umbrella-beach"></i></div>
+                                    <div class="text-center"><span class="text-[13px] font-bold text-slate-800 dark:text-white block leading-none">Casual</span><span class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-0.5 block">CL • 7/Yr</span></div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer group"><input type="radio" name="LeaveType" value="ML" class="sr-only leave-radio">
+                                <div class="leave-card relative p-3 rounded-2xl bg-gradient-to-br from-rose-50/60 via-white to-white dark:from-rose-950/20 dark:via-slate-800/85 dark:to-slate-800/85 border border-slate-200/95 dark:border-slate-700/80 flex flex-col items-center justify-center gap-2 h-[96px] transition-all hover:border-rose-400 hover:shadow-md" style="--l-color:#f43f5e;--l-bg:#fff1f2;--l-bg-dark:rgba(244,63,94,0.16);--l-shadow:rgba(244,63,94,0.32);">
+                                    <span class="l-check opacity-0 scale-50 transition-all absolute top-2 right-2 w-[18px] h-[18px] rounded-full bg-rose-500 text-white text-[9px] flex items-center justify-center shadow-sm"><i class="fa-solid fa-check"></i></span>
+                                    <div class="l-icon w-10 h-10 rounded-xl bg-gradient-to-br from-rose-400 to-red-500 text-white flex items-center justify-center text-base shadow-md shadow-rose-500/20 transition-transform"><i class="fa-solid fa-kit-medical"></i></div>
+                                    <div class="text-center"><span class="text-[13px] font-bold text-slate-800 dark:text-white block leading-none">Sick</span><span class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-0.5 block">SL • 7/Yr</span></div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer group"><input type="radio" name="LeaveType" value="PL" class="sr-only leave-radio">
+                                <div class="leave-card relative p-3 rounded-2xl bg-gradient-to-br from-amber-50/60 via-white to-white dark:from-amber-950/20 dark:via-slate-800/85 dark:to-slate-800/85 border border-slate-200/95 dark:border-slate-700/80 flex flex-col items-center justify-center gap-2 h-[96px] transition-all hover:border-amber-400 hover:shadow-md" style="--l-color:#f59e0b;--l-bg:#fffbeb;--l-bg-dark:rgba(245,158,11,0.16);--l-shadow:rgba(245,158,11,0.32);">
+                                    <span class="l-check opacity-0 scale-50 transition-all absolute top-2 right-2 w-[18px] h-[18px] rounded-full bg-amber-500 text-white text-[9px] flex items-center justify-center shadow-sm"><i class="fa-solid fa-check"></i></span>
+                                    <div class="l-icon w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-base shadow-md shadow-amber-500/20 transition-transform"><i class="fa-solid fa-plane-departure"></i></div>
+                                    <div class="text-center"><span class="text-[13px] font-bold text-slate-800 dark:text-white block leading-none">Privilege</span><span class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-0.5 block">PL • 18/Yr</span></div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer group"><input type="radio" name="LeaveType" value="LWP" class="sr-only leave-radio">
+                                <div class="leave-card relative p-3 rounded-2xl bg-gradient-to-br from-sky-50/60 via-white to-white dark:from-sky-950/20 dark:via-slate-800/85 dark:to-slate-800/85 border border-slate-200/95 dark:border-slate-700/80 flex flex-col items-center justify-center gap-2 h-[96px] transition-all hover:border-sky-400 hover:shadow-md" style="--l-color:#0ea5e9;--l-bg:#f0f9ff;--l-bg-dark:rgba(14,165,233,0.16);--l-shadow:rgba(14,165,233,0.32);">
+                                    <span class="l-check opacity-0 scale-50 transition-all absolute top-2 right-2 w-[18px] h-[18px] rounded-full bg-sky-500 text-white text-[9px] flex items-center justify-center shadow-sm"><i class="fa-solid fa-check"></i></span>
+                                    <div class="l-icon w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 text-white flex items-center justify-center text-base shadow-md shadow-sky-500/20 transition-transform"><i class="fa-solid fa-ban"></i></div>
+                                    <div class="text-center"><span class="text-[13px] font-bold text-slate-800 dark:text-white block leading-none">LWP</span><span class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-0.5 block">Unpaid</span></div>
+                                </div>
+                            </label>
+                        </div>
                     </div>
 
-                    <div class="section-heading"><i class="fas fa-clock"></i> Schedule</div>
-                    
-                    <div class="date-section">
-                        <div class="date-row">
-                            <div class="input-group date-wrapper">
-                                <label>Select Dates <span style="color:red">*</span></label>
-                                <i class="far fa-calendar-alt"></i>
-                                <input type="text" id="dateRange" class="modern-input" placeholder="Start Date  ➝  End Date" required>
+                    <!-- Schedule & Color-Coded Date Picker -->
+                    <div id="scheduleCard" class="p-3.5 sm:p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 border-l-4 transition-colors duration-300 shadow-sm" style="border-left-color: var(--accent);">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                            <div class="flex items-center gap-2"><i class="fa-regular fa-calendar-days text-emerald-500 text-sm"></i><h3 class="font-heading font-black text-[13px] uppercase tracking-wider text-slate-700 dark:text-slate-200">Leave Schedule</h3></div>
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <button type="button" onclick="setQuickDate('today')" class="px-2.5 py-0.5 rounded-lg bg-white dark:bg-slate-800 hover:bg-emerald-600 hover:text-white border border-slate-200 dark:border-slate-700 text-[10.5px] font-bold text-slate-600 dark:text-slate-300 transition">Today</button>
+                                <button type="button" onclick="setQuickDate('tomorrow')" class="px-2.5 py-0.5 rounded-lg bg-white dark:bg-slate-800 hover:bg-emerald-600 hover:text-white border border-slate-200 dark:border-slate-700 text-[10.5px] font-bold text-slate-600 dark:text-slate-300 transition">Tomorrow</button>
+                                <button type="button" onclick="setQuickDate('nextMon')" class="px-2.5 py-0.5 rounded-lg bg-white dark:bg-slate-800 hover:bg-emerald-600 hover:text-white border border-slate-200 dark:border-slate-700 text-[10.5px] font-bold text-slate-600 dark:text-slate-300 transition">Next Mon</button>
+                                <button type="button" id="clearDatesBtn" onclick="clearPickedDates()" class="hidden px-2 py-0.5 rounded-lg bg-rose-50 hover:bg-rose-500 hover:text-white text-rose-600 border border-rose-200 text-[10.5px] font-bold transition">Clear</button>
                             </div>
-                            <div class="input-group">
-                                <label>Duration</label>
-                                <select id="durationType" name="DurationType" class="modern-input" style="cursor: pointer;">
-                                    <option value="Full Day">Full Day</option>
-                                    <option value="Half Day - Morning">Half Day (Morning)</option>
-                                    <option value="Half Day - Evening">Half Day (Evening)</option>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                            <div class="sm:col-span-7">
+                                <label for="dateRange" class="block text-[10.5px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Select Date(s) <span class="text-rose-500">*</span></label>
+                                <div class="relative">
+                                    <i class="fa-regular fa-calendar-check absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-500/80 text-sm pointer-events-none"></i>
+                                    <input type="text" id="dateRange" placeholder="Pick 1 date or range (Start ➝ End)" required
+                                           class="w-full h-10 pl-10 pr-3 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-800 dark:text-white outline-none focus:border-emerald-500 cursor-pointer shadow-sm transition">
+                                </div>
+                            </div>
+                            <div class="sm:col-span-5">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <label for="durationType" class="text-[10.5px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Session</label>
+                                    <span id="halfDayHint" class="hidden text-[9.5px] font-mono text-amber-600 dark:text-amber-400">1-day only</span>
+                                </div>
+                                <select id="durationType" class="w-full h-10 px-3 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-800 dark:text-white outline-none focus:border-emerald-500 cursor-pointer shadow-sm transition">
+                                    <option value="None">Full Day</option>
+                                    <option value="H1">Half Day (Morning)</option>
+                                    <option value="H2">Half Day (Evening)</option>
                                 </select>
                             </div>
                         </div>
-                    </div>
 
-                    <input type="hidden" id="startDate" name="StartDate">
-                    <input type="hidden" id="endDate" name="EndDate">
+                        <!-- Calendar Legend -->
+                        <div class="flex flex-wrap items-center gap-3 mt-2.5 text-[10px] font-mono text-slate-500 dark:text-slate-400">
+                            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Govt Holiday</span>
+                            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-500"></span> Restricted (RH)</span>
+                            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span> Sunday Off</span>
+                        </div>
+
+                        <div id="policyAlertBox" class="hidden mt-2.5 p-3 rounded-xl bg-amber-50/90 dark:bg-amber-950/30 border border-amber-200/90 dark:border-amber-500/35 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-info text-amber-500 mt-0.5 shrink-0"></i>
+                            <span id="policyAlertText" class="leading-snug"></span>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- RIGHT COLUMN: SIDEBAR WIDGETS -->
-                <div class="sidebar-stack">
-                    
-                    <!-- 1. Modern Balance Wallet -->
-                    <div id="leaveBalanceBox" class="balance-wallet">
-                        <div class="wallet-header">
-                            <h3>Leave Wallet</h3>
-                            <i class="fas fa-wallet" style="opacity:0.6;"></i>
+                <!-- RIGHT (5 COLS) -->
+                <div class="lg:col-span-5 flex flex-col gap-3.5">
+
+                    <!-- Upgraded 3D Leave Wallet with Individual Progress Bars -->
+                    <div id="leaveBalanceBox" class="wallet-card rounded-3xl p-4 sm:p-5 text-white shadow-xl border border-white/15">
+                        <div class="flex items-center justify-between mb-2.5 relative z-10">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-6 rounded-md bg-gradient-to-tr from-amber-400 to-yellow-200 border border-amber-700/30 flex items-center justify-center relative shadow-inner">
+                                    <div class="w-full h-px bg-amber-900/30"></div><div class="w-px h-full bg-amber-900/30 absolute"></div>
+                                </div>
+                                <span class="font-heading font-black text-xs uppercase tracking-widest text-white/95">Leave Wallet</span>
+                            </div>
+                            <span id="walletStatusBadge" class="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-black/25 backdrop-blur-sm text-white/95">Select Name</span>
                         </div>
-                        <div class="wallet-main">
-                            <div class="days" id="val_total">0</div>
-                            <div class="label">TOTAL DAYS AVAILABLE</div>
+
+                        <div class="flex items-baseline justify-between my-1.5 relative z-10">
+                            <div>
+                                <div class="font-heading font-black text-4xl leading-none tracking-tight drop-shadow-sm" id="val_total">--</div>
+                                <div class="text-[10px] font-mono uppercase tracking-widest text-white/85 mt-1">Total Days Available</div>
+                            </div>
+                            <div id="projectedBox" class="hidden text-right bg-black/25 px-3 py-1.5 rounded-xl backdrop-blur-sm border border-white/15">
+                                <span class="text-[9px] font-mono uppercase text-white/80 block">After Request</span>
+                                <span id="projectedVal" class="font-mono font-black text-xs text-white">--</span>
+                            </div>
                         </div>
-                        <div class="balance-pills">
-                            <div class="bal-pill"><strong><span id="val_cl">--</span></strong><span>Casual</span></div>
-                            <div class="bal-pill"><strong><span id="val_sl">--</span></strong><span>Sick</span></div>
-                            <div class="bal-pill"><strong><span id="val_pl">--</span></strong><span>Paid</span></div>
+
+                        <div class="grid grid-cols-3 gap-2 mt-3 relative z-10">
+                            <div class="bg-black/20 backdrop-blur-md border border-white/15 rounded-xl py-2 px-2 text-center">
+                                <strong id="val_cl" class="font-mono text-base font-black block leading-tight">--</strong>
+                                <span class="text-[9px] uppercase font-bold tracking-wider text-white/85 block">CL / 7</span>
+                                <div class="w-full h-1 rounded-full bg-white/20 mt-1 overflow-hidden"><div id="bar_cl" class="h-full bg-emerald-300 transition-all duration-500" style="width:0%"></div></div>
+                            </div>
+                            <div class="bg-black/20 backdrop-blur-md border border-white/15 rounded-xl py-2 px-2 text-center">
+                                <strong id="val_sl" class="font-mono text-base font-black block leading-tight">--</strong>
+                                <span class="text-[9px] uppercase font-bold tracking-wider text-white/85 block">SL / 7</span>
+                                <div class="w-full h-1 rounded-full bg-white/20 mt-1 overflow-hidden"><div id="bar_sl" class="h-full bg-rose-300 transition-all duration-500" style="width:0%"></div></div>
+                            </div>
+                            <div class="bg-black/20 backdrop-blur-md border border-white/15 rounded-xl py-2 px-2 text-center">
+                                <strong id="val_pl" class="font-mono text-base font-black block leading-tight">--</strong>
+                                <span class="text-[9px] uppercase font-bold tracking-wider text-white/85 block">PL / 18</span>
+                                <div class="w-full h-1 rounded-full bg-white/20 mt-1 overflow-hidden"><div id="bar_pl" class="h-full bg-amber-300 transition-all duration-500" style="width:0%"></div></div>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- 2. Action Card -->
-                    <div class="action-card">
-                        
-                        <!-- Dynamic Summary Ticket -->
-                        <div id="summaryBox" class="summary-ticket">
-                            <div class="st-left">
-                                <div class="st-icon"><i class="fas fa-calendar-check"></i></div>
-                                <div class="st-text"><h4>Selected Duration</h4><p id="summaryDates">--</p></div>
-                            </div>
-                            <div class="st-right"><span id="summaryCount">0</span> Days</div>
-                        </div>
-
-                        <div class="input-group" style="flex: 1;">
-                            <label>Reason for Leave <span style="color:red">*</span></label>
-                            <textarea name="Reason" class="modern-input custom-scroll" placeholder="e.g. Attending a wedding, Doctor appointment..." required></textarea>
-                        </div>
-
-                        <div style="flex-shrink: 0;">
-                            <button type="submit" id="submitBtn" class="submit-btn">
-                                Apply for Leave <i class="fas fa-paper-plane"></i>
-                            </button>
-                            
-                            <!-- Success Modal -->
-                            <div id="successContainer" class="success-card">
-                                <div class="success-left">
-                                    <div class="success-icon"><i class="fas fa-check"></i></div>
-                                    <div class="success-text">
-                                        <h3>Submitted!</h3>
-                                        <p>Sent to HR.</p>
-                                    </div>
+                    <!-- Summary & Reason -->
+                    <div class="p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 flex flex-col gap-3 shadow-sm">
+                        <div id="summaryBox" class="hidden p-3 rounded-xl bg-white dark:bg-slate-800/90 border border-dashed border-emerald-400/70 dark:border-emerald-500/40 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-sm shrink-0"><i class="fa-solid fa-calendar-check"></i></div>
+                                <div class="min-w-0">
+                                    <span class="text-[9.5px] font-mono font-bold uppercase text-slate-400 block">Selected Span</span>
+                                    <p id="summaryDates" class="text-xs font-bold text-slate-800 dark:text-white truncate">--</p>
+                                    <span id="summaryBreakdown" class="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 block"></span>
                                 </div>
-                                <button type="button" class="compact-btn" onclick="location.reload()">New</button>
                             </div>
+                            <div class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-500/20 font-mono font-black text-xs text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30 shrink-0"><span id="summaryCount">0</span>d</div>
                         </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label for="reasonInput" class="text-[10.5px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Reason for Leave <span class="text-rose-500">*</span></label>
+                                <span id="reasonCharBadge" class="text-[10px] font-mono font-bold text-slate-400">0 chars</span>
+                            </div>
+                            <textarea id="reasonInput" name="Reason" required maxlength="500" rows="3" placeholder="e.g. Family function, Doctor appointment, Personal work..."
+                                      class="w-full p-3 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-sm text-slate-800 dark:text-white outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 resize-none leading-relaxed shadow-sm transition custom-scroll"></textarea>
+                            <div id="reasonChips" class="flex flex-wrap gap-1.5 mt-2"></div>
+                        </div>
+
+                        <button type="submit" id="submitBtn" class="btn-accent w-full py-3 px-5 rounded-2xl text-white font-heading font-extrabold text-[15px] tracking-wide flex items-center justify-center gap-2.5 transition-all active:scale-95 disabled:opacity-55">
+                            <span>Submit Leave Request</span> <i class="fa-solid fa-paper-plane text-sm"></i>
+                        </button>
                     </div>
                 </div>
             </form>
+
+            <!-- VIEW 2: PRIVATE LEAVE STATUS LOOKUP (EXACT REF ID ONLY — ZERO SNOOPING!) -->
+            <div id="statusView" class="hidden max-w-xl mx-auto flex flex-col gap-4 py-2">
+                <div class="p-5 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 flex flex-col gap-3 shadow-sm">
+                    <div>
+                        <h3 class="font-heading font-black text-base text-slate-800 dark:text-white flex items-center gap-2">
+                            <i class="fa-solid fa-shield-halved text-emerald-500"></i> Private Leave Status Lookup
+                        </h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                            For employee privacy on shared PCs, enter your <strong>exact Leave Reference ID</strong> (shown on your submission receipt, e.g. <code class="font-mono text-emerald-600 dark:text-emerald-400">LV-261223-...</code>).
+                        </p>
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="text" id="statusRefInput" onkeydown="if(event.key==='Enter'){event.preventDefault();lookupLeaveByRef();}" placeholder="Enter exact Leave Ref ID (e.g. LV-261223-...)"
+                               class="flex-1 h-10 px-3.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-mono font-bold text-slate-800 dark:text-white outline-none focus:border-emerald-500 uppercase">
+                        <button type="button" id="statusCheckBtn" onclick="lookupLeaveByRef()"
+                                class="px-5 h-10 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md transition active:scale-95 flex items-center gap-1.5 shrink-0">
+                            <i class="fa-solid fa-magnifying-glass text-[11px]"></i> Check
+                        </button>
+                    </div>
+                </div>
+                <div id="statusResultBox">
+                    <div class="py-10 text-center text-slate-400 text-xs border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">
+                        Enter your exact Leave Reference ID above to view approval status &amp; manager remarks.
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW 3: POLICY, LIVE BALANCE LOOKUP & 15 APR ENCASHMENT (Merged from leave-policy.html) -->
+            <div id="policyView" class="hidden grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
+
+                <!-- LEFT (7 COLS): SEARCHABLE POLICY CLAUSES -->
+                <div class="lg:col-span-7 flex flex-col gap-3">
+                    <div class="flex items-center justify-between gap-2 no-print">
+                        <div class="relative flex-1">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
+                            <input type="text" id="clauseSearch" oninput="filterClauses()" placeholder="Search policy (e.g. encashment, 15 april, RH, sunday, medical, bonus)..."
+                                   class="w-full h-10 pl-9 pr-8 text-xs sm:text-[13px] rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-rose-500 text-slate-800 dark:text-slate-100 font-medium">
+                            <button type="button" id="clearClauseBtn" onclick="clearClauseSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-rose-500 text-sm" title="Clear search"><i class="fa-solid fa-circle-xmark"></i></button>
+                        </div>
+                        <span class="text-[10.5px] font-mono text-slate-400 shrink-0 hidden sm:inline">Click clause to expand</span>
+                    </div>
+
+                    <div id="policy-accordion" class="flex flex-col gap-2.5">
+                        <!-- Clause 1 -->
+                        <div class="accordion-item active rounded-2xl border border-amber-300/85 dark:border-amber-500/35 bg-white dark:bg-slate-800/45 overflow-hidden transition-all shadow-sm" data-keywords="encashment reset 31 march 15 april payout bonus 20 40 26 performance pl cl sl extra">
+                            <button type="button" class="accordion-header w-full p-3.5 sm:p-4 flex items-center justify-between text-left hover:bg-amber-50/40 dark:hover:bg-slate-800/70 transition-colors">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400 flex items-center justify-center text-sm shrink-0"><i class="fa-solid fa-coins"></i></div>
+                                    <div class="min-w-0">
+                                        <div class="flex items-center gap-2"><h4 class="font-bold text-xs sm:text-[13.5px] text-slate-800 dark:text-white leading-tight truncate">31st March Reset &amp; 15th April Encashment</h4><span class="px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-400/40 text-[8.5px] font-mono font-black uppercase shrink-0">KEY POLICY</span></div>
+                                        <p class="text-[11px] text-slate-400 mt-0.5 truncate">Full PL, CL &amp; SL cash-out with 0% to +40% performance bonus</p>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-chevron-down arrow-icon text-xs text-slate-400 transition-transform shrink-0 ml-2"></i>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="p-4 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-xs text-slate-600 dark:text-slate-300 leading-relaxed space-y-3">
+                                    <ul class="space-y-2 pl-1 text-[12px]">
+                                        <li class="flex items-start gap-2"><i class="fa-solid fa-rotate text-rose-500 mt-1 text-[10px] shrink-0"></i><span><strong>Annual Reset (31st March):</strong> All leave balances (<strong>PL, CL &amp; SL</strong>) reset every year on <strong>31st March</strong> at the financial year close.</span></li>
+                                        <li class="flex items-start gap-2"><i class="fa-solid fa-money-bill-wave text-emerald-500 mt-1 text-[10px] shrink-0"></i><span><strong>100% Leave Encashment (15th April):</strong> Every unused remaining leave across <strong>PL, CL, and SL</strong> is encashed (no leave is wasted) and credited on <strong>15th April</strong>.</span></li>
+                                        <li class="flex items-start gap-2"><i class="fa-solid fa-chart-line text-amber-500 mt-1 text-[10px] shrink-0"></i><span><strong>Performance-Linked Extra Payout (0% to +40%):</strong> Calculated on the <strong>26-day payroll basis</strong> with <strong>0% to +40% performance bonus</strong> depending on appraisal (0% = base <code>1.0d</code>; +10% = <code>1.1d</code>; +15% = <code>1.15d</code>; +20% = <code>1.2d</code>).</span></li>
+                                    </ul>
+                                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+                                        <div class="p-2 rounded-xl bg-slate-100/85 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-center"><span class="text-[9px] font-mono uppercase font-bold text-slate-500 dark:text-slate-400 block">0% Base</span><strong class="font-mono text-xs sm:text-sm text-slate-800 dark:text-white">1 Lv = 1.0d</strong></div>
+                                        <div class="p-2 rounded-xl bg-emerald-50/80 dark:bg-emerald-500/10 border border-emerald-200/80 text-center"><span class="text-[9px] font-mono uppercase font-bold text-emerald-600 dark:text-emerald-400 block">+10% Tier</span><strong class="font-mono text-xs sm:text-sm text-slate-800 dark:text-white">1 Lv = 1.1d</strong></div>
+                                        <div class="p-2 rounded-xl bg-amber-50/80 dark:bg-amber-500/10 border border-amber-200/80 text-center"><span class="text-[9px] font-mono uppercase font-bold text-amber-600 dark:text-amber-400 block">+20% Tier</span><strong class="font-mono text-xs sm:text-sm text-slate-800 dark:text-white">1 Lv = 1.2d</strong></div>
+                                        <div class="p-2 rounded-xl bg-rose-50/80 dark:bg-rose-500/10 border border-rose-200/80 text-center"><span class="text-[9px] font-mono uppercase font-bold text-rose-600 dark:text-rose-400 block">+40% Tier</span><strong class="font-mono text-xs sm:text-sm text-slate-800 dark:text-white">1 Lv = 1.4d</strong></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Clause 2 -->
+                        <div class="accordion-item rounded-2xl border border-slate-200/85 dark:border-slate-800 bg-white dark:bg-slate-800/45 overflow-hidden transition-all shadow-sm" data-keywords="types quota casual sick paid privilege cl sl ml pl rh restricted holiday sunday sandwich excluded 7 18 2">
+                            <button type="button" class="accordion-header w-full p-3.5 sm:p-4 flex items-center justify-between text-left hover:bg-slate-50/60 dark:hover:bg-slate-800/70 transition-colors">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400 flex items-center justify-center text-sm shrink-0"><i class="fa-solid fa-umbrella-beach"></i></div>
+                                    <div class="min-w-0"><h4 class="font-bold text-xs sm:text-[13.5px] text-slate-800 dark:text-white leading-tight truncate">Leave Quotas, Restricted Holidays (RH) &amp; Sunday Rule</h4><p class="text-[11px] text-slate-400 mt-0.5 truncate">CL, SL/ML, PL, Max 2 RH/Yr &amp; automatic holiday exclusion</p></div>
+                                </div>
+                                <i class="fa-solid fa-chevron-down arrow-icon text-xs text-slate-400 transition-transform shrink-0 ml-2"></i>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="p-4 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-xs text-slate-600 dark:text-slate-300 leading-relaxed space-y-2">
+                                    <p>Every confirmed Noida HQ employee is entitled to the annual cycle (<strong>1st April – 31st March</strong>):</p>
+                                    <ul class="space-y-1.5 pl-1 text-[12px]">
+                                        <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-emerald-500 mt-1 text-[10px]"></i><span><strong>Casual Leave (CL):</strong> <strong>7 Days</strong> for unforeseen personal work or short breaks.</span></li>
+                                        <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-rose-500 mt-1 text-[10px]"></i><span><strong>Sick Leave (SL / ML):</strong> <strong>7 Days</strong> for illness. Medical certificate mandatory for 3+ consecutive days.</span></li>
+                                        <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-amber-500 mt-1 text-[10px]"></i><span><strong>Paid / Privilege Leave (PL):</strong> <strong>18 Days</strong> for planned vacations (credited at 1.5 days/month).</span></li>
+                                        <li class="flex items-start gap-2"><i class="fa-solid fa-star text-purple-500 mt-1 text-[10px]"></i><span><strong>Restricted Holidays (RH):</strong> Maximum <strong>2 RH / Year</strong> selectable from the official Holiday Calendar (apply at least 3 days in advance).</span></li>
+                                        <li class="flex items-start gap-2"><i class="fa-solid fa-calendar-check text-sky-500 mt-1 text-[10px]"></i><span><strong>Sundays &amp; Govt Holidays Excluded:</strong> Sundays and official Gazetted Holidays falling inside a leave span are <strong>not deducted</strong> from your balance.</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Clause 3 -->
+                        <div class="accordion-item rounded-2xl border border-slate-200/85 dark:border-slate-800 bg-white dark:bg-slate-800/45 overflow-hidden transition-all shadow-sm" data-keywords="notice period advance apply approval manager sick medical 10 am 3 days 15 days">
+                            <button type="button" class="accordion-header w-full p-3.5 sm:p-4 flex items-center justify-between text-left hover:bg-slate-50/60 dark:hover:bg-slate-800/70 transition-colors">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400 flex items-center justify-center text-sm shrink-0"><i class="fa-solid fa-pen-to-square"></i></div>
+                                    <div class="min-w-0"><h4 class="font-bold text-xs sm:text-[13.5px] text-slate-800 dark:text-white leading-tight truncate">Notice Periods &amp; Approval Workflow</h4><p class="text-[11px] text-slate-400 mt-0.5 truncate">Advance intimation timelines &amp; medical rules</p></div>
+                                </div>
+                                <i class="fa-solid fa-chevron-down arrow-icon text-xs text-slate-400 transition-transform shrink-0 ml-2"></i>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="p-4 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                    <ul class="space-y-1.5 pl-1 text-[12px]">
+                                        <li class="flex items-start gap-2"><i class="fa-solid fa-arrow-right text-blue-500 mt-1 text-[10px]"></i><span><strong>Short Leaves (1–3 Days):</strong> Submit via PBL Connect Apply Leave at least <strong>3 working days</strong> in advance.</span></li>
+                                        <li class="flex items-start gap-2"><i class="fa-solid fa-arrow-right text-blue-500 mt-1 text-[10px]"></i><span><strong>Long Vacations (&gt; 3 Days):</strong> Formal notice of <strong>15 days</strong> is mandatory for project resource alignment.</span></li>
+                                        <li class="flex items-start gap-2"><i class="fa-solid fa-arrow-right text-blue-500 mt-1 text-[10px]"></i><span><strong>Emergency / Sick Leave:</strong> Inform reporting manager &amp; HR on Day 1 before <strong>10:00 AM</strong>.</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Clause 4 -->
+                        <div class="accordion-item rounded-2xl border border-slate-200/85 dark:border-slate-800 bg-white dark:bg-slate-800/45 overflow-hidden transition-all shadow-sm" data-keywords="special maternity paternity lwp without pay statutory 26 weeks 5 days">
+                            <button type="button" class="accordion-header w-full p-3.5 sm:p-4 flex items-center justify-between text-left hover:bg-slate-50/60 dark:hover:bg-slate-800/70 transition-colors">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 dark:bg-purple-500/15 dark:text-purple-400 flex items-center justify-center text-sm shrink-0"><i class="fa-solid fa-heart-pulse"></i></div>
+                                    <div class="min-w-0"><h4 class="font-bold text-xs sm:text-[13.5px] text-slate-800 dark:text-white leading-tight truncate">Special Leaves (Maternity, Paternity &amp; LWP)</h4><p class="text-[11px] text-slate-400 mt-0.5 truncate">Statutory family benefits &amp; unpaid leave rules</p></div>
+                                </div>
+                                <i class="fa-solid fa-chevron-down arrow-icon text-xs text-slate-400 transition-transform shrink-0 ml-2"></i>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="p-4 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                    <ul class="space-y-1.5 pl-1 text-[12px]">
+                                        <li class="flex items-start gap-2"><i class="fa-solid fa-heart text-purple-500 mt-1 text-[10px]"></i><span><strong>Maternity Benefit:</strong> <strong>26 weeks</strong> paid leave for female colleagues as per statutory regulations.</span></li>
+                                        <li class="flex items-start gap-2"><i class="fa-solid fa-heart text-purple-500 mt-1 text-[10px]"></i><span><strong>Paternity Leave:</strong> <strong>5 days</strong> paid leave for confirmed male staff within 1 month of delivery.</span></li>
+                                        <li class="flex items-start gap-2"><i class="fa-solid fa-triangle-exclamation text-amber-500 mt-1 text-[10px]"></i><span><strong>Leave Without Pay (LWP):</strong> Granted with management approval only after available leave balances are exhausted.</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT (5 COLS): LIVE BALANCE LOOKUP + PRIVATE ENCASHMENT ESTIMATOR + APPLY CTA -->
+                <div class="lg:col-span-5 flex flex-col gap-3.5 no-print">
+
+                    <!-- Live Balance Lookup Card (Overflow-Safe so Dropdown Floats Cleanly) -->
+                    <div class="p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-rose-950 text-white shadow-xl border border-slate-700/80 relative z-20 flex flex-col gap-3">
+                        <div class="absolute inset-0 rounded-3xl overflow-hidden pointer-events-none"><div class="absolute -right-8 -bottom-8 w-32 h-32 bg-rose-500/15 rounded-full blur-2xl"></div></div>
+                        <div class="flex items-center justify-between relative z-10">
+                            <div class="flex items-center gap-2"><div class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center text-xs"><i class="fa-solid fa-id-card-clip"></i></div><h3 class="font-heading font-black text-xs uppercase tracking-wider text-rose-300">Live Balance Lookup</h3></div>
+                            <span class="text-[9.5px] font-mono text-emerald-400 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> EmployeeMaster</span>
+                        </div>
+
+                        <div id="checker-form-box" class="relative z-10">
+                            <p class="text-[11.5px] text-slate-300 mb-2.5 leading-relaxed">Select <strong>Your Name</strong> or enter <strong>PF Code</strong> (shared-PC safe — never saved).</p>
+                            <form id="leave-balance-form" class="flex flex-col gap-2.5">
+                                <div class="relative dropdown-wrapper">
+                                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
+                                    <input type="text" id="pf-code-input" autocomplete="off" placeholder="Search Noida HQ name or PF (DL/25629/...)" required
+                                           class="w-full h-10 pl-9 pr-8 text-xs sm:text-[13px] rounded-xl bg-slate-800/90 border border-slate-700 text-white font-mono placeholder-slate-500 focus:outline-none focus:border-rose-500 transition">
+                                    <button type="button" id="clearPfBtn" onclick="clearPfInput()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-rose-400 text-sm"><i class="fa-solid fa-circle-xmark"></i></button>
+                                    <div id="pfDropdown" class="hidden absolute top-[calc(100%+5px)] left-0 w-full bg-slate-900 border border-slate-700 rounded-xl shadow-2xl z-50 max-h-44 overflow-y-auto custom-scroll p-1"></div>
+                                </div>
+                                <button type="submit" id="check-balance-btn" class="w-full py-2.5 px-4 rounded-xl text-white font-bold text-xs uppercase tracking-wider bg-gradient-to-r from-rose-600 to-pink-600 hover:brightness-110 transition active:scale-95 shadow-md flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-magnifying-glass text-[11px]"></i> <span>Check Live Balance</span>
+                                </button>
+                            </form>
+                        </div>
+
+                        <div id="checker-result-box" class="hidden relative z-10 flex flex-col gap-3">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                                <div class="min-w-0 pr-2"><h4 id="res-emp-name" class="font-bold text-sm text-white truncate">--</h4><span id="res-pf-code" class="text-[10.5px] font-mono text-slate-400 block">--</span></div>
+                                <button type="button" onclick="resetBalanceChecker()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-rose-500/30 text-[10.5px] text-rose-300 font-bold transition shrink-0"><i class="fa-regular fa-eye-slash mr-1"></i>Hide</button>
+                            </div>
+                            <div class="grid grid-cols-4 gap-1.5 text-center">
+                                <div class="p-2 rounded-xl bg-white/5 border border-white/10">
+                                    <span id="res-cl" class="font-mono font-black text-lg text-emerald-400 block leading-tight">0</span>
+                                    <span class="text-[8.5px] uppercase font-bold text-slate-400 block">CL / 7</span>
+                                    <div class="w-full h-1 rounded-full bg-white/10 mt-1 overflow-hidden"><div id="bar-cl" class="h-full bg-emerald-400 transition-all duration-500" style="width:0%"></div></div>
+                                </div>
+                                <div class="p-2 rounded-xl bg-white/5 border border-white/10">
+                                    <span id="res-sl" class="font-mono font-black text-lg text-rose-400 block leading-tight">0</span>
+                                    <span class="text-[8.5px] uppercase font-bold text-slate-400 block">SL / 7</span>
+                                    <div class="w-full h-1 rounded-full bg-white/10 mt-1 overflow-hidden"><div id="bar-sl" class="h-full bg-rose-400 transition-all duration-500" style="width:0%"></div></div>
+                                </div>
+                                <div class="p-2 rounded-xl bg-white/5 border border-white/10">
+                                    <span id="res-pl" class="font-mono font-black text-lg text-amber-400 block leading-tight">0</span>
+                                    <span class="text-[8.5px] uppercase font-bold text-slate-400 block">PL / 18</span>
+                                    <div class="w-full h-1 rounded-full bg-white/10 mt-1 overflow-hidden"><div id="bar-pl" class="h-full bg-amber-400 transition-all duration-500" style="width:0%"></div></div>
+                                </div>
+                                <div class="p-2 rounded-xl bg-rose-500/20 border border-rose-400/40 flex flex-col justify-center">
+                                    <span id="res-total" class="font-mono font-black text-xl text-white block leading-tight">0</span>
+                                    <span class="text-[8.5px] uppercase font-bold text-rose-200 mt-0.5">TOTAL</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Encashment Estimator with Salary Privacy Mask Eye Toggle -->
+                    <div class="p-4 rounded-3xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/85 dark:border-slate-800 shadow-sm flex flex-col gap-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2"><div class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xs"><i class="fa-solid fa-calculator"></i></div><h3 class="font-heading font-black text-xs uppercase tracking-wider text-slate-700 dark:text-slate-200">15 Apr Encashment Estimator</h3></div>
+                            <span class="text-[9.5px] font-mono font-bold text-emerald-600 dark:text-emerald-400">Local • Private</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5 text-xs">
+                            <div>
+                                <label for="calcLeaves" class="block text-[10px] font-mono font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Remaining Leaves</label>
+                                <input type="number" id="calcLeaves" min="0" max="60" step="0.5" value="10" oninput="recalcEncashment()" class="w-full h-10 px-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono font-bold text-sm text-slate-800 dark:text-white outline-none focus:border-rose-500">
+                            </div>
+                            <div>
+                                <label for="calcSalary" class="block text-[10px] font-mono font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Gross Salary (₹) <span class="opacity-60">Opt.</span></label>
+                                <div class="relative">
+                                    <input type="password" id="calcSalary" inputmode="decimal" placeholder="Optional" oninput="recalcEncashment()" class="w-full h-10 pl-3 pr-9 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono font-bold text-sm text-slate-800 dark:text-white outline-none focus:border-rose-500">
+                                    <button type="button" id="salaryEyeBtn" onclick="toggleSalaryVisibility()" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-rose-500 text-xs" title="Show/Hide Salary Amount"><i class="fa-regular fa-eye"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between text-[11px] mb-1.5">
+                                <span class="font-bold text-slate-600 dark:text-slate-300">Performance Extra Bonus</span>
+                                <span id="bonusLabel" class="font-mono font-black text-rose-600 dark:text-rose-400">0% Base (1.00×)</span>
+                            </div>
+                            <input type="range" id="bonusSlider" min="0" max="40" step="5" value="0" oninput="recalcEncashment()" class="bonus-slider w-full">
+                            <div class="flex justify-between gap-1 text-[10px] font-mono mt-1.5">
+                                <button type="button" onclick="setBonus(0)" id="tier-0" class="tier-btn px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-600 dark:text-rose-300 font-bold transition">0%</button>
+                                <button type="button" onclick="setBonus(10)" id="tier-10" class="tier-btn px-2 py-0.5 rounded-md text-slate-400 hover:text-rose-500 font-bold transition">+10%</button>
+                                <button type="button" onclick="setBonus(15)" id="tier-15" class="tier-btn px-2 py-0.5 rounded-md text-slate-400 hover:text-rose-500 font-bold transition">+15%</button>
+                                <button type="button" onclick="setBonus(20)" id="tier-20" class="tier-btn px-2 py-0.5 rounded-md text-slate-400 hover:text-rose-500 font-bold transition">+20%</button>
+                                <button type="button" onclick="setBonus(40)" id="tier-40" class="tier-btn px-2 py-0.5 rounded-md text-slate-400 hover:text-rose-500 font-bold transition">+40%</button>
+                            </div>
+                        </div>
+
+                        <div class="p-3 rounded-2xl bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700 flex items-center justify-between gap-2">
+                            <div><span class="text-[9.5px] font-mono uppercase text-slate-400 block">Effective Paid Days</span><strong id="calcEffectiveDays" class="font-heading font-black text-lg text-emerald-600 dark:text-emerald-400">10.0 Days</strong></div>
+                            <div class="text-right"><span class="text-[9.5px] font-mono uppercase text-slate-400 block">Est. Payout (÷ 26 Base)</span><strong id="calcPayoutAmt" class="font-mono font-black text-base text-slate-800 dark:text-white">Enter Salary</strong></div>
+                        </div>
+                        <p class="text-[10px] text-slate-400 leading-snug"><i class="fa-solid fa-circle-info mr-1"></i><strong>Note:</strong> Indicative estimate only (calculated locally on Gross ÷ 26 basis). Final encashment is verified by HR/Finance payroll.</p>
+                    </div>
+
+                    <!-- Switch to Apply Leave CTA -->
+                    <div class="p-3.5 rounded-2xl bg-gradient-to-r from-emerald-50/90 to-teal-50/70 dark:from-emerald-950/35 dark:to-teal-950/20 border border-emerald-200/80 dark:border-emerald-500/30 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-sm shrink-0"><i class="fa-solid fa-plane-departure"></i></div>
+                            <div class="min-w-0"><h5 class="font-bold text-xs text-slate-800 dark:text-white leading-tight">Need time off?</h5><p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Switch back to submit a leave request</p></div>
+                        </div>
+                        <button type="button" onclick="switchMode('apply')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition active:scale-95 shrink-0">Apply Leave</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW 4: PERFORATED DIGITAL LEAVE PASS RECEIPT -->
+            <div id="receiptView" class="hidden max-w-xl mx-auto py-3">
+                <div class="rounded-3xl bg-gradient-to-br from-emerald-50/90 via-white to-teal-50/60 dark:from-emerald-950/30 dark:via-slate-900 dark:to-slate-900 border border-emerald-300/70 dark:border-emerald-500/30 shadow-xl overflow-hidden">
+                    <div class="px-6 py-5 bg-gradient-to-r from-emerald-500 to-teal-600 text-white flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-2xl shrink-0"><i class="fa-solid fa-circle-check"></i></div>
+                            <div class="min-w-0">
+                                <span class="text-[9.5px] font-mono uppercase tracking-widest text-emerald-100 block">Sent to Noida IT / HR Approval</span>
+                                <h3 class="font-heading font-black text-xl leading-tight">Leave Request Submitted!</h3>
+                            </div>
+                        </div>
+                        <div class="text-right font-mono shrink-0">
+                            <span class="text-[9px] uppercase text-emerald-100 block">Ref ID (Save This)</span>
+                            <span id="recRefId" class="text-sm font-black bg-black/25 px-2.5 py-1 rounded-lg">LV-0000</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col gap-4">
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700"><span class="text-[9px] font-mono uppercase text-slate-400 block">Employee</span><strong id="recName" class="text-slate-800 dark:text-white truncate block mt-0.5">--</strong></div>
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700"><span class="text-[9px] font-mono uppercase text-slate-400 block">Leave Type</span><strong id="recType" class="text-emerald-600 dark:text-emerald-400 block mt-0.5">--</strong></div>
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 col-span-2 sm:col-span-1"><span class="text-[9px] font-mono uppercase text-slate-400 block">Net Days</span><strong id="recDays" class="font-mono text-slate-800 dark:text-white block mt-0.5">--</strong></div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 text-xs flex flex-col gap-1">
+                            <span class="text-[9px] font-mono uppercase text-slate-400">Schedule &amp; Reason</span>
+                            <strong id="recDates" class="text-slate-800 dark:text-white"></strong>
+                            <p id="recReason" class="text-slate-600 dark:text-slate-300 leading-relaxed mt-0.5"></p>
+                        </div>
+
+                        <div class="ticket-stub-divider pt-4 flex flex-wrap items-center justify-between gap-2.5">
+                            <span class="text-[11px] text-slate-500 dark:text-slate-400"><i class="fa-solid fa-hourglass-half text-amber-500 mr-1"></i> Status: <strong class="text-slate-700 dark:text-slate-200">Pending Approval</strong></span>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <button type="button" onclick="trackSubmittedLeave()" class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 dark:bg-blue-500/15 border border-blue-200 dark:border-blue-500/30 text-blue-700 dark:text-blue-300 text-xs font-bold transition flex items-center gap-1.5"><i class="fa-solid fa-magnifying-glass text-[10px]"></i> Check Status</button>
+                                <button type="button" onclick="copyLeaveReceipt()" id="copyReceiptBtn" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold transition flex items-center gap-1.5"><i class="fa-solid fa-copy"></i> <span>Copy</span></button>
+                                <button type="button" onclick="location.reload()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md transition flex items-center gap-1.5"><i class="fa-solid fa-plus"></i> <span>New</span></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <!-- Error Toast inside Modal -->
-        <div id="errorToast" class="toast-notification">
-            <i class="fas fa-exclamation-circle toast-icon"></i>
-            <span id="toastMessage" class="toast-content">Error</span>
+        <div id="toastBar" class="pointer-events-none opacity-0 translate-y-6 absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-2xl border border-slate-700 dark:border-slate-200 flex items-center gap-2.5 text-xs font-bold z-50 no-print">
+            <i id="toastIcon" class="fa-solid fa-circle-exclamation text-rose-400"></i>
+            <span id="toastMsg">Message</span>
         </div>
-    </div> <!-- / popup-modal-container -->
+    </div>
 
-    <!-- Script -->
     <script>
-        // Parent Theme Sync
-        function syncTheme() {
-            const currentTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-            document.documentElement.setAttribute('data-theme', currentTheme);
+        function escHtml(str) {
+            if (typeof window.pblEscapeHtml === 'function') return window.pblEscapeHtml(str);
+            return String(str ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
         }
-        syncTheme(); window.addEventListener('storage', (e) => { if (e.key === 'theme') syncTheme(); });
 
-    // MASTER_API_URL aur LEAVE_API_URL dono config.js se auto-load honge
+        function syncThemeAndAccent() {
+            const isDark = localStorage.getItem('theme') === 'dark' ||
+                (window.parent && window.parent !== window && window.parent.document?.documentElement?.classList?.contains('dark'));
+            document.documentElement.classList.toggle('dark', isDark);
+            const accent = localStorage.getItem('pbl_accent') || 'blue';
+            document.documentElement.setAttribute('data-accent', ['blue', 'indigo', 'emerald', 'rose'].includes(accent) ? accent : 'blue');
+        }
+        syncThemeAndAccent();
+        window.addEventListener('storage', (e) => { if (e.key === 'theme' || e.key === 'pbl_accent') syncThemeAndAccent(); });
 
-    const themeConfig = {
-            "Casual": { color: "#00b894", bg: "#e0f2f1", border: "#80e27e", wallet: "linear-gradient(135deg, #00b894, #55efc4)" },
-            "Sick": { color: "#ff7675", bg: "#ffebee", border: "#ef9a9a", wallet: "linear-gradient(135deg, #ff7675, #fab1a0)" },
-            "Privilege": { color: "#f39c12", bg: "#fff8e1", border: "#ffe082", wallet: "linear-gradient(135deg, #fdcb6e, #ffeaa7)" },
-            "LWP": { color: "#3498db", bg: "#e3f2fd", border: "#90caf9", wallet: "linear-gradient(135deg, #74b9ff, #0984e3)" }
+        var APP_VERSION = window.PBL_APP_VERSION || 'v2.6';
+        var MASTER_API_URL = window.MASTER_API_URL || window.PBL_MASTER_API_URL ||
+            "https://script.google.com/macros/s/AKfycbzS9ap4lNjf14O7rVPqKGIF6HeySpEfQUQ1UEG7qdP-BdIeouWaf5nyKHhB8jERTHlGtg/exec";
+        var LEAVE_API_URL = window.LEAVE_API_URL || MASTER_API_URL;
+
+        const leaveThemes = {
+            "CL": {
+                label: "Casual Leave (CL)", color: "#10b981", glow: "rgba(16,185,129,0.35)", soft: "rgba(16,185,129,0.14)",
+                grad: "linear-gradient(135deg, #059669 0%, #10b981 55%, #14b8a6 100%)",
+                chips: [
+                    { label: "Personal work", text: "Personal work at home." },
+                    { label: "Family function", text: "Attending a family function." },
+                    { label: "Urgent errand", text: "Urgent domestic commitment." }
+                ]
+            },
+            "ML": {
+                label: "Sick Leave (SL)", color: "#f43f5e", glow: "rgba(244,63,94,0.35)", soft: "rgba(244,63,94,0.14)",
+                grad: "linear-gradient(135deg, #e11d48 0%, #f43f5e 55%, #fb7185 100%)",
+                chips: [
+                    { label: "Fever / Unwell", text: "Down with fever and viral fatigue; need rest." },
+                    { label: "Doctor visit", text: "Scheduled doctor appointment / medical checkup." },
+                    { label: "Medical rest", text: "Not feeling well and advised rest." }
+                ]
+            },
+            "PL": {
+                label: "Privilege Leave (PL)", color: "#f59e0b", glow: "rgba(245,158,11,0.35)", soft: "rgba(245,158,11,0.14)",
+                grad: "linear-gradient(135deg, #d97706 0%, #f59e0b 55%, #fbbf24 100%)",
+                chips: [
+                    { label: "Family vacation", text: "Planned family vacation / outstation trip." },
+                    { label: "Festival travel", text: "Travelling to hometown with family." },
+                    { label: "Planned break", text: "Personal planned leave." }
+                ]
+            },
+            "LWP": {
+                label: "Leave Without Pay (LWP)", color: "#0ea5e9", glow: "rgba(14,165,233,0.35)", soft: "rgba(14,165,233,0.14)",
+                grad: "linear-gradient(135deg, #0284c7 0%, #0ea5e9 55%, #38bdf8 100%)",
+                chips: [
+                    { label: "Personal commitment", text: "Unavoidable personal commitment (LWP)." },
+                    { label: "Extended leave", text: "Extended family requirement (LWP)." },
+                    { label: "Emergency leave", text: "Urgent personal emergency (LWP)." }
+                ]
+            }
         };
 
-        window.onload = async () => {
-            // 🌌 Initialize Particles.js (Violet/Purple Glow)
-            if (window.particlesJS) {
+        let employeeRecords = [];
+        let currentBalances = { cl: null, sl: null, pl: null, loaded: false };
+        let holidaysMap = {};
+        let fpInstance = null;
+        let calculatedNetDays = 0;
+        let calculatedCalDays = 0;
+        let lastReceiptText = "";
+        let lastLeaveRefId = "";
+        let isNameSelected = false;
+        let activeMode = 'apply';
+
+        async function fetchWithTimeout(url, options = {}, timeoutMs = 15000) {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+            try {
+                return await fetch(url, { ...options, signal: ctrl.signal });
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        function updateResetCountdown() {
+            const today = new Date(); today.setHours(0, 0, 0, 0);
+            let target = new Date(today.getFullYear(), 2, 31);
+            if (target.getTime() < today.getTime()) target = new Date(today.getFullYear() + 1, 2, 31);
+            const diffDays = Math.ceil((target.getTime() - today.getTime()) / 86400000);
+            const el = document.getElementById('resetCountdownText');
+            if (el) el.textContent = diffDays === 0 ? '31 Mar: Today!' : `31 Mar: ${diffDays}d`;
+        }
+
+        // Loads Holidays from local JSON + Live Code.gs Holidays_Master (2026 & 2027)
+        async function loadHolidays() {
+            const fallback = [
+                { date: "2026-01-01", name: "New Year's Day", type: "Restricted" },
+                { date: "2026-01-26", name: "Republic Day", type: "Government" },
+                { date: "2026-03-04", name: "Holi", type: "Government" },
+                { date: "2026-04-03", name: "Good Friday", type: "Government" },
+                { date: "2026-05-01", name: "Labour Day", type: "Restricted" },
+                { date: "2026-08-15", name: "Independence Day", type: "Government" },
+                { date: "2026-08-28", name: "Raksha Bandhan", type: "Government" },
+                { date: "2026-10-02", name: "Gandhi Jayanti", type: "Government" },
+                { date: "2026-10-20", name: "Dussehra", type: "Government" },
+                { date: "2026-11-08", name: "Deepawali", type: "Government" },
+                { date: "2026-11-11", name: "Bhai Duj", type: "Restricted" },
+                { date: "2026-12-25", name: "Christmas Day", type: "Restricted" }
+            ];
+            fallback.forEach(h => { holidaysMap[h.date] = { name: h.name, type: h.type }; });
+
+            try {
+                const res = await fetchWithTimeout(`data/holidays.json?v=${APP_VERSION}`, {}, 7000);
+                if (res.ok) {
+                    const data = await res.json();
+                    (data.holidays || []).forEach(h => {
+                        holidaysMap[h.date] = { name: String(h.name || '').replace(/\*+/g, '').trim(), type: h.type || 'Government' };
+                    });
+                }
+            } catch {}
+
+            try {
+                const gsRes = await fetchWithTimeout(`${MASTER_API_URL}?action=getLeaveData`, {}, 9000);
+                if (gsRes.ok) {
+                    const gsData = await gsRes.json();
+                    (gsData.holidays || []).forEach(h => {
+                        if (h.date && h.name) {
+                            holidaysMap[h.date] = { name: String(h.name).trim(), type: String(h.type || 'Govt').toLowerCase().includes('restrict') ? 'Restricted' : 'Government' };
+                        }
+                    });
+                }
+            } catch {}
+
+            if (fpInstance) fpInstance.redraw();
+        }
+
+        // Duplicate-Safe Noida HQ Employee Loader (Shared by BOTH Apply & Policy Tabs!)
+        async function loadEmployeeData() {
+            const seenKeys = new Set();
+            const addEmp = (rec) => {
+                if (!rec.fullName) return;
+                const loc = String(rec.location || '').toLowerCase();
+                const pf = String(rec.pfCode || '').trim();
+                if (loc && loc !== 'noida') return;
+                if (pf.toUpperCase().startsWith('UK/')) return;
+
+                const normName = rec.fullName.toLowerCase().replace(/\s+/g, ' ').trim();
+                const pfKey = pf ? `pf:${pf.toLowerCase()}` : null;
+                const nameKey = `nm:${normName}`;
+
+                if (pfKey && seenKeys.has(pfKey)) return;
+                if (!pfKey && seenKeys.has(nameKey)) return;
+                if (!pfKey && employeeRecords.some(e => e.fullName.toLowerCase() === normName)) return;
+
+                if (pfKey) seenKeys.add(pfKey);
+                seenKeys.add(nameKey);
+                employeeRecords.push({
+                    fullName: rec.fullName.trim(),
+                    pfCode: pf,
+                    department: rec.department || 'Production',
+                    location: rec.location || 'Noida'
+                });
+            };
+
+            try {
+                const loc = await fetchWithTimeout(`data/employees.json?v=${APP_VERSION}`, {}, 8000);
+                if (loc.ok) {
+                    const arr = await loc.json();
+                    arr.forEach(e => addEmp(e));
+                }
+            } catch {}
+
+            try {
+                const res = await fetchWithTimeout(`${MASTER_API_URL}?action=getEmployeeList`, {}, 10000);
+                const data = await res.json();
+                const raw = Array.isArray(data) ? data : (data.employees || data.data || []);
+                raw.forEach(item => {
+                    if (typeof item === 'object' && item !== null) {
+                        const rawName = String(item.fullName || item.name || '');
+                        const pfMatch = rawName.match(/\(PF:\s*([^)•]+)/i);
+                        const extractedPf = pfMatch ? pfMatch[1].trim() : '';
+                        const cleanName = rawName.split(' (PF:')[0].trim();
+                        addEmp({
+                            fullName: cleanName,
+                            pfCode: item.pfCode || item.code || extractedPf || '',
+                            department: item.department || 'Production',
+                            location: item.location || ''
+                        });
+                    }
+                });
+            } catch {}
+
+            employeeRecords.sort((a, b) => a.fullName.localeCompare(b.fullName));
+        }
+
+        // PF-First Live Balance Lookup (12s Timeout)
+        async function fetchBalances(empName, pfCode = "") {
+            const badge = document.getElementById('walletStatusBadge');
+            badge.textContent = "Syncing...";
+
+            const applyWalletUI = (cl, sl, pl, label) => {
+                currentBalances = { cl, sl, pl, loaded: true };
+                animateNum('val_cl', cl); animateNum('val_sl', sl); animateNum('val_pl', pl);
+                animateNum('val_total', cl + sl + pl);
+                document.getElementById('bar_cl').style.width = `${Math.min(100, Math.round((cl / 7) * 100))}%`;
+                document.getElementById('bar_sl').style.width = `${Math.min(100, Math.round((sl / 7) * 100))}%`;
+                document.getElementById('bar_pl').style.width = `${Math.min(100, Math.round((pl / 18) * 100))}%`;
+                badge.textContent = label;
+                evaluateScheduleAndPolicy();
+            };
+
+            if (pfCode && pfCode !== 'N/A') {
+                try {
+                    const r = await fetchWithTimeout(`${MASTER_API_URL}?pfcode=${encodeURIComponent(pfCode)}`, {}, 12000);
+                    const j = await r.json();
+                    if (j.success && j.data) {
+                        applyWalletUI(Number(j.data.CL_Remaining) || 0, Number(j.data.SL_Remaining) || 0, Number(j.data.PL_Remaining) || 0, "Verified (PF)");
+                        return;
+                    }
+                } catch {}
+            }
+
+            try {
+                const res = await fetchWithTimeout(`${MASTER_API_URL}?action=getEmployeeDetails&name=${encodeURIComponent(empName)}`, {}, 12000);
+                const data = await res.json();
+                const empData = data.data || data;
+                if (empData && empData.cl !== undefined) {
+                    if (!document.getElementById('department').value) document.getElementById('department').value = empData.department || "Production";
+                    if ((!pfCode || pfCode === 'N/A') && empData.pfCode) document.getElementById('pfCode').value = empData.pfCode;
+                    applyWalletUI(Number(empData.cl) || 0, Number(empData.sl) || 0, Number(empData.pl) || 0, "Verified Live");
+                    return;
+                }
+                badge.textContent = "Balance N/A";
+            } catch {
+                badge.textContent = "Offline / Timeout";
+            }
+        }
+
+        function animateNum(id, target) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const isFloat = target % 1 !== 0;
+            let cur = 0, count = 0; const steps = 14;
+            const iv = setInterval(() => {
+                count++; cur += target / steps;
+                if (count >= steps) { el.textContent = isFloat ? target.toFixed(1) : Math.round(target); clearInterval(iv); }
+                else el.textContent = isFloat ? cur.toFixed(1) : Math.round(cur);
+            }, 20);
+        }
+
+        function selectEmployeeObj(emp) {
+            const sBox = document.getElementById('searchBox');
+            sBox.value = emp.pfCode ? `${emp.fullName} (${emp.pfCode})` : emp.fullName;
+            document.getElementById('fullName').value = emp.fullName;
+            document.getElementById('department').value = emp.department || 'Production';
+            document.getElementById('pfCode').value = emp.pfCode || 'N/A';
+            document.getElementById('dropdown').classList.add('hidden');
+            lockInput(sBox, true);
+            isNameSelected = true;
+            document.getElementById('clearNameBtn').classList.remove('hidden');
+            updateProgressSteps();
+            fetchBalances(emp.fullName, emp.pfCode || '');
+        }
+
+        function resetEmployeeField() {
+            const sBox = document.getElementById('searchBox');
+            sBox.value = '';
+            document.getElementById('fullName').value = '';
+            document.getElementById('department').value = '';
+            document.getElementById('pfCode').value = '';
+            lockInput(sBox, false);
+            isNameSelected = false;
+            document.getElementById('clearNameBtn').classList.add('hidden');
+            currentBalances = { cl: null, sl: null, pl: null, loaded: false };
+            ['val_cl', 'val_sl', 'val_pl', 'val_total'].forEach(id => document.getElementById(id).textContent = '--');
+            ['bar_cl', 'bar_sl', 'bar_pl'].forEach(id => document.getElementById(id).style.width = '0%');
+            document.getElementById('walletStatusBadge').textContent = 'Select Name';
+            document.getElementById('projectedBox').classList.add('hidden');
+            evaluateScheduleAndPolicy();
+            updateProgressSteps();
+        }
+
+        function lockInput(el, locked) {
+            el.readOnly = locked;
+            el.classList.toggle('bg-emerald-50/70', locked);
+            el.classList.toggle('dark:bg-emerald-950/30', locked);
+            el.classList.toggle('border-emerald-400', locked);
+            el.classList.toggle('text-emerald-700', locked);
+            el.classList.toggle('dark:text-emerald-300', locked);
+        }
+
+        function setQuickDate(preset) {
+            if (!fpInstance) return;
+            const d = new Date(); d.setHours(0, 0, 0, 0);
+            if (preset === 'tomorrow') d.setDate(d.getDate() + 1);
+            else if (preset === 'nextMon') d.setDate(d.getDate() + ((1 + 7 - d.getDay()) % 7 || 7));
+            fpInstance.setDate([d, d], true);
+        }
+
+        function clearPickedDates() {
+            if (fpInstance) fpInstance.clear();
+            document.getElementById('startDate').value = '';
+            document.getElementById('endDate').value = '';
+            evaluateScheduleAndPolicy();
+        }
+
+        // Smart Duration Lock + Working Days vs Calendar Days Calculator + RH/Policy Rules
+        function evaluateScheduleAndPolicy() {
+            const dates = fpInstance ? fpInstance.selectedDates : [];
+            const summaryBox = document.getElementById('summaryBox');
+            const alertBox = document.getElementById('policyAlertBox');
+            const alertText = document.getElementById('policyAlertText');
+            const projBox = document.getElementById('projectedBox');
+            const projVal = document.getElementById('projectedVal');
+            const clearBtn = document.getElementById('clearDatesBtn');
+            const durSelect = document.getElementById('durationType');
+            const halfHint = document.getElementById('halfDayHint');
+
+            if (!dates.length) {
+                summaryBox.classList.add('hidden'); alertBox.classList.add('hidden'); projBox.classList.add('hidden');
+                clearBtn.classList.add('hidden'); halfHint.classList.add('hidden');
+                Array.from(durSelect.options).forEach(opt => { opt.disabled = false; });
+                calculatedNetDays = 0; calculatedCalDays = 0;
+                renderReasonChips(document.querySelector('input[name="LeaveType"]:checked')?.value || null, false);
+                updateProgressSteps();
+                return;
+            }
+
+            clearBtn.classList.remove('hidden');
+            const start = dates[0];
+            const end = dates.length === 2 ? dates[1] : dates[0];
+
+            document.getElementById('startDate').value = flatpickr.formatDate(start, "Y-m-d");
+            document.getElementById('endDate').value = flatpickr.formatDate(end, "Y-m-d");
+
+            const calDays = Math.round((end - start) / 86400000) + 1;
+            calculatedCalDays = calDays;
+
+            const isMultiDay = calDays > 1;
+            Array.from(durSelect.options).forEach(opt => {
+                if (opt.value === 'H1' || opt.value === 'H2') opt.disabled = isMultiDay;
+            });
+            if (isMultiDay && (durSelect.value === 'H1' || durSelect.value === 'H2')) {
+                durSelect.value = 'None';
+            }
+            halfHint.classList.toggle('hidden', !isMultiDay);
+
+            let sundays = 0;
+            const hitGovt = [], hitRH = [];
+            let workingDays = 0;
+            const cursor = new Date(start);
+            while (cursor <= end) {
+                const iso = flatpickr.formatDate(cursor, "Y-m-d");
+                const hol = holidaysMap[iso];
+                if (cursor.getDay() === 0) {
+                    sundays++;
+                } else if (hol) {
+                    if (String(hol.type).toLowerCase().includes('restrict')) hitRH.push(hol.name);
+                    else hitGovt.push(hol.name);
+                } else {
+                    workingDays++;
+                }
+                cursor.setDate(cursor.getDate() + 1);
+            }
+
+            const halfVal = durSelect.value;
+            let netDays = workingDays;
+            if (!isMultiDay && (halfVal === 'H1' || halfVal === 'H2') && workingDays === 1) {
+                netDays = 0.5;
+            }
+            calculatedNetDays = netDays;
+
+            const sLabel = flatpickr.formatDate(start, "d M Y");
+            const eLabel = flatpickr.formatDate(end, "d M Y");
+            document.getElementById('summaryDates').textContent = sLabel === eLabel ? sLabel : `${sLabel} ➝ ${eLabel}`;
+            document.getElementById('summaryCount').textContent = netDays;
+
+            const excludedParts = [];
+            if (sundays > 0) excludedParts.push(`${sundays} Sun`);
+            if (hitGovt.length > 0) excludedParts.push(`${hitGovt.length} Govt Hol`);
+            if (hitRH.length > 0) excludedParts.push(`${hitRH.length} RH`);
+            document.getElementById('summaryBreakdown').textContent = excludedParts.length
+                ? `${calDays} Cal Day${calDays > 1 ? 's' : ''} • Net ${netDays}d (${excludedParts.join(', ')} excl.)`
+                : `${netDays} Working Day${netDays === 1 ? '' : 's'}${halfVal !== 'None' ? ' (Half Day)' : ''}`;
+
+            summaryBox.classList.remove('hidden');
+
+            const notices = [];
+            const selectedType = document.querySelector('input[name="LeaveType"]:checked')?.value || null;
+            const today = new Date(); today.setHours(0, 0, 0, 0);
+            const daysAhead = Math.round((start - today) / 86400000);
+
+            if (netDays === 0) {
+                notices.push("Selected date(s) fall entirely on Sunday / Official Holiday — HR system treats this as 0 leave days.");
+            }
+            if (hitGovt.length > 0) notices.push(`Overlaps Govt Holiday: ${hitGovt.join(', ')}.`);
+            if (hitRH.length > 0) notices.push(`Overlaps Restricted Holiday (RH): ${hitRH.join(', ')} — Max 2 RH allowed per year.`);
+            if (selectedType === 'ML' && netDays >= 3) notices.push("Medical certificate mandatory for 3+ consecutive Sick Leave days.");
+            if (netDays > 3 && selectedType !== 'ML' && daysAhead < 15) notices.push("Leaves > 3 days require 15 days prior notice per PBL Policy.");
+            else if (netDays >= 1 && netDays <= 3 && selectedType !== 'ML' && daysAhead < 3) notices.push("Short notice (< 3 days) — please inform your reporting manager.");
+
+            if (currentBalances.loaded && selectedType && selectedType !== 'LWP' && netDays > 0) {
+                const mapKey = selectedType === 'CL' ? 'cl' : (selectedType === 'ML' ? 'sl' : 'pl');
+                const avail = currentBalances[mapKey];
+                const remaining = avail - netDays;
+                projBox.classList.remove('hidden');
+                projVal.textContent = `${selectedType}: ${avail} → ${remaining >= 0 ? remaining : 0}`;
+                if (remaining < 0) notices.push(`Requested ${netDays}d exceeds available ${selectedType} (${avail}d). Extra days may convert to LWP.`);
+            } else {
+                projBox.classList.add('hidden');
+            }
+
+            if (notices.length > 0) {
+                alertText.textContent = notices.join(' • ');
+                alertBox.classList.remove('hidden');
+                setTimeout(() => alertBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+            } else {
+                alertBox.classList.add('hidden');
+            }
+
+            renderReasonChips(selectedType, hitRH.length > 0);
+            updateProgressSteps();
+        }
+
+        function renderReasonChips(leaveType, hasRH = false) {
+            const box = document.getElementById('reasonChips');
+            if (!box) return;
+            const defaultChips = [
+                { label: "Personal work", text: "Personal work at home." },
+                { label: "Family function", text: "Attending a family function." },
+                { label: "Unwell / Rest", text: "Not feeling well, need rest." }
+            ];
+            const list = (leaveType && leaveThemes[leaveType]) ? [...leaveThemes[leaveType].chips] : [...defaultChips];
+            if (hasRH) {
+                list.unshift({ label: "Restricted Holiday (RH)", text: "Availing annual Restricted Holiday (RH)." });
+            }
+            box.innerHTML = '';
+            list.forEach(item => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 hover:bg-emerald-50 hover:text-emerald-700 dark:hover:bg-emerald-500/20 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-slate-600 dark:text-slate-300 shadow-sm transition active:scale-95';
+                btn.textContent = `+ ${item.label}`;
+                btn.onclick = () => setReason(item.text);
+                box.appendChild(btn);
+            });
+        }
+
+        function applyLeaveTheme(type) {
+            const theme = leaveThemes[type]; if (!theme) return;
+            const root = document.documentElement;
+            root.style.setProperty('--accent', theme.color);
+            root.style.setProperty('--accent-glow', theme.glow);
+            root.style.setProperty('--accent-soft', theme.soft);
+            root.style.setProperty('--wallet-grad', theme.grad);
+            document.getElementById('topAccentStrip').style.background = theme.grad;
+            document.getElementById('headerIconBox').style.background = theme.grad;
+        }
+
+        function setReason(text) {
+            const el = document.getElementById('reasonInput');
+            el.value = text; el.dispatchEvent(new Event('input')); el.focus();
+        }
+
+        function updateProgressSteps() {
+            const s1 = isNameSelected;
+            const s2 = !!document.querySelector('input[name="LeaveType"]:checked');
+            const s3 = !!document.getElementById('startDate').value;
+            const s4 = document.getElementById('reasonInput').value.trim().length >= 5;
+            [s1, s2, s3, s4].forEach((done, idx) => {
+                const el = document.getElementById(`step${idx + 1}`);
+                const circle = el.querySelector('.step-circle');
+                if (done) {
+                    el.classList.remove('text-slate-400'); el.classList.add('text-emerald-600', 'dark:text-emerald-400');
+                    circle.className = 'step-circle w-5 h-5 rounded-full bg-emerald-500 text-white text-[9px] font-mono flex items-center justify-center shadow-sm';
+                    circle.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else {
+                    el.classList.add('text-slate-400'); el.classList.remove('text-emerald-600', 'dark:text-emerald-400');
+                    circle.className = 'step-circle w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-[10px] font-mono flex items-center justify-center';
+                    circle.textContent = idx + 1;
+                }
+            });
+        }
+
+        // 3-Tab Mode Switcher (Apply | Status | Policy & Encashment)
+        function switchMode(mode) {
+            activeMode = mode;
+            const applyBtn = document.getElementById('tab-apply');
+            const statusBtn = document.getElementById('tab-status');
+            const policyBtn = document.getElementById('tab-policy');
+            const form = document.getElementById('leaveForm');
+            const statusView = document.getElementById('statusView');
+            const policyView = document.getElementById('policyView');
+            const receipt = document.getElementById('receiptView');
+            const ribbon = document.getElementById('progressRibbon');
+            const policyRibbon = document.getElementById('policyVitalRibbon');
+            const printBtn = document.getElementById('printPolicyBtn');
+
+            const act = 'px-3 py-1.5 rounded-lg transition-all bg-white dark:bg-slate-700 text-emerald-600 dark:text-emerald-300 shadow-sm flex items-center gap-1.5';
+            const inact = 'px-3 py-1.5 rounded-lg transition-all text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white flex items-center gap-1.5';
+
+            [applyBtn, statusBtn, policyBtn].forEach(b => { if (b) b.className = inact; });
+            form.classList.add('hidden');
+            statusView.classList.add('hidden');
+            policyView.classList.add('hidden'); policyView.classList.remove('grid');
+            receipt.classList.add('hidden');
+            ribbon.classList.add('hidden');
+            policyRibbon.classList.add('hidden'); policyRibbon.classList.remove('grid');
+            printBtn.classList.add('hidden'); printBtn.classList.remove('sm:flex');
+
+            if (mode === 'status') {
+                statusBtn.className = act;
+                statusView.classList.remove('hidden');
+                setTimeout(() => document.getElementById('statusRefInput')?.focus(), 80);
+            } else if (mode === 'policy') {
+                policyBtn.className = act.replace('text-emerald-600 dark:text-emerald-300', 'text-rose-600 dark:text-rose-300');
+                policyView.classList.remove('hidden'); policyView.classList.add('grid');
+                policyRibbon.classList.remove('hidden'); policyRibbon.classList.add('grid');
+                printBtn.classList.remove('hidden'); printBtn.classList.add('sm:flex');
+            } else {
+                applyBtn.className = act;
+                ribbon.classList.remove('hidden');
+                form.classList.remove('hidden');
+            }
+        }
+
+        function trackSubmittedLeave() {
+            switchMode('status');
+            if (lastLeaveRefId) {
+                document.getElementById('statusRefInput').value = lastLeaveRefId;
+                lookupLeaveByRef();
+            }
+        }
+
+        // Strictly Private Exact Ref-ID Lookup (NEVER lists or reveals other employees!)
+        async function lookupLeaveByRef() {
+            const input = document.getElementById('statusRefInput');
+            const ref = input.value.trim().toUpperCase();
+            const btn = document.getElementById('statusCheckBtn');
+            const box = document.getElementById('statusResultBox');
+
+            if (ref.length < 6 || !ref.startsWith('LV-')) {
+                showToast('Enter your full exact Leave Ref ID (starts with LV-).');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin text-[11px]"></i> Checking';
+            box.innerHTML = '<div class="py-8 text-center text-slate-400 text-xs"><i class="fa-solid fa-circle-notch fa-spin text-base mb-1 text-emerald-500"></i><br>Verifying Reference ID...</div>';
+
+            try {
+                const res = await fetchWithTimeout(`${MASTER_API_URL}?action=getLeaveData`, {}, 12000);
+                if (!res.ok) throw new Error();
+                const data = await res.json();
+                const match = (data.leaves || []).find(l => String(l.id || '').trim().toUpperCase() === ref);
+
+                if (!match) {
+                    box.innerHTML = `<div class="py-8 text-center text-slate-400 text-xs border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">No leave request found for exact ID <strong>${escHtml(ref)}</strong>.</div>`;
+                    return;
+                }
+
+                const st = String(match.status || 'Pending').trim();
+                const sl = st.toLowerCase();
+                const badgeCls = sl === 'approved'
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300'
+                    : (sl === 'rejected' || sl === 'revoked'
+                        ? 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-500/15 dark:text-rose-300'
+                        : 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300');
+
+                box.innerHTML = `
+                    <div class="p-5 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 shadow-sm flex flex-col gap-3 text-xs">
+                        <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100 dark:border-slate-700">
+                            <div>
+                                <span class="font-mono font-black text-emerald-600 dark:text-emerald-400 text-sm">${escHtml(match.id)}</span>
+                                <span class="block font-bold text-slate-800 dark:text-white mt-0.5">${escHtml(match.leaveType)} • ${escHtml(match.calcDays)} Day(s)</span>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-[10px] font-mono font-black uppercase border ${badgeCls}">${escHtml(st)}</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/60"><span class="text-[9px] font-mono uppercase text-slate-400 block">Dates</span><strong class="text-slate-800 dark:text-white">${escHtml(match.startDate)}${match.endDate && match.endDate !== match.startDate ? ' → ' + escHtml(match.endDate) : ''}</strong></div>
+                            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/60"><span class="text-[9px] font-mono uppercase text-slate-400 block">Applied On</span><strong class="text-slate-800 dark:text-white">${escHtml(match.timestamp || 'N/A')}</strong></div>
+                        </div>
+                        ${match.remarks ? `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-700"><strong>Manager Remarks:</strong> ${escHtml(match.remarks)}</div>` : ''}
+                    </div>`;
+            } catch {
+                box.innerHTML = '<div class="py-8 text-center text-rose-500 text-xs font-semibold">Unable to reach HR Leave Server right now.</div>';
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-magnifying-glass text-[11px]"></i> Check';
+            }
+        }
+
+        // =============================================================
+        // POLICY & ENCASHMENT TAB ENGINE (Merged from leave-policy.html)
+        // =============================================================
+        function setupAccordion() {
+            const items = document.querySelectorAll('.accordion-item');
+            items.forEach(item => {
+                item.querySelector('.accordion-header').addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+                    items.forEach(other => other.classList.remove('active'));
+                    if (!isActive) item.classList.add('active');
+                });
+            });
+        }
+
+        function filterClauses() {
+            const q = document.getElementById('clauseSearch').value.toLowerCase().trim();
+            document.getElementById('clearClauseBtn').classList.toggle('hidden', !q);
+            document.querySelectorAll('.accordion-item').forEach(item => {
+                const hay = (item.textContent + ' ' + (item.dataset.keywords || '')).toLowerCase();
+                const match = !q || hay.includes(q);
+                item.style.display = match ? 'block' : 'none';
+                if (q && match) item.classList.add('active');
+            });
+        }
+
+        function clearClauseSearch() {
+            const inp = document.getElementById('clauseSearch');
+            inp.value = '';
+            filterClauses();
+            inp.focus();
+        }
+
+        function clearPfInput() {
+            const inp = document.getElementById('pf-code-input');
+            inp.value = '';
+            document.getElementById('clearPfBtn').classList.add('hidden');
+            document.getElementById('pfDropdown').classList.add('hidden');
+            inp.focus();
+        }
+
+        function renderPfMatches(matches) {
+            const pfDrop = document.getElementById('pfDropdown');
+            const pfInput = document.getElementById('pf-code-input');
+            const form = document.getElementById('leave-balance-form');
+            pfDrop.innerHTML = '';
+
+            if (!matches.length) {
+                pfDrop.classList.add('hidden');
+                return;
+            }
+            pfDrop.classList.remove('hidden');
+            matches.slice(0, 12).forEach(emp => {
+                const div = document.createElement('div');
+                div.className = 'pf-item px-3 py-2 rounded-lg text-xs text-slate-200 hover:bg-slate-800 cursor-pointer flex items-center justify-between gap-2 transition';
+                div.innerHTML = `<span class="font-sans font-bold truncate">${escHtml(emp.fullName)} <small class="text-slate-400 font-normal">(${escHtml(emp.department || 'Staff')})</small></span><span class="font-mono text-[10.5px] text-rose-400 shrink-0">${escHtml(emp.pfCode || 'N/A')}</span>`;
+                div.onclick = () => {
+                    pfInput.value = emp.pfCode;
+                    document.getElementById('clearPfBtn').classList.remove('hidden');
+                    pfDrop.classList.add('hidden');
+                    form.requestSubmit();
+                };
+                pfDrop.appendChild(div);
+            });
+        }
+
+        function setupLeaveBalanceChecker() {
+            const form = document.getElementById('leave-balance-form');
+            const pfInput = document.getElementById('pf-code-input');
+            const pfDrop = document.getElementById('pfDropdown');
+            const checkBtn = document.getElementById('check-balance-btn');
+            let currentFocus = -1;
+
+            pfInput.addEventListener('input', () => {
+                const q = pfInput.value.toLowerCase().trim();
+                document.getElementById('clearPfBtn').classList.toggle('hidden', !q);
+                currentFocus = -1;
+                if (!q || !employeeRecords.length) { pfDrop.classList.add('hidden'); return; }
+                const matches = employeeRecords.filter(e =>
+                    e.pfCode && (
+                        e.fullName.toLowerCase().includes(q) ||
+                        e.pfCode.toLowerCase().includes(q) ||
+                        (e.department || '').toLowerCase().includes(q)
+                    )
+                );
+                renderPfMatches(matches);
+            });
+
+            pfInput.addEventListener('keydown', (e) => {
+                const items = pfDrop.getElementsByClassName('pf-item');
+                if (!items.length || pfDrop.classList.contains('hidden')) return;
+                if (e.key === 'ArrowDown') { e.preventDefault(); currentFocus++; highlight(items); }
+                else if (e.key === 'ArrowUp') { e.preventDefault(); currentFocus--; highlight(items); }
+                else if (e.key === 'Enter' && currentFocus > -1) {
+                    e.preventDefault();
+                    items[currentFocus].click();
+                }
+            });
+            function highlight(items) {
+                for (let i = 0; i < items.length; i++) items[i].classList.remove('active-focus');
+                if (currentFocus >= items.length) currentFocus = 0;
+                if (currentFocus < 0) currentFocus = items.length - 1;
+                items[currentFocus].classList.add('active-focus');
+                items[currentFocus].scrollIntoView({ block: 'nearest' });
+            }
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                let queryVal = pfInput.value.trim();
+                if (!queryVal) return;
+
+                if (!/^DL\//i.test(queryVal)) {
+                    const withPf = employeeRecords.filter(emp => emp.pfCode);
+                    const exactMatches = withPf.filter(emp => emp.fullName.toLowerCase() === queryVal.toLowerCase());
+                    if (exactMatches.length > 1) {
+                        renderPfMatches(exactMatches);
+                        showToast(`Multiple employees named "${queryVal}" — select your exact PF Code from the list!`);
+                        return;
+                    }
+                    if (exactMatches.length === 1) {
+                        queryVal = exactMatches[0].pfCode;
+                    } else {
+                        const partial = withPf.filter(emp => emp.fullName.toLowerCase().includes(queryVal.toLowerCase()));
+                        if (partial.length > 1) {
+                            renderPfMatches(partial);
+                            showToast('Select your exact employee & PF Code from the dropdown.');
+                            return;
+                        }
+                        if (partial.length === 1) queryVal = partial[0].pfCode;
+                    }
+                }
+
+                pfDrop.classList.add('hidden');
+                checkBtn.disabled = true;
+                checkBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> <span>Fetching Balance...</span>';
+
+                try {
+                    const response = await fetchWithTimeout(`${MASTER_API_URL}?pfcode=${encodeURIComponent(queryVal)}`, {}, 12000);
+                    const result = await response.json();
+                    document.getElementById('checker-form-box').classList.add('hidden');
+                    document.getElementById('checker-result-box').classList.remove('hidden');
+
+                    if (result.success && result.data) {
+                        const d = result.data;
+                        const cl = Number(d.CL_Remaining) || 0;
+                        const sl = Number(d.SL_Remaining) || 0;
+                        const pl = Number(d.PL_Remaining) || 0;
+                        const total = cl + sl + pl;
+
+                        document.getElementById('res-emp-name').textContent = d.Employee_Name;
+                        document.getElementById('res-pf-code').textContent = `PF: ${d.PF_Code}`;
+                        animateNum('res-cl', cl);
+                        animateNum('res-sl', sl);
+                        animateNum('res-pl', pl);
+                        animateNum('res-total', total);
+
+                        document.getElementById('bar-cl').style.width = `${Math.min(100, Math.round((cl / 7) * 100))}%`;
+                        document.getElementById('bar-sl').style.width = `${Math.min(100, Math.round((sl / 7) * 100))}%`;
+                        document.getElementById('bar-pl').style.width = `${Math.min(100, Math.round((pl / 18) * 100))}%`;
+
+                        document.getElementById('calcLeaves').value = total;
+                        recalcEncashment();
+                    } else {
+                        document.getElementById('res-emp-name').textContent = 'Record Not Found';
+                        document.getElementById('res-pf-code').textContent = result.error || 'Verify PF Code & retry';
+                        ['res-cl', 'res-sl', 'res-pl', 'res-total'].forEach(id => document.getElementById(id).textContent = '0');
+                        ['bar-cl', 'bar-sl', 'bar-pl'].forEach(id => document.getElementById(id).style.width = '0%');
+                    }
+                } catch (err) {
+                    document.getElementById('checker-form-box').classList.add('hidden');
+                    document.getElementById('checker-result-box').classList.remove('hidden');
+                    document.getElementById('res-emp-name').textContent = err?.name === 'AbortError' ? 'Request Timed Out' : 'Connection Error';
+                    document.getElementById('res-pf-code').textContent = 'Could not reach server';
+                } finally {
+                    checkBtn.disabled = false;
+                    checkBtn.innerHTML = '<i class="fa-solid fa-magnifying-glass text-[11px]"></i> <span>Check Live Balance</span>';
+                }
+            });
+        }
+
+        function resetBalanceChecker() {
+            document.getElementById('checker-result-box').classList.add('hidden');
+            document.getElementById('checker-form-box').classList.remove('hidden');
+            document.getElementById('pf-code-input').value = '';
+            document.getElementById('clearPfBtn').classList.add('hidden');
+            document.getElementById('pf-code-input').focus();
+        }
+
+        function toggleSalaryVisibility() {
+            const inp = document.getElementById('calcSalary');
+            const btn = document.getElementById('salaryEyeBtn');
+            const isHidden = inp.type === 'password';
+            inp.type = isHidden ? 'text' : 'password';
+            btn.innerHTML = isHidden ? '<i class="fa-regular fa-eye-slash"></i>' : '<i class="fa-regular fa-eye"></i>';
+        }
+
+        function setBonus(val) {
+            document.getElementById('bonusSlider').value = val;
+            recalcEncashment();
+        }
+
+        function recalcEncashment() {
+            const leaves = Math.max(0, parseFloat(document.getElementById('calcLeaves').value) || 0);
+            const rawBonus = parseInt(document.getElementById('bonusSlider').value, 10);
+            const bonusPct = Number.isNaN(rawBonus) ? 0 : rawBonus;
+            const salary = Math.max(0, parseFloat(document.getElementById('calcSalary').value) || 0);
+            const multiplier = 1 + (bonusPct / 100);
+            const effectiveDays = leaves * multiplier;
+
+            document.getElementById('bonusLabel').textContent = bonusPct === 0
+                ? '0% Base (1.00×)'
+                : `+${bonusPct}% (${multiplier.toFixed(2)}×)`;
+            document.getElementById('calcEffectiveDays').textContent = `${effectiveDays.toFixed(1)} Days`;
+            document.getElementById('calcPayoutAmt').textContent = salary > 0 ? `₹ ${Math.round((salary / 26) * effectiveDays).toLocaleString('en-IN')}` : 'Enter Salary';
+
+            [0, 10, 15, 20, 40].forEach(t => {
+                const btn = document.getElementById(`tier-${t}`);
+                if (!btn) return;
+                btn.className = bonusPct === t
+                    ? 'tier-btn px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-600 dark:text-rose-300 font-bold transition'
+                    : 'tier-btn px-2 py-0.5 rounded-md text-slate-400 hover:text-rose-500 font-bold transition';
+            });
+        }
+
+        function copyLeaveReceipt() {
+            if (!lastReceiptText) return;
+            const fb = () => {
+                const ta = document.createElement('textarea');
+                ta.value = lastReceiptText;
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); } catch {}
+                document.body.removeChild(ta);
+            };
+            if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(lastReceiptText).catch(fb);
+            else fb();
+            const btn = document.getElementById('copyReceiptBtn');
+            btn.innerHTML = '<i class="fa-solid fa-check text-emerald-500"></i> <span>Copied!</span>';
+            setTimeout(() => { btn.innerHTML = '<i class="fa-solid fa-copy"></i> <span>Copy</span>'; }, 2000);
+        }
+
+        let toastTimer;
+        function showToast(msg, type = 'error') {
+            clearTimeout(toastTimer);
+            const bar = document.getElementById('toastBar');
+            document.getElementById('toastMsg').textContent = msg;
+            document.getElementById('toastIcon').className = type === 'success' ? 'fa-solid fa-circle-check text-emerald-400' : 'fa-solid fa-circle-exclamation text-rose-400';
+            bar.classList.remove('opacity-0', 'translate-y-6'); bar.classList.add('opacity-100', 'translate-y-0');
+            toastTimer = setTimeout(() => { bar.classList.add('opacity-0', 'translate-y-6'); bar.classList.remove('opacity-100', 'translate-y-0'); }, 3200);
+        }
+
+        function closeModalWindow() {
+            try {
+                if (window.parent && window.parent !== window) {
+                    window.parent.postMessage({ action: 'closePblModal' }, '*');
+                    if (window.parent.Alpine) {
+                        const hubData = window.parent.Alpine.$data(window.parent.document.body) || window.parent.Alpine.$data(window.parent.document.querySelector('[x-data]'));
+                        if (hubData && typeof hubData.closeApp === 'function') { hubData.closeApp(); return; }
+                    }
+                }
+            } catch {
+                if (window.parent && window.parent !== window) { window.parent.postMessage({ action: 'closePblModal' }, '*'); return; }
+            }
+            if (window.opener) window.close();
+            else if (window.parent === window) window.location.href = 'index.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateResetCountdown();
+            loadHolidays();
+            loadEmployeeData();
+            renderReasonChips(null, false);
+            setupAccordion();
+            setupLeaveBalanceChecker();
+            recalcEncashment();
+
+            // URL Deep-Link Support (?tab=policy | ?tab=status&ref=LV-...)
+            const params = new URLSearchParams(window.location.search);
+            const startTab = params.get('tab');
+            if (startTab === 'policy') {
+                switchMode('policy');
+            } else if (startTab === 'status') {
+                switchMode('status');
+                const refParam = params.get('ref') || params.get('q');
+                if (refParam) {
+                    document.getElementById('statusRefInput').value = refParam;
+                    lookupLeaveByRef();
+                }
+            } else {
+                setTimeout(() => document.getElementById('searchBox')?.focus(), 250);
+            }
+
+            if (window.particlesJS && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 particlesJS("particles-js", {
-                    "particles": {
-                        "number": { "value": 75, "density": { "enable": true, "value_area": 800 } },
-                        "color": { "value": "#a29bfe" },
-                        "shape": { "type": "circle" },
-                        "opacity": { "value": 0.45, "random": false },
-                        "size": { "value": 3, "random": true },
-                        "line_linked": { "enable": true, "distance": 140, "color": "#a29bfe", "opacity": 0.35, "width": 1 },
-                        "move": { "enable": true, "speed": 2.2, "direction": "none", "random": false, "straight": false, "out_mode": "out", "bounce": false }
-                    },
-                    "interactivity": {
-                        "detect_on": "window",
-                        "events": { "onhover": { "enable": true, "mode": "repulse" }, "onclick": { "enable": true, "mode": "push" }, "resize": true },
-                        "modes": { "repulse": { "distance": 120, "duration": 0.4 }, "push": { "particles_nb": 4 } }
-                    },
-                    "retina_detect": true
+                    particles: { number: { value: 45, density: { enable: true, value_area: 900 } }, color: { value: "#34d399" }, shape: { type: "circle" }, opacity: { value: 0.35 }, size: { value: 2.5, random: true }, line_linked: { enable: true, distance: 145, color: "#34d399", opacity: 0.24, width: 1 }, move: { enable: true, speed: 1.6, out_mode: "out" } },
+                    interactivity: { detect_on: "window", events: { onhover: { enable: true, mode: "repulse" }, onclick: { enable: false }, resize: true }, modes: { repulse: { distance: 105, duration: 0.4 } } },
+                    retina_detect: true
                 });
             }
 
-            const sessionData = sessionStorage.getItem('userData');
-            if (sessionData) {
-                const user = JSON.parse(sessionData);
-                const sBox = document.getElementById('searchBox');
-                sBox.value = user.name; sBox.readOnly = true; sBox.classList.add('locked');
-                document.getElementById('fullName').value = user.name;
-                document.getElementById('department').value = user.role || 'Employee';
-                document.getElementById('pfCode').value = user.empId || 'N/A';
-                document.getElementById('clearNameBtn').style.display = 'none'; 
-                fetchBalances(user.name);
-            } else {
-                loadEmployeeData();
-                document.getElementById('searchBox').focus();
-            }
-
-            // Init Datepicker
-            flatpickr("#dateRange", {
+            fpInstance = flatpickr("#dateRange", {
                 mode: "range",
                 dateFormat: "Y-m-d",
                 minDate: "today",
                 showMonths: window.innerWidth > 768 ? 2 : 1,
-                onChange: function(selectedDates) {
-                    if (selectedDates.length === 2) {
-                        document.getElementById('startDate').value = flatpickr.formatDate(selectedDates[0], "Y-m-d");
-                        document.getElementById('endDate').value = flatpickr.formatDate(selectedDates[1], "Y-m-d");
-                        
-                        document.getElementById('summaryDates').textContent = 
-                            flatpickr.formatDate(selectedDates[0], "d M Y") + " to " + flatpickr.formatDate(selectedDates[1], "d M Y");
-                        
-                        let days = Math.round((selectedDates[1] - selectedDates[0]) / (1000 * 60 * 60 * 24)) + 1;
-                        if(document.getElementById('durationType').value.includes('Half Day') && days === 1) days = 0.5;
-                        document.getElementById('summaryCount').textContent = days;
-                        document.getElementById('summaryBox').style.display = 'flex';
+                onDayCreate: (_, __, ___, dayElem) => {
+                    const dt = dayElem.dateObj;
+                    const iso = flatpickr.formatDate(dt, "Y-m-d");
+                    const hol = holidaysMap[iso];
+                    if (hol) {
+                        const isRH = String(hol.type).toLowerCase().includes('restrict');
+                        dayElem.classList.add(isRH ? 'pbl-rh-hol' : 'pbl-govt-hol');
+                        dayElem.title = `${hol.name} (${isRH ? 'Restricted Holiday' : 'Govt Holiday'})`;
+                    } else if (dt.getDay() === 0) {
+                        dayElem.classList.add('pbl-sunday');
+                        dayElem.title = 'Sunday Off';
                     }
-                }
-            });
-            
-            // Dynamic Color Change on Leave Type Select
-            document.querySelectorAll('input[name="LeaveType"]').forEach(radio => {
-                radio.addEventListener('change', function() {
-                    const theme = themeConfig[this.value];
-                    if (theme) {
-                        document.documentElement.style.setProperty('--primary', theme.color);
-                        const wallet = document.getElementById('leaveBalanceBox');
-                        if (wallet.style.display !== 'none') wallet.style.background = theme.wallet;
-                        document.querySelector('.date-section').style.borderColor = theme.color;
-                    }
-                });
+                },
+                onChange: () => evaluateScheduleAndPolicy()
             });
 
-            document.getElementById('durationType').addEventListener('change', function() {
-                const dates = document.getElementById('dateRange')._flatpickr.selectedDates;
-                if(dates.length === 2) {
-                    let days = Math.round((dates[1] - dates[0]) / (1000 * 60 * 60 * 24)) + 1;
-                    if(this.value.includes('Half Day') && days === 1) days = 0.5;
-                    document.getElementById('summaryCount').textContent = days;
-                }
-            });
-        };
+            const searchBox = document.getElementById('searchBox');
+            const dropdown = document.getElementById('dropdown');
+            let currentFocus = -1;
 
-        async function fetchBalances(empName, extractedPf = "") {
-            try {
-                const res = await fetch(`${MASTER_API_URL}?action=getEmployeeDetails&name=${encodeURIComponent(empName)}`);
-                const data = await res.json();
-                const empData = data.data || data;
+            searchBox.addEventListener('input', function () {
+                const val = this.value.toLowerCase().trim();
+                dropdown.innerHTML = ''; currentFocus = -1;
+                if (!val) { dropdown.classList.add('hidden'); return; }
+                const matches = employeeRecords.filter(e =>
+                    e.fullName.toLowerCase().includes(val) ||
+                    e.pfCode.toLowerCase().includes(val) ||
+                    e.department.toLowerCase().includes(val)
+                ).slice(0, 25);
 
-                if (empData) {
-                    // 🚀 1. DEPARTMENT FILL KAREIN
-                    document.getElementById('department').value = empData.department || "Production";
-
-                    // 🚀 2. PF CODE FILL KAREIN (API se ya Dropdown fallback se)
-                    document.getElementById('pfCode').value = empData.pfCode || extractedPf || "N/A";
-
-                    // 🚀 3. LEAVE WALLET UPDATE KAREIN
-                    if (empData.cl !== undefined) { 
-                        const balanceBox = document.getElementById('leaveBalanceBox');
-                        document.getElementById('val_cl').textContent = empData.cl;
-                        document.getElementById('val_sl').textContent = empData.sl;
-                        document.getElementById('val_pl').textContent = empData.pl;
-                        document.getElementById('val_total').textContent = Number(empData.cl) + Number(empData.sl) + Number(empData.pl);
-                        balanceBox.style.display = 'block';
-                        
-                        const checkedLeave = document.querySelector('input[name="LeaveType"]:checked');
-                        if(checkedLeave && themeConfig[checkedLeave.value]) {
-                            balanceBox.style.background = themeConfig[checkedLeave.value].wallet;
-                        }
-                    }
-                }
-            } catch(e) { 
-                console.error(e);
-                if (extractedPf) document.getElementById('pfCode').value = extractedPf;
-                document.getElementById('department').value = "Production";
-            }
-        }
-
-        async function selectEmployee(fullString) {
-            // Dropdown string se Name aur PF Code dono nikalna: "Pushpa (PF: DL/25629/420)"
-            const parts = fullString.split(" (PF:");
-            const cleanName = parts[0].trim();
-            const extractedPf = parts[1] ? parts[1].replace(")", "").trim() : "";
-
-            searchBox.value = cleanName; 
-            document.getElementById('fullName').value = cleanName;
-            dropdown.classList.remove('active'); 
-            searchBox.readOnly = true; 
-            searchBox.classList.add('locked');
-            document.getElementById('clearNameBtn').style.display = 'block';
-
-            // Instant UI Feedback
-            if (extractedPf) {
-                document.getElementById('pfCode').value = extractedPf;
-            } else {
-                document.getElementById('pfCode').value = "Fetching...";
-            }
-            document.getElementById('department').value = "Fetching...";
-
-            fetchBalances(cleanName, extractedPf);
-        }
-
-        let employeeList = [];
-        async function loadEmployeeData() {
-            try {
-                const res = await fetch(`${MASTER_API_URL}?action=getEmployeeList`);
-                const data = await res.json();
-                // 🚀 Object array ko safe strings mein convert karna
-                const raw = Array.isArray(data) ? data : (data.employees || data.data || []);
-                employeeList = raw.map(item => (typeof item === 'object' && item !== null) ? (item.name || item.fullName || '') : String(item)).filter(Boolean);
-            } catch (e) { }
-        }
-
-        const searchBox = document.getElementById('searchBox'), dropdown = document.getElementById('dropdown');
-        let currentFocus = -1;
-
-        searchBox.addEventListener('input', function() {
-            const val = this.value.toLowerCase(); dropdown.innerHTML = ''; currentFocus = -1;
-            if (val.length > 0) {
-                if (!Array.isArray(employeeList)) return;
-                // 🚀 Safe string extraction taaki n.toLowerCase() kabhi crash na ho
-                const matches = employeeList.filter(n => {
-                    const str = (typeof n === 'object' && n !== null) ? (n.name || '') : String(n);
-                    return str.toLowerCase().includes(val);
-                });
                 if (matches.length > 0) {
-                    dropdown.classList.add('active');
-                    matches.forEach(item => {
-                        const nameStr = (typeof item === 'object' && item !== null) ? (item.name || '') : String(item);
-                        const div = document.createElement('div'); div.className = 'dropdown-item';
-                        const parts = nameStr.split(' (PF:');
-                        div.innerHTML = parts.length > 1 ? `${parts[0]} <span style="font-size:0.8em;color:#888;">PF: ${parts[1].replace(')', '')}</span>` : nameStr;
-                        div.onclick = () => selectEmployee(nameStr); dropdown.appendChild(div);
+                    dropdown.classList.remove('hidden');
+                    matches.forEach(emp => {
+                        const div = document.createElement('div');
+                        div.className = 'dropdown-item px-3 py-2 rounded-lg text-xs cursor-pointer text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-slate-800 flex items-center justify-between gap-2 transition';
+                        div.innerHTML = `<div class="min-w-0"><span class="font-semibold block truncate text-[13px]">${escHtml(emp.fullName)}</span><span class="text-[10px] text-slate-400">${escHtml(emp.department)} • Noida HQ</span></div><span class="font-mono text-[10.5px] text-emerald-600 dark:text-emerald-400 shrink-0">${escHtml(emp.pfCode || 'N/A')}</span>`;
+                        div.onclick = () => selectEmployeeObj(emp);
+                        dropdown.appendChild(div);
                     });
-                } else dropdown.classList.remove('active');
-            } else dropdown.classList.remove('active');
-        });
-
-        searchBox.addEventListener('keydown', function(e) {
-            let items = dropdown.getElementsByClassName('dropdown-item');
-            if (!items.length) return;
-            if (e.key === 'ArrowDown') { e.preventDefault(); currentFocus++; addActive(items); }
-            else if (e.key === 'ArrowUp') { e.preventDefault(); currentFocus--; addActive(items); }
-            else if (e.key === 'Enter') { e.preventDefault(); if (currentFocus > -1) { items[currentFocus].click(); searchBox.blur(); } }
-        });
-
-        function addActive(x) {
-            if (!x) return false;
-            for (let i = 0; i < x.length; i++) x[i].style.backgroundColor = "";
-            if (currentFocus >= x.length) currentFocus = 0;
-            if (currentFocus < 0) currentFocus = x.length - 1;
-            x[currentFocus].style.backgroundColor = "rgba(125,125,125,0.05)";
-            x[currentFocus].scrollIntoView({ block: 'nearest' });
-        }
-
-        
-        document.getElementById('clearNameBtn').onclick = () => {
-            searchBox.value = ''; searchBox.readOnly = false; searchBox.classList.remove('locked');
-            document.getElementById('clearNameBtn').style.display = 'none';
-            document.getElementById('department').value = ''; document.getElementById('pfCode').value = '';
-            document.getElementById('leaveBalanceBox').style.display = 'none';
-            searchBox.focus();
-        };
-
-        // Click outside dropdown
-        document.addEventListener('click', (e) => {
-            if(!e.target.closest('.dropdown-wrapper')) document.querySelectorAll('.dropdown-list').forEach(l=>l.classList.remove('active'));
-        });
-
-        // Submit Form
-        const form = document.getElementById('leaveForm'), submitBtn = document.getElementById('submitBtn');
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            if (!document.getElementById('fullName').value) return showToast("Select Employee Name");
-            if (!document.querySelector('input[name="LeaveType"]:checked')) return showToast("Select Leave Type");
-            if (!document.getElementById('startDate').value) return showToast("Select Dates");
-
-            submitBtn.disabled = true; 
-            submitBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Applying...';
-            
-            const formData = new FormData(form); const data = {};
-            formData.forEach((val, key) => data[key] = val);
-            if (!data['DurationType']) data['DurationType'] = document.getElementById('durationType').value || "Full Day";
-            data['action'] = 'applyLeave';
-
-            fetch(LEAVE_API_URL, { method: 'POST', body: JSON.stringify(data) })
-            .then(res => res.json()).then(result => {
-                if (result.status === 'success') {
-                    if(typeof confetti !== "undefined") confetti({ particleCount: 200, spread: 70, origin: { y: 0.6 }, zIndex: 99999 });
-                    document.getElementById('successContainer').style.display = 'flex';
-                    submitBtn.style.display = 'none';
-                    disableForm(); 
-                } else { 
-                    showToast("Error: " + (result.message || "Submission Failed")); 
-                    submitBtn.disabled = false; submitBtn.innerHTML = 'Apply for Leave <i class="fas fa-paper-plane"></i>'; 
+                } else {
+                    dropdown.innerHTML = '<div class="px-3 py-2.5 text-xs text-slate-400 text-center">No Noida HQ employee found</div>';
+                    dropdown.classList.remove('hidden');
                 }
-            })
-            .catch(err => { 
-                showToast("Network Error: " + err.message); 
-                submitBtn.disabled = false; submitBtn.innerHTML = 'Apply for Leave <i class="fas fa-paper-plane"></i>'; 
+            });
+
+            searchBox.addEventListener('keydown', function (e) {
+                const items = dropdown.getElementsByClassName('dropdown-item');
+                if (!items.length || dropdown.classList.contains('hidden')) return;
+                if (e.key === 'ArrowDown') { e.preventDefault(); currentFocus++; highlight(items); }
+                else if (e.key === 'ArrowUp') { e.preventDefault(); currentFocus--; highlight(items); }
+                else if (e.key === 'Enter') { e.preventDefault(); (currentFocus > -1 ? items[currentFocus] : items[0])?.click(); searchBox.blur(); }
+            });
+            function highlight(items) {
+                for (let i = 0; i < items.length; i++) items[i].classList.remove('active-focus');
+                if (currentFocus >= items.length) currentFocus = 0;
+                if (currentFocus < 0) currentFocus = items.length - 1;
+                items[currentFocus].classList.add('active-focus');
+                items[currentFocus].scrollIntoView({ block: 'nearest' });
+            }
+
+            document.getElementById('clearNameBtn').onclick = () => {
+                resetEmployeeField();
+                searchBox.focus();
+            };
+
+            // Capture phase (true) closes BOTH Apply & Policy dropdowns on outside clicks
+            document.addEventListener('click', (e) => {
+                const empWrap = searchBox.closest('.dropdown-wrapper');
+                if (empWrap && !empWrap.contains(e.target)) dropdown.classList.add('hidden');
+                const pfWrap = document.getElementById('pf-code-input')?.closest('.dropdown-wrapper');
+                if (pfWrap && !pfWrap.contains(e.target)) document.getElementById('pfDropdown')?.classList.add('hidden');
+            }, true);
+
+            document.querySelectorAll('input[name="LeaveType"]').forEach(r => r.addEventListener('change', function () {
+                applyLeaveTheme(this.value);
+                evaluateScheduleAndPolicy();
+                updateProgressSteps();
+            }));
+            document.getElementById('durationType').addEventListener('change', () => evaluateScheduleAndPolicy());
+            document.getElementById('reasonInput').addEventListener('input', function () {
+                const len = this.value.trim().length;
+                const badge = document.getElementById('reasonCharBadge');
+                badge.textContent = len >= 5 ? `${len} chars ✓` : `${len} chars`;
+                badge.className = len >= 5 ? 'text-[10px] font-mono font-bold text-emerald-500' : 'text-[10px] font-mono font-bold text-slate-400';
+                updateProgressSteps();
+            });
+
+            // Submit Handler (Synced 100% with Code.gs applyLeave!)
+            let isSubmitting = false;
+            document.getElementById('leaveForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (isSubmitting) return;
+                if (!isNameSelected || !document.getElementById('fullName').value) return showToast("Please select your Employee Name.");
+                const typeRadio = document.querySelector('input[name="LeaveType"]:checked');
+                if (!typeRadio) return showToast("Please select a Leave Type.");
+                if (!document.getElementById('startDate').value) return showToast("Please select your Leave Date(s).");
+                if (calculatedNetDays === 0) return showToast("Selected date(s) fall on Sunday / Official Holiday — choose a working day.");
+                if (document.getElementById('reasonInput').value.trim().length < 5) return showToast("Please enter a brief reason (min 5 chars).");
+
+                isSubmitting = true;
+                const btn = document.getElementById('submitBtn');
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> <span>Submitting to HR...</span>';
+
+                const startVal = document.getElementById('startDate').value;
+                const endVal = document.getElementById('endDate').value || startVal;
+                const durVal = (startVal === endVal) ? (document.getElementById('durationType').value || 'None') : 'None';
+
+                const payload = {
+                    action: 'applyLeave',
+                    formType: 'leave',
+                    locationContext: 'Noida',
+                    FullName: document.getElementById('fullName').value,
+                    EmployeeID: document.getElementById('pfCode').value,
+                    Department: document.getElementById('department').value,
+                    LeaveType: typeRadio.value,
+                    StartDate: startVal,
+                    EndDate: endVal,
+                    halfDay: durVal,
+                    Reason: document.getElementById('reasonInput').value.trim()
+                };
+
+                try {
+                    const res = await fetchWithTimeout(LEAVE_API_URL, { method: 'POST', body: JSON.stringify(payload) }, 18000);
+                    const result = await res.json();
+                    if (result.status !== 'success') throw new Error(result.message || "Submission Failed");
+
+                    const refId = result.id || `LV-${Date.now()}`;
+                    const finalDays = (result.calcDays !== undefined && result.calcDays !== null) ? result.calcDays : calculatedNetDays;
+                    lastLeaveRefId = refId;
+
+                    const dateLabel = document.getElementById('summaryDates').textContent;
+                    const sessionLabel = durVal === 'H1' ? 'Half Day - Morning' : (durVal === 'H2' ? 'Half Day - Evening' : 'Full Day');
+                    const friendlyType = leaveThemes[payload.LeaveType]?.label || payload.LeaveType;
+
+                    document.getElementById('recRefId').textContent = refId;
+                    document.getElementById('recName').textContent = `${payload.FullName} (${payload.EmployeeID})`;
+                    document.getElementById('recType').textContent = `${friendlyType} (${sessionLabel})`;
+                    document.getElementById('recDays').textContent = `${finalDays} Day${finalDays === 1 ? '' : 's'}`;
+                    document.getElementById('recDates').textContent = dateLabel;
+                    document.getElementById('recReason').textContent = payload.Reason;
+
+                    lastReceiptText = `PBL Leave Application Receipt (Noida HQ)\nRef ID: ${refId}\nEmployee: ${payload.FullName} (${payload.Department} | PF: ${payload.EmployeeID})\nType: ${friendlyType} (${sessionLabel})\nDates: ${dateLabel} (Net ${finalDays} Days)\nReason: ${payload.Reason}\nStatus: Pending Approval`;
+
+                    document.getElementById('leaveForm').classList.add('hidden');
+                    document.getElementById('progressRibbon').classList.add('hidden');
+                    document.getElementById('receiptView').classList.remove('hidden');
+                    if (typeof confetti === 'function') confetti({ particleCount: 150, spread: 75, origin: { y: 0.6 }, zIndex: 99999 });
+                } catch (err) {
+                    const msg = err?.name === 'AbortError'
+                        ? 'Request timed out (18s). Check network before retrying.'
+                        : ('Error: ' + (err.message || 'Network Error'));
+                    showToast(msg);
+                    isSubmitting = false;
+                    btn.disabled = false;
+                    btn.innerHTML = '<span>Submit Leave Request</span> <i class="fa-solid fa-paper-plane text-sm"></i>';
+                }
             });
         });
 
-        function disableForm() {
-            document.querySelectorAll('input, textarea, select').forEach(el => el.disabled = true);
-            document.getElementById('searchBox').classList.add('locked');
-            document.getElementById('dateRange').classList.add('locked');
-            document.querySelectorAll('.leave-btn').forEach(btn => {
-                btn.style.pointerEvents = 'none'; btn.style.opacity = '0.7';
-            });
-            document.querySelectorAll('.clear-btn').forEach(b => b.style.display = 'none');
-            document.querySelector('.application-card').style.opacity = '0.5';
-        }
-
-        function showToast(msg) {
-            const t = document.getElementById('errorToast');
-            document.getElementById('toastMessage').textContent = msg;
-            t.style.opacity = '1'; t.style.transform = 'translateX(-50%) translateY(0)';
-            setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateX(-50%) translateY(100px)'; }, 3000);
-        }
+        // Smart Keyboard Shortcuts (Ctrl+Enter submits Apply form; Esc closes dropdowns -> calendar -> clause search -> modal)
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                const form = document.getElementById('leaveForm');
+                if (activeMode === 'apply' && !form.classList.contains('hidden')) {
+                    e.preventDefault();
+                    form.requestSubmit();
+                }
+                return;
+            }
+            if (e.key === 'Escape') {
+                const empDrop = document.getElementById('dropdown');
+                if (empDrop && !empDrop.classList.contains('hidden')) { empDrop.classList.add('hidden'); return; }
+                const pfDrop = document.getElementById('pfDropdown');
+                if (pfDrop && !pfDrop.classList.contains('hidden')) { pfDrop.classList.add('hidden'); return; }
+                if (fpInstance && fpInstance.isOpen) { fpInstance.close(); return; }
+                const clauseInp = document.getElementById('clauseSearch');
+                if (activeMode === 'policy' && clauseInp && clauseInp.value.trim()) { clearClauseSearch(); return; }
+                closeModalWindow();
+            }
+        });
     </script>
 </body>
 </html>
