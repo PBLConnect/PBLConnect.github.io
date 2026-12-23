@@ -3,11 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Production Hub - PBL Connect</title>
+    <title>Production &amp; Output Hub | PBL Connect</title>
+    <link rel="icon" type="image/png" href="assets/images/pbl-logo.png">
+
     <script src="config.js"></script>
-    <link rel="icon" type="image/x-icon" href="assets/images/pbl-logo.png">
-    
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -18,579 +17,1856 @@
                         sans: ['Inter', 'sans-serif'],
                         heading: ['Outfit', 'sans-serif'],
                         mono: ['JetBrains Mono', 'monospace']
-                    },
-                    colors: {
-                        brand: '#4f46e5',
-                        brand_glow: '#818cf8',
-                        dark_surface: '#0f172a',
-                        dark_card: '#1e293b'
                     }
                 }
             }
         }
     </script>
 
-    <!-- FontAwesome & Google Fonts -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-    
-    <!-- Canvas Confetti & Particles.js -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
 
     <style>
-        /* Transparent body for iframe blending */
-        body {
-            background-color: transparent !important;
-            font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
+        /* Scoped Shift Theme Variables (Applies ONLY to Output Tab & Ribbon!) */
+        #outputView, #outputRibbon {
+            --shift-accent: #e11d48;
+            --shift-accent-soft: rgba(225, 29, 72, 0.12);
+            --shift-grad: linear-gradient(135deg, #e11d48 0%, #f43f5e 55%, #fb7185 100%);
+            --shift-glow: rgba(225, 29, 72, 0.34);
+        }
+        #outputView.evening-theme, #outputRibbon.evening-theme {
+            --shift-accent: #7c3aed;
+            --shift-accent-soft: rgba(124, 58, 237, 0.12);
+            --shift-grad: linear-gradient(135deg, #6d28d9 0%, #7c3aed 55%, #a855f7 100%);
+            --shift-glow: rgba(124, 58, 237, 0.34);
         }
 
+        html, body {
+            margin: 0; padding: 0; background-color: transparent !important;
+            font-family: 'Inter', sans-serif; overflow: hidden; -webkit-font-smoothing: antialiased;
+        }
+        #particles-js { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; background: transparent !important; }
         .custom-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
         .custom-scroll::-webkit-scrollbar-track { background: transparent; }
-        .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
-        .dark .custom-scroll::-webkit-scrollbar-thumb { background: #334155; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 10px; }
+        .dark .custom-scroll::-webkit-scrollbar-thumb { background: rgba(51, 65, 85, 0.8); }
 
-        /* Floating Particles Canvas */
-        #particles-js {
-            position: fixed;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            z-index: 0;
-            pointer-events: none;
-            background: transparent !important;
+        @keyframes modalPop {
+            0% { transform: scale(0.95) translateY(14px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        .modal-shell { animation: modalPop 0.34s cubic-bezier(0.16, 1, 0.3, 1); }
+
+        .snapshot-card {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 48%, #4338ca 100%);
+            position: relative; overflow: hidden;
+        }
+        .snapshot-card::before {
+            content: ''; position: absolute; top: -55%; right: -35%; width: 190%; height: 190%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, transparent 55%); pointer-events: none;
         }
 
-        /* Leaderboard rank glowing badges */
-        .rank-gold { background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%); color: #fff; }
-        .rank-silver { background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%); color: #fff; }
-        .rank-bronze { background: linear-gradient(135deg, #fb923c 0%, #c2410c 100%); color: #fff; }
+        .rank-1 { background: linear-gradient(135deg, #fbbf24, #d97706); color: #fff; box-shadow: 0 4px 10px rgba(245, 158, 11, 0.35); }
+        .rank-2 { background: linear-gradient(135deg, #94a3b8, #475569); color: #fff; }
+        .rank-3 { background: linear-gradient(135deg, #fb923c, #c2410c); color: #fff; }
+        .rank-n { background: rgba(148, 163, 184, 0.18); color: #64748b; }
+        .dark .rank-n { background: rgba(148, 163, 184, 0.14); color: #cbd5e1; }
+
+        /* Output Tab Scoped Shift Controls */
+        .shift-radio:focus-visible + .shift-card { outline: 2px solid var(--shift-accent); outline-offset: 2px; }
+        .shift-radio:checked + .shift-card {
+            border-color: var(--shift-accent) !important; background: var(--shift-accent-soft) !important;
+            box-shadow: 0 8px 20px -5px var(--shift-glow), inset 0 0 0 1px var(--shift-accent);
+            transform: translateY(-1.5px);
+        }
+        .shift-radio:checked + .shift-card .s-check { opacity: 1; transform: scale(1); }
+
+        .btn-shift { background: var(--shift-grad); box-shadow: 0 10px 24px -6px var(--shift-glow); }
+        .btn-shift:hover:not(:disabled) { filter: brightness(1.07); transform: translateY(-2px); }
+        .text-shift { color: var(--shift-accent); }
+        .bg-shift-grad { background: var(--shift-grad); }
+
+        .shimmer-bar { position: relative; overflow: hidden; }
+        .shimmer-bar::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+            animation: shimmer 2.2s infinite linear;
+        }
+        @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+        .dropdown-option-item { padding: 8px 12px; font-size: 12px; border-radius: 8px; cursor: pointer; transition: background-color 0.15s, color 0.15s; }
+        .dropdown-option-item:hover, .dropdown-option-item.active { background-color: var(--shift-accent-soft); color: var(--shift-accent); font-weight: 700; }
+        .dropdown-category-header { font-size: 9.5px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; font-weight: 800; color: #64748b; padding: 8px 10px 4px; letter-spacing: 0.08em; }
+
+        .inner-modal { opacity: 0; visibility: hidden; transition: all 0.25s ease; }
+        .inner-modal.visible { opacity: 1; visibility: visible; }
+        .inner-modal-card { transform: scale(0.95) translateY(10px); transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+        .inner-modal.visible .inner-modal-card { transform: scale(1) translateY(0); }
+
+        #toastBar { transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1); }
+
+        @media (prefers-reduced-motion: reduce) {
+            .modal-shell, .shimmer-bar::after { animation: none; }
+            #particles-js { display: none !important; }
+        }
     </style>
 </head>
 
-<body onclick="if(event.target === this) closeModalWindow()" class="min-h-screen flex items-center justify-center p-2 sm:p-4 text-slate-800 dark:text-slate-100 antialiased select-none cursor-pointer relative">
+<body onclick="if(event.target === this || event.target.id === 'particles-js') closeModalWindow()"
+      class="h-[100dvh] w-screen flex items-center justify-center p-2 sm:p-3.5 text-slate-800 dark:text-slate-100 select-none cursor-pointer relative">
 
-    <!-- 🌌 Floating Indigo Particles -->
     <div id="particles-js"></div>
 
-    <!-- 🌟 MODAL CARD CONTAINER (EXACT IT TICKET STANDARD) -->
-    <div onclick="event.stopPropagation()" class="w-full max-w-5xl bg-white dark:bg-[#0c1322] rounded-[2rem] border border-slate-200/90 dark:border-white/10 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.35)] dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)] overflow-hidden flex flex-col relative z-10 transition-all duration-300 cursor-default">
-        
-        <!-- 🔹 HEADER SECTION -->
-        <div class="px-5 sm:px-8 py-5 border-b border-slate-100 dark:border-white/10 flex items-center justify-between bg-gradient-to-r from-indigo-50/70 via-white to-blue-50/40 dark:from-[#0f172a] dark:via-[#0c1322] dark:to-[#171b38] relative shrink-0">
-            
-            <!-- Left: Icon & Title -->
-            <div class="flex items-center gap-3.5">
-                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-indigo-500 via-blue-600 to-purple-600 text-white flex items-center justify-center text-xl shadow-[0_8px_16px_rgba(99,102,241,0.35)] shrink-0">
+    <div onclick="event.stopPropagation()"
+         class="modal-shell w-full max-w-[1120px] 2xl:max-w-[1260px] max-h-[96vh] bg-white/95 dark:bg-[#0b1222]/95 backdrop-blur-2xl rounded-[1.85rem] border border-slate-200/90 dark:border-white/10 shadow-[0_28px_70px_-15px_rgba(15,23,42,0.42)] dark:shadow-[0_30px_80px_-15px_rgba(0,0,0,0.85)] overflow-hidden flex flex-col relative z-10 cursor-default">
+
+        <div class="h-1 w-full bg-gradient-to-r from-indigo-500 via-blue-500 to-purple-500 shrink-0"></div>
+
+        <!-- HEADER -->
+        <div class="px-5 sm:px-6 py-3 border-b border-slate-200/80 dark:border-white/10 flex items-center justify-between gap-3 bg-gradient-to-r from-indigo-50/85 via-white to-blue-50/55 dark:from-[#0f172a] dark:via-[#0b1222] dark:to-[#161a38] shrink-0">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 via-blue-600 to-purple-600 text-white flex items-center justify-center text-lg shadow-lg border border-white/25 shrink-0">
                     <i class="fa-solid fa-industry"></i>
                 </div>
-                <div class="flex flex-col">
-                    <div class="flex items-center gap-2">
-                        <h2 class="font-heading font-black text-xl sm:text-2xl tracking-tight text-slate-900 dark:text-white leading-none">
-                            Production Hub <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-blue-500 dark:from-indigo-400 dark:to-blue-300">Mission Control</span>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h2 class="font-heading font-black text-lg sm:text-[21px] tracking-tight text-slate-900 dark:text-white leading-none">
+                            Production <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-blue-500 dark:from-indigo-400 dark:to-blue-300">&amp; Output Hub</span>
                         </h2>
-                        <span class="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800 uppercase">
-                            OPERATIONS
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[9.5px] font-mono font-bold uppercase tracking-wider bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-200/85 dark:border-indigo-500/30">
+                            NOIDA HQ
+                        </span>
+                        <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[9.5px] font-mono font-bold uppercase tracking-wider bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/30">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> LIVE OPS
                         </span>
                     </div>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">
-                        Workflow directives, quality SOPs, live team metrics, and top performer rankings.
+                    <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5 truncate">
+                        Live shift metrics, active project share, champions &amp; daily output submission.
                     </p>
                 </div>
             </div>
 
-            <!-- Right: Close Button -->
-            <button onclick="closeModalWindow()" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/20 dark:hover:text-rose-300 text-slate-400 flex items-center justify-center transition-all duration-200 active:scale-95 border border-slate-200/60 dark:border-slate-700 shrink-0" title="Close">
-                <i class="fa-solid fa-xmark text-sm"></i>
-            </button>
+            <div class="flex items-center gap-2 shrink-0">
+                <!-- 2-Tab Mode Switcher -->
+                <div class="flex bg-slate-100/95 dark:bg-slate-800/90 p-1 rounded-xl border border-slate-200/90 dark:border-slate-700 text-xs font-bold gap-0.5">
+                    <button type="button" id="tab-metrics" onclick="switchMode('metrics')" class="px-3 py-1.5 rounded-lg transition-all bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm flex items-center gap-1.5">
+                        <i class="fa-solid fa-chart-simple text-[10px]"></i><span class="hidden sm:inline">Live Metrics</span>
+                    </button>
+                    <button type="button" id="tab-output" onclick="switchMode('output')" class="px-3 py-1.5 rounded-lg transition-all text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-pen-to-square text-[10px]"></i><span class="hidden sm:inline">Daily Output</span>
+                    </button>
+                </div>
+
+                <!-- Timeframe Toggle (Shown on Live Metrics tab) -->
+                <div id="metricsTimeframeWrap" class="hidden md:flex bg-slate-100/95 dark:bg-slate-800/90 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700 text-[10.5px] font-bold gap-0.5">
+                    <button type="button" id="tf-today" onclick="setTimeframe('today')" class="tf-btn px-2.5 py-1 rounded-lg transition-all text-slate-500 dark:text-slate-400">Today</button>
+                    <button type="button" id="tf-lastDay" onclick="setTimeframe('lastDay')" class="tf-btn px-2.5 py-1 rounded-lg transition-all text-slate-500 dark:text-slate-400">Last Day</button>
+                    <button type="button" id="tf-week" onclick="setTimeframe('week')" class="tf-btn px-2.5 py-1 rounded-lg transition-all text-slate-500 dark:text-slate-400">Week</button>
+                </div>
+
+                <button type="button" onclick="loadProductionData(true)" class="w-9 h-9 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-500/15 dark:hover:bg-indigo-500/25 border border-indigo-200/80 dark:border-indigo-500/30 text-indigo-600 dark:text-indigo-300 flex items-center justify-center transition active:scale-95" title="Sync Live Outputs">
+                    <i id="syncIcon" class="fa-solid fa-rotate-right text-xs"></i>
+                </button>
+                <button type="button" onclick="closeModalWindow()" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/20 dark:hover:text-rose-300 text-slate-400 flex items-center justify-center transition-all active:scale-90 border border-slate-200/75 dark:border-slate-700 group" title="Close (Esc)">
+                    <i class="fa-solid fa-xmark text-sm group-hover:rotate-90 transition-transform duration-200"></i>
+                </button>
+            </div>
         </div>
 
-        <!-- 🔹 QUICK TELEMETRY RIBBON -->
-        <div class="px-5 sm:px-8 py-3 bg-slate-50/70 dark:bg-slate-900/40 border-b border-slate-100 dark:border-white/5 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 shrink-0 text-xs">
-            <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></span>
-                <span class="text-slate-500 dark:text-slate-400 font-medium">Reporting Day:</span>
-                <span class="font-bold font-mono text-slate-800 dark:text-white" id="ribbon-date">Loading...</span>
+        <!-- RIBBON 1: LIVE METRICS TELEMETRY -->
+        <div id="metricsRibbon" class="px-5 sm:px-6 py-2 bg-slate-50/90 dark:bg-slate-900/55 border-b border-slate-200/75 dark:border-white/5 flex flex-wrap items-center justify-between gap-2 shrink-0 text-[11px]">
+            <div class="flex flex-wrap items-center gap-3 sm:gap-5">
+                <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><span class="text-slate-500 dark:text-slate-400 font-medium">Window:</span><span id="ribbon-date" class="font-bold font-mono text-slate-800 dark:text-white">Syncing...</span></div>
+                <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-indigo-500"></span><span class="text-slate-500 dark:text-slate-400 font-medium">Volume:</span><span id="ribbon-records" class="font-bold font-mono text-slate-800 dark:text-white">-- Recs</span></div>
+                <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-sky-500"></span><span class="text-slate-500 dark:text-slate-400 font-medium">Team RPH:</span><span id="ribbon-rph" class="font-bold font-mono text-indigo-600 dark:text-indigo-400">-- RPH</span></div>
             </div>
             <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 shadow-[0_0_8px_rgba(99,102,241,0.5)]"></span>
-                <span class="text-slate-500 dark:text-slate-400 font-medium">Output Volume:</span>
-                <span class="font-bold font-mono text-slate-800 dark:text-white" id="ribbon-records">-- Recs</span>
+                <!-- Mobile Timeframe Switch -->
+                <div class="flex md:hidden bg-slate-200/75 dark:bg-slate-800 p-0.5 rounded-lg text-[10px] font-bold">
+                    <button type="button" onclick="setTimeframe('today')" class="px-2 py-0.5 rounded" id="tfm-today">Today</button>
+                    <button type="button" onclick="setTimeframe('lastDay')" class="px-2 py-0.5 rounded" id="tfm-lastDay">Last</button>
+                    <button type="button" onclick="setTimeframe('week')" class="px-2 py-0.5 rounded" id="tfm-week">Wk</button>
+                </div>
+                <span id="ribbon-sync" class="text-[10.5px] font-mono text-slate-500 dark:text-slate-400"><i class="fa-solid fa-satellite-dish text-emerald-500 mr-1"></i> Live DB</span>
             </div>
-            <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-sky-500 shadow-[0_0_8px_rgba(14,165,233,0.5)]"></span>
-                <span class="text-slate-500 dark:text-slate-400 font-medium">Team RPH:</span>
-                <span class="font-bold font-mono text-indigo-600 dark:text-indigo-400" id="ribbon-rph">-- RPH</span>
-            </div>
-            <div class="flex items-center gap-2 justify-end">
-                <span class="text-[10.5px] font-mono text-slate-500 dark:text-slate-400">
-                    <i class="fa-solid fa-satellite-dish text-emerald-500 mr-1"></i> Live DB Sync
+        </div>
+
+        <!-- RIBBON 2: DAILY OUTPUT SHIFT TIMER & DRAFT -->
+        <div id="outputRibbon" class="hidden px-5 sm:px-6 py-2 bg-slate-50/90 dark:bg-slate-900/55 border-b border-slate-200/75 dark:border-white/5 flex-wrap items-center justify-between gap-2 shrink-0 text-[11px]">
+            <div class="flex items-center gap-3 flex-wrap">
+                <span class="flex items-center gap-1.5 font-mono font-bold text-slate-600 dark:text-slate-300">
+                    <span id="timer-hud-emoji">☀️</span>
+                    <span>Spent:</span>
+                    <strong id="timer-hud-spent-value" class="text-shift tabular-nums">00:00:00</strong>
                 </span>
+                <span class="text-slate-300 dark:text-slate-700 hidden sm:inline">•</span>
+                <span class="hidden sm:flex items-center gap-1.5 font-mono font-bold text-slate-500 dark:text-slate-400">
+                    <span id="timer-hud-left-lbl">Left:</span>
+                    <strong id="timer-hud-left-value" class="text-slate-700 dark:text-slate-200 tabular-nums">00:00:00</strong>
+                </span>
+                <span id="timer-hud-end-time" class="hidden md:inline text-[10px] font-mono text-slate-400"></span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <div id="draftBadge" class="hidden items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 text-[10px] font-bold text-amber-700 dark:text-amber-300">
+                    <i class="fa-solid fa-floppy-disk text-[9px]"></i>
+                    <span id="draftBadgeText">Draft Saved</span>
+                    <button type="button" onclick="discardDraft()" class="ml-1 underline hover:text-rose-600" title="Discard saved draft">Clear</button>
+                </div>
+                <button type="button" id="autoFillBtn" onclick="applySavedUser()" class="hidden items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white hover:bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10px] font-bold text-slate-700 dark:text-slate-200 shadow-sm transition active:scale-95">
+                    <i class="fa-solid fa-wand-magic-sparkles text-shift text-[10px]"></i>
+                    <span id="autoFillLabel">Auto-fill</span>
+                </button>
+                <span class="hidden lg:inline text-[10.5px] font-mono text-slate-500 dark:text-slate-400"><kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold text-slate-700 dark:text-slate-200">Ctrl</kbd>+<kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold text-slate-700 dark:text-slate-200">↵</kbd> Review</span>
             </div>
         </div>
 
-        <!-- 🔹 MAIN BODY CONTENT -->
-        <div class="p-5 sm:p-8 flex-1 overflow-y-auto max-h-[calc(88vh-140px)] custom-scroll">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                
-                <!-- 👈 LEFT SECTION (7 COLS): ANNOUNCEMENTS, PROJECT FOCUS & SOP LIBRARY -->
-                <div class="lg:col-span-7 flex flex-col gap-4">
-                    
-                    <!-- 1. PRODUCTION ANNOUNCEMENTS -->
-                    <div class="p-4 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/20 border border-indigo-200/80 dark:border-indigo-900/40 flex flex-col gap-2">
-                        <div class="flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
-                            <i class="fa-solid fa-bullhorn text-xs"></i>
-                            <h4 class="font-heading font-black text-xs uppercase tracking-wider">Production Announcements</h4>
+        <!-- MAIN SCROLL BODY -->
+        <div class="flex-1 overflow-y-auto custom-scroll p-3.5 sm:p-5">
+
+            <!-- VIEW 1: LIVE METRICS -->
+            <div id="metricsView" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+                <!-- LEFT (7 COLS) -->
+                <div class="lg:col-span-7 flex flex-col gap-3.5">
+                    <!-- Shift Pulse Bar -->
+                    <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/85 dark:border-slate-800 flex flex-col gap-2 shadow-sm">
+                        <div class="flex items-center justify-between gap-2 text-xs">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span id="liveShiftIcon" class="text-sm shrink-0">☀️</span>
+                                <span id="liveShiftTitle" class="font-heading font-black text-slate-800 dark:text-white truncate">Checking Active Shift...</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 shrink-0 font-mono text-[10.5px]">
+                                <span id="liveShiftCountdown" class="font-bold text-indigo-600 dark:text-indigo-400">--</span>
+                                <span id="metricsIstClock" class="hidden sm:inline text-slate-400 tabular-nums"></span>
+                            </div>
                         </div>
-                        <div id="production-announcements" class="flex flex-col gap-1.5 text-xs text-slate-700 dark:text-slate-300">
-                            <div class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-circle-notch fa-spin text-xs"></i> Fetching announcements...</div>
-                        </div>
+                        <div class="w-full h-2 rounded-full bg-slate-200/80 dark:bg-slate-800 overflow-hidden"><div id="liveShiftBar" class="shimmer-bar h-full rounded-full bg-gradient-to-r from-indigo-500 to-sky-400 transition-all duration-700" style="width:0%;"></div></div>
                     </div>
 
-                    <!-- 2. TODAY'S PROJECT FOCUS -->
-                    <div class="flex flex-col gap-2">
-                        <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
-                            <i class="fa-solid fa-crosshairs text-xs text-rose-500"></i>
-                            <h4 class="font-heading font-black text-xs uppercase tracking-wider text-slate-700 dark:text-slate-300">Priority Project Directives</h4>
+                    <!-- Morning vs Evening Comparison -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="p-4 rounded-2xl bg-gradient-to-br from-rose-50/85 via-white to-amber-50/50 dark:from-rose-950/25 dark:via-slate-800/70 dark:to-slate-900 border border-rose-200/80 dark:border-rose-500/30 flex flex-col gap-2.5 shadow-sm">
+                            <div class="flex items-center justify-between border-b border-rose-200/60 dark:border-white/10 pb-2">
+                                <span class="font-heading font-black text-xs uppercase tracking-wider text-rose-600 dark:text-rose-400 flex items-center gap-1.5"><i class="fa-solid fa-sun text-amber-500"></i> Morning Shift</span>
+                                <span class="text-[9.5px] font-mono text-slate-400">8:30 – 4:30</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 text-xs">
+                                <div class="p-2 rounded-xl bg-white/85 dark:bg-black/25 border border-rose-100 dark:border-white/5"><span class="text-[9px] font-mono uppercase text-slate-400 block">Records</span><strong id="morn-recs" class="font-mono text-base text-slate-800 dark:text-white">0</strong></div>
+                                <div class="p-2 rounded-xl bg-white/85 dark:bg-black/25 border border-rose-100 dark:border-white/5"><span class="text-[9px] font-mono uppercase text-slate-400 block">Avg RPH</span><strong id="morn-rph" class="font-mono text-base text-rose-600 dark:text-rose-400">0.0</strong></div>
+                            </div>
+                            <div class="flex items-center justify-between text-[10.5px] font-mono text-slate-500 dark:text-slate-400 pt-0.5">
+                                <span><i class="fa-solid fa-users text-[9px] mr-1"></i><span id="morn-users">0</span> Producers</span>
+                                <span><i class="fa-regular fa-clock text-[9px] mr-1"></i><span id="morn-hrs">0.0</span> hrs</span>
+                            </div>
                         </div>
-                        <div id="project-focus-area" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800 text-xs text-slate-400">
-                                Loading focus items...
+
+                        <div class="p-4 rounded-2xl bg-gradient-to-br from-indigo-50/85 via-white to-purple-50/50 dark:from-indigo-950/30 dark:via-slate-800/70 dark:to-slate-900 border border-indigo-200/80 dark:border-indigo-500/30 flex flex-col gap-2.5 shadow-sm">
+                            <div class="flex items-center justify-between border-b border-indigo-200/60 dark:border-white/10 pb-2">
+                                <span class="font-heading font-black text-xs uppercase tracking-wider text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5"><i class="fa-solid fa-moon text-purple-500"></i> Evening Shift</span>
+                                <span class="text-[9.5px] font-mono text-slate-400">2:15 – 9:30</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 text-xs">
+                                <div class="p-2 rounded-xl bg-white/85 dark:bg-black/25 border border-indigo-100 dark:border-white/5"><span class="text-[9px] font-mono uppercase text-slate-400 block">Records</span><strong id="eve-recs" class="font-mono text-base text-slate-800 dark:text-white">0</strong></div>
+                                <div class="p-2 rounded-xl bg-white/85 dark:bg-black/25 border border-indigo-100 dark:border-white/5"><span class="text-[9px] font-mono uppercase text-slate-400 block">Avg RPH</span><strong id="eve-rph" class="font-mono text-base text-indigo-600 dark:text-indigo-400">0.0</strong></div>
+                            </div>
+                            <div class="flex items-center justify-between text-[10.5px] font-mono text-slate-500 dark:text-slate-400 pt-0.5">
+                                <span><i class="fa-solid fa-users text-[9px] mr-1"></i><span id="eve-users">0</span> Producers</span>
+                                <span><i class="fa-regular fa-clock text-[9px] mr-1"></i><span id="eve-hrs">0.0</span> hrs</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- 3. SOP & GUIDELINES REPOSITORY -->
-                    <div class="flex flex-col gap-3 pt-1">
-                        <div class="flex items-center justify-between">
+                    <!-- Projects Breakdown -->
+                    <div class="p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/85 dark:border-slate-800 flex flex-col gap-3 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
                             <div class="flex items-center gap-2">
-                                <i class="fa-solid fa-book-bookmark text-xs text-indigo-500"></i>
-                                <h4 class="font-heading font-black text-xs uppercase tracking-wider text-slate-700 dark:text-slate-300">SOP & Guidelines Repository</h4>
+                                <i class="fa-solid fa-diagram-project text-indigo-500 text-sm"></i>
+                                <h3 class="font-heading font-black text-xs uppercase tracking-wider text-slate-700 dark:text-slate-300">Active Projects Breakdown</h3>
+                                <span id="projCountBadge" class="px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-mono font-bold text-[9.5px] border border-indigo-200/70 dark:border-indigo-500/30">0</span>
                             </div>
-                            <span class="text-[9px] font-mono text-slate-400">Quality Verified</span>
-                        </div>
-
-                        <!-- Search and Filter Bar -->
-                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-                            <div class="relative flex-1">
-                                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                                <input type="text" id="sop-search-input" placeholder="Search guidelines..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-slate-800 dark:text-slate-200 font-medium">
-                            </div>
-                            <!-- Dynamic Filter Pills -->
-                            <div id="sop-filters" class="flex items-center gap-1 overflow-x-auto custom-scroll pb-1 shrink-0">
-                                <button class="filter-btn px-2.5 py-1 rounded-lg text-[10.5px] font-bold bg-indigo-600 text-white shadow-sm transition-all" data-category="all">All</button>
+                            <div class="relative w-full sm:w-52">
+                                <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-[10px] pointer-events-none"></i>
+                                <input type="text" id="projSearch" oninput="renderProjectsBreakdown()" placeholder="Filter projects..." class="w-full h-7 pl-7 pr-6 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] outline-none focus:border-indigo-500 text-slate-700 dark:text-slate-200">
+                                <button type="button" id="clearProjSearchBtn" onclick="clearProjSearch()" class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-rose-500 text-xs" title="Clear"><i class="fa-solid fa-circle-xmark"></i></button>
                             </div>
                         </div>
-
-                        <!-- Documents List -->
-                        <div id="sop-library-content" class="flex flex-col gap-2 max-h-[300px] overflow-y-auto custom-scroll pr-1">
-                            <div class="text-center py-6 text-slate-400 text-xs"><i class="fa-solid fa-circle-notch fa-spin text-sm mb-1"></i><br>Loading documents...</div>
+                        <div id="projects-breakdown-list" class="flex flex-col gap-2 max-h-[225px] overflow-y-auto custom-scroll pr-1">
+                            <div class="py-8 text-center text-slate-400 text-xs"><i class="fa-solid fa-circle-notch fa-spin text-base mb-1 text-indigo-500"></i><br>Loading live project telemetry...</div>
                         </div>
                     </div>
 
+                    <!-- Floor Focus & Reminders -->
+                    <div id="floorFocusCard" class="hidden p-4 rounded-2xl bg-gradient-to-r from-amber-50/75 via-white to-indigo-50/50 dark:from-amber-950/20 dark:via-slate-800/60 dark:to-indigo-950/20 border border-amber-200/75 dark:border-amber-500/25 flex flex-col gap-2.5 shadow-sm">
+                        <div class="flex items-center gap-2 text-xs">
+                            <i class="fa-solid fa-bullseye text-amber-500"></i>
+                            <h3 class="font-heading font-black uppercase tracking-wider text-slate-700 dark:text-slate-200">Floor Focus &amp; Reminders</h3>
+                        </div>
+                        <div id="floorFocusList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]"></div>
+                        <div id="floorAnnouncementsList" class="flex flex-col gap-1.5 pt-2 border-t border-amber-200/50 dark:border-white/10 text-[11px]"></div>
+                    </div>
                 </div>
 
-                <!-- 👉 RIGHT SECTION (5 COLS): METRICS SNAPSHOT & LEADERBOARD -->
-                <div class="lg:col-span-5 flex flex-col gap-4">
-                    
-                    <!-- 📊 PERFORMANCE SNAPSHOT GAUGE CARD -->
-                    <div class="p-5 rounded-3xl bg-gradient-to-br from-indigo-900 to-slate-900 text-white shadow-xl border border-indigo-700/60 relative overflow-hidden flex flex-col justify-between">
-                        <div class="flex items-center justify-between mb-3 relative z-10">
-                            <div class="flex items-center gap-2">
-                                <div class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xs">
-                                    <i class="fa-solid fa-chart-line"></i>
-                                </div>
-                                <h3 class="font-heading font-black text-xs uppercase tracking-wider text-indigo-300">Performance Snapshot</h3>
+                <!-- RIGHT (5 COLS) -->
+                <div class="lg:col-span-5 flex flex-col gap-3.5">
+                    <!-- Output Snapshot -->
+                    <div class="snapshot-card rounded-3xl p-5 text-white shadow-xl border border-white/15 flex flex-col gap-3">
+                        <div class="flex items-center justify-between gap-2 relative z-10">
+                            <div class="flex items-center gap-2"><div class="w-7 h-7 rounded-lg bg-white/15 text-indigo-200 flex items-center justify-center text-xs"><i class="fa-solid fa-chart-line"></i></div><h3 class="font-heading font-black text-xs uppercase tracking-wider text-indigo-200">Output Snapshot</h3></div>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="copyMetricsSummary()" class="px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/15 text-[9.5px] font-bold transition flex items-center gap-1" title="Copy Summary for WhatsApp/Team"><i class="fa-regular fa-copy text-[9px]"></i> Copy</button>
+                                <span id="snapshot-date" class="text-[9.5px] font-mono px-2.5 py-0.5 rounded-full bg-black/25 text-indigo-100 border border-white/10">--</span>
                             </div>
-                            <span class="text-[9px] font-mono px-2 py-0.5 rounded-full bg-white/10 text-white/80" id="snapshot-date">--</span>
                         </div>
-
-                        <div class="grid grid-cols-2 gap-3 text-center my-1 relative z-10">
-                            <div class="p-3 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">
-                                <span class="font-mono font-black text-2xl sm:text-3xl text-emerald-400 block leading-tight" id="today-records-total">0</span>
-                                <span class="text-[9px] uppercase font-bold text-slate-400 tracking-wider">Total Records</span>
-                            </div>
-                            <div class="p-3 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">
-                                <span class="font-mono font-black text-2xl sm:text-3xl text-sky-400 block leading-tight" id="today-team-rph">0.0</span>
-                                <span class="text-[9px] uppercase font-bold text-slate-400 tracking-wider">Team RPH</span>
-                            </div>
+                        <div class="grid grid-cols-2 gap-2.5 text-center relative z-10">
+                            <div class="p-3 rounded-2xl bg-white/10 border border-white/15"><span id="today-records-total" class="font-mono font-black text-2xl sm:text-3xl text-emerald-300 block leading-tight">0</span><span class="text-[9px] uppercase font-bold text-indigo-200 tracking-wider">Total Records</span></div>
+                            <div class="p-3 rounded-2xl bg-white/10 border border-white/15"><span id="today-team-rph" class="font-mono font-black text-2xl sm:text-3xl text-sky-300 block leading-tight">0.0</span><span class="text-[9px] uppercase font-bold text-indigo-200 tracking-wider">Team Avg RPH</span></div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5 text-center relative z-10 text-xs">
+                            <div class="py-1.5 px-2.5 rounded-xl bg-black/20 border border-white/10 flex items-center justify-between"><span class="text-[9.5px] uppercase text-indigo-200 font-mono">Producers</span><strong id="snap-producers" class="font-mono font-black text-white">0</strong></div>
+                            <div class="py-1.5 px-2.5 rounded-xl bg-black/20 border border-white/10 flex items-center justify-between"><span class="text-[9.5px] uppercase text-indigo-200 font-mono">Logged Hrs</span><strong id="snap-hours" class="font-mono font-black text-white">0.0h</strong></div>
                         </div>
                     </div>
 
-                    <!-- 🏆 TOP PERFORMERS LEADERBOARD -->
-                    <div class="p-5 rounded-3xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col gap-3">
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-2">
-                                <div class="w-7 h-7 rounded-lg bg-amber-500/10 text-amber-500 flex items-center justify-center text-xs">
-                                    <i class="fa-solid fa-trophy"></i>
+                    <!-- Champions Leaderboard -->
+                    <div class="p-4 rounded-3xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/85 dark:border-slate-800 shadow-sm flex flex-col gap-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2"><div class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-500 flex items-center justify-center text-xs"><i class="fa-solid fa-trophy"></i></div><h3 class="font-heading font-black text-xs uppercase tracking-wider text-slate-700 dark:text-slate-300">Champions</h3></div>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" id="lbExpandBtn" onclick="toggleLeaderboardLimit()" class="px-2 py-0.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[9.5px] font-bold text-slate-500 hover:text-indigo-600 transition">Top 5</button>
+                                <div class="flex bg-slate-200/70 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700 text-[9.5px] font-bold">
+                                    <button type="button" id="lb-volume" onclick="setLeaderboardMode('volume')" class="lb-btn px-2 py-0.5 rounded bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm">Volume</button>
+                                    <button type="button" id="lb-rph" onclick="setLeaderboardMode('rph')" class="lb-btn px-2 py-0.5 rounded text-slate-500">Speed RPH</button>
                                 </div>
-                                <h3 class="font-heading font-black text-xs uppercase tracking-wider text-slate-700 dark:text-slate-300">Daily Champions</h3>
                             </div>
-                            <span class="text-[10px] font-mono text-slate-400" id="performers-date-badge">--</span>
                         </div>
-
-                        <!-- Top 3 List (Clickable Confetti) -->
-                        <div id="top-performers-list" class="flex flex-col gap-2">
-                            <div class="p-3 text-center text-slate-400 text-xs"><i class="fa-solid fa-circle-notch fa-spin text-sm mb-1"></i><br>Calculating rankings...</div>
+                        <div id="top-performers-list" class="flex flex-col gap-2 max-h-[240px] overflow-y-auto custom-scroll pr-0.5">
+                            <div class="py-6 text-center text-slate-400 text-xs"><i class="fa-solid fa-circle-notch fa-spin text-sm mb-1"></i><br>Calculating rankings...</div>
                         </div>
                     </div>
 
-                    <!-- ⚡ ONE-CLICK ACCESS LAUNCHPAD -->
-                    <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 flex flex-col gap-2">
-                        <span class="text-[10px] font-mono font-bold uppercase text-slate-400 tracking-wider mb-0.5">Quick Tools</span>
+                    <!-- Quick Production Tools -->
+                    <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/50 border border-slate-200/85 dark:border-slate-800 flex flex-col gap-2.5 shadow-sm">
+                        <span class="text-[10px] font-mono font-black uppercase text-slate-400 tracking-wider flex items-center gap-1.5"><i class="fa-solid fa-bolt text-indigo-500"></i> Quick Production Tools</span>
                         <div class="grid grid-cols-2 gap-2 text-xs">
-                            <a href="https://ede.dp-ds.de/vpn/index.html" target="_blank" class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 border border-slate-200/60 dark:border-slate-700 flex items-center gap-2 text-slate-700 dark:text-slate-200 transition font-medium">
-                                <i class="fa-solid fa-desktop text-sky-500 text-[11px]"></i> <span>Citrix VPN</span>
-                            </a>
-                            <a href="output-form.html" target="_blank" class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 border border-slate-200/60 dark:border-slate-700 flex items-center gap-2 text-slate-700 dark:text-slate-200 transition font-medium">
-                                <i class="fa-solid fa-pen-to-square text-emerald-500 text-[11px]"></i> <span>Daily Output</span>
-                            </a>
-                            <a href="leader-dashboard.html" target="_blank" class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 border border-slate-200/60 dark:border-slate-700 flex items-center gap-2 text-slate-700 dark:text-slate-200 transition font-medium">
-                                <i class="fa-solid fa-chart-pie text-purple-500 text-[11px]"></i> <span>Team Output</span>
-                            </a>
-                            <button onclick="openItTicket()" class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-slate-200/60 dark:border-slate-700 flex items-center gap-2 text-slate-700 dark:text-slate-200 transition font-medium text-left">
-                                <i class="fa-solid fa-bug text-rose-500 text-[11px]"></i> <span>Report Bug</span>
-                            </button>
+                            <button type="button" onclick="switchMode('output')" class="p-2.5 rounded-xl bg-emerald-50/80 hover:bg-emerald-100/85 dark:bg-emerald-500/10 border border-emerald-200/80 dark:border-emerald-500/30 flex items-center gap-2 text-emerald-700 dark:text-emerald-300 transition font-bold text-left"><i class="fa-solid fa-pen-to-square text-xs"></i> <span class="truncate">Log Output</span></button>
+                            <a href="https://ede.dp-ds.de/vpn/index.html" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-sky-50/80 hover:bg-sky-100/85 dark:bg-sky-500/10 border border-sky-200/80 dark:border-sky-500/30 flex items-center gap-2 text-sky-700 dark:text-sky-300 transition font-bold"><i class="fa-solid fa-desktop text-xs"></i> <span class="truncate">Citrix VPN</span></a>
+                            <a href="https://workplace.generali.de/logon/LogonPoint/tmindex.html" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-indigo-50/80 hover:bg-indigo-100/85 dark:bg-indigo-500/10 border border-indigo-200/80 dark:border-indigo-500/30 flex items-center gap-2 text-indigo-700 dark:text-indigo-300 transition font-bold"><i class="fa-solid fa-briefcase text-xs"></i> <span class="truncate">Generali Portal</span></a>
+                            <button type="button" onclick="openSubApp('submit-ticket.html', 'IT Support & Hub')" class="p-2.5 rounded-xl bg-rose-50/80 hover:bg-rose-100/85 dark:bg-rose-500/10 border border-rose-200/80 dark:border-rose-500/30 flex items-center gap-2 text-rose-700 dark:text-rose-300 transition font-bold text-left"><i class="fa-solid fa-ticket text-xs"></i> <span class="truncate">Raise IT Ticket</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW 2: DAILY OUTPUT FORM (Merged from output-form.html) -->
+            <div id="outputView" class="hidden grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+                <!-- LEFT FORM (7 COLS) -->
+                <form id="output-form" class="lg:col-span-7 flex flex-col gap-3.5">
+                    <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end shadow-sm">
+                        <div class="sm:col-span-7">
+                            <label class="block text-[10px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">Your Name / PF <span class="text-rose-500">*</span></label>
+                            <div class="custom-dropdown-container relative" id="user-name-dropdown" tabindex="0">
+                                <div class="dropdown-selected-option h-10 px-3 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-xs sm:text-[13px] font-semibold text-slate-800 dark:text-white flex items-center justify-between cursor-pointer hover:border-slate-400 transition">
+                                    <span class="truncate">Loading Names...</span>
+                                    <i class="fa-solid fa-chevron-down text-[11px] text-slate-400 shrink-0 ml-2"></i>
+                                </div>
+                                <div class="dropdown-options-list hidden absolute top-[calc(100%+6px)] left-0 right-0 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-2xl z-50 max-h-52 overflow-y-auto custom-scroll p-1.5"></div>
+                            </div>
+                        </div>
+
+                        <div class="sm:col-span-5">
+                            <label class="block text-[10px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">Work Mode</label>
+                            <div id="work-mode-pill" class="h-10 px-3 rounded-xl bg-emerald-50/85 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 flex items-center justify-between transition-colors">
+                                <span id="mode-live-lbl" class="text-[11px] font-extrabold text-emerald-700 dark:text-emerald-400 cursor-pointer">Live</span>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" id="work-mode-toggle" class="sr-only peer">
+                                    <div class="w-9 h-5 bg-emerald-500 rounded-full peer peer-checked:bg-slate-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4 shadow-inner"></div>
+                                </label>
+                                <span id="mode-train-lbl" class="text-[11px] font-bold text-slate-400 cursor-pointer">Training</span>
+                            </div>
                         </div>
                     </div>
 
-                </div>
+                    <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 flex flex-col gap-3 shadow-sm">
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <label class="cursor-pointer"><input type="radio" name="Shift" value="Morning" required class="sr-only shift-radio">
+                                <div class="shift-card relative p-3 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex items-center gap-3 transition-all hover:border-rose-400">
+                                    <span class="s-check opacity-0 scale-50 transition-all absolute top-2 right-2 w-4 h-4 rounded-full bg-rose-500 text-white text-[8px] flex items-center justify-center"><i class="fa-solid fa-check"></i></span>
+                                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-400 to-amber-500 text-white flex items-center justify-center text-sm shadow-sm shrink-0"><i class="fa-solid fa-sun"></i></div>
+                                    <div class="min-w-0"><div class="font-heading font-black text-xs sm:text-sm text-slate-800 dark:text-white leading-tight">Morning</div><div class="text-[9.5px] font-mono text-slate-500 dark:text-slate-400 truncate">8:30 AM – 4:30 PM</div></div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer"><input type="radio" name="Shift" value="Evening" required class="sr-only shift-radio">
+                                <div class="shift-card relative p-3 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex items-center gap-3 transition-all hover:border-purple-400">
+                                    <span class="s-check opacity-0 scale-50 transition-all absolute top-2 right-2 w-4 h-4 rounded-full bg-purple-600 text-white text-[8px] flex items-center justify-center"><i class="fa-solid fa-check"></i></span>
+                                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center text-sm shadow-sm shrink-0"><i class="fa-solid fa-moon"></i></div>
+                                    <div class="min-w-0"><div class="font-heading font-black text-xs sm:text-sm text-slate-800 dark:text-white leading-tight">Evening</div><div class="text-[9.5px] font-mono text-slate-500 dark:text-slate-400 truncate">2:15 PM – 9:30 PM</div></div>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div id="timer-hud-progress-fill" class="shimmer-bar h-full rounded-full bg-shift-grad transition-all duration-1000" style="width:0%;"></div></div>
+                    </div>
 
+                    <div class="flex flex-col gap-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="font-heading font-black text-xs uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-1.5"><i class="fa-solid fa-layer-group text-shift"></i> Project Work Entries</span>
+                            <button type="button" id="add-project-btn" class="px-3 py-1 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 border border-dashed border-slate-300 dark:border-slate-600 text-[11px] font-bold text-shift flex items-center gap-1.5 transition active:scale-95"><i class="fa-solid fa-plus text-[9px]"></i> Add Project</button>
+                        </div>
+                        <div id="project-entries-container" class="flex flex-col gap-3"></div>
+                    </div>
+
+                    <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 flex flex-col gap-3 shadow-sm">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label for="comments" class="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Comments / Notes (Optional)</label>
+                                <span id="commentsCharBadge" class="text-[10px] font-mono text-slate-400">0 / 500</span>
+                            </div>
+                            <textarea id="comments" rows="2" maxlength="500" placeholder="Any batch notes, system issues, or remarks..." class="w-full p-2.5 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-xs sm:text-[13px] text-slate-800 dark:text-white outline-none focus:border-indigo-500 resize-none transition custom-scroll"></textarea>
+                        </div>
+                        <button type="submit" id="submit-btn" class="btn-shift w-full py-3 px-5 rounded-2xl text-white font-heading font-extrabold text-sm tracking-wide uppercase flex items-center justify-center gap-2 transition-all active:scale-95 disabled:opacity-55">
+                            <span>Review &amp; Submit Output</span> <i class="fa-solid fa-paper-plane text-xs"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- RIGHT TELEMETRY (5 COLS) -->
+                <div class="lg:col-span-5 flex flex-col gap-3.5">
+                    <div class="p-5 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-xl border border-slate-700/80 relative overflow-hidden flex flex-col gap-3">
+                        <div class="absolute -right-8 -bottom-8 w-28 h-28 bg-blue-500/20 rounded-full blur-2xl pointer-events-none"></div>
+                        <div class="flex items-center justify-between relative z-10">
+                            <span class="font-heading font-black text-xs uppercase tracking-wider text-sky-300 flex items-center gap-1.5"><i class="fa-solid fa-calculator"></i> Current Entry Preview</span>
+                            <span id="live-entry-count" class="text-[9.5px] font-mono px-2 py-0.5 rounded-full bg-white/10 text-slate-200">1 Project</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 text-center relative z-10">
+                            <div class="p-2.5 rounded-xl bg-white/10 border border-white/10"><strong id="live-total-recs" class="font-mono text-lg text-emerald-300 block leading-tight">0</strong><span class="text-[8.5px] uppercase font-bold text-slate-300">Records</span></div>
+                            <div class="p-2.5 rounded-xl bg-white/10 border border-white/10"><strong id="live-total-time" class="font-mono text-sm text-white block leading-tight mt-0.5">0h 0m</strong><span class="text-[8.5px] uppercase font-bold text-slate-300">Duration</span></div>
+                            <div class="p-2.5 rounded-xl bg-white/10 border border-white/10"><strong id="live-total-rph" class="font-mono text-lg text-amber-300 block leading-tight">0.0</strong><span class="text-[8.5px] uppercase font-bold text-slate-300">Avg RPH</span></div>
+                        </div>
+                        <div class="relative z-10">
+                            <div class="flex items-center justify-between text-[9.5px] font-mono text-slate-300 mb-1">
+                                <span>Shift Hours Logged (7h Target)</span>
+                                <span id="targetHoursPct">0%</span>
+                            </div>
+                            <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden"><div id="targetHoursBar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-sky-400 transition-all duration-500" style="width:0%"></div></div>
+                        </div>
+                    </div>
+
+                    <div id="personal-stats-card" class="hidden p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/85 dark:border-slate-800 flex flex-col gap-2.5 shadow-sm">
+                        <div class="flex items-center justify-between border-b border-slate-200/70 dark:border-slate-800 pb-2"><h3 id="welcome-message" class="font-heading font-black text-xs sm:text-sm text-shift">Welcome back!</h3><span class="text-[9px] font-mono font-bold uppercase text-slate-400">This Week</span></div>
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="p-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700"><div id="best-rph" class="font-mono font-black text-base text-emerald-600 dark:text-emerald-400">0.0</div><div class="text-[8.5px] font-bold text-slate-400 uppercase">Best RPH</div></div>
+                            <div class="p-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700"><div id="avg-rph" class="font-mono font-black text-base text-shift">0.0</div><div class="text-[8.5px] font-bold text-slate-400 uppercase">Avg RPH</div></div>
+                            <div class="p-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700"><div id="week-recs" class="font-mono font-black text-base text-slate-800 dark:text-white">0</div><div class="text-[8.5px] font-bold text-slate-400 uppercase">Records</div></div>
+                        </div>
+                    </div>
+
+                    <div id="quick-add-card" class="hidden p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/85 dark:border-slate-800 flex flex-col gap-3 shadow-sm">
+                        <div class="flex items-center justify-between"><h4 class="font-heading font-black text-xs uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-1.5"><i class="fa-solid fa-clock-rotate-left text-shift"></i> Your Last Entry</h4><span id="last-project-date" class="text-[10px] font-mono text-slate-400">--</span></div>
+                        <div class="p-3 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/75 dark:border-slate-700 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <div id="last-project-name" class="font-heading font-black text-xs sm:text-sm text-shift truncate">--</div>
+                                <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-2"><span><strong id="last-project-records" class="text-slate-700 dark:text-slate-200">0</strong> recs</span><span>•</span><span id="last-project-time">0 hr 0 min</span></div>
+                            </div>
+                            <button type="button" id="add-again-btn" class="btn-shift px-3 py-1.5 rounded-xl text-white text-[10.5px] font-bold transition active:scale-95 shrink-0 flex items-center gap-1"><i class="fa-solid fa-plus text-[9px]"></i> Add</button>
+                        </div>
+                        <div id="other-projects-wrapper" class="hidden pt-2 border-t border-slate-200/60 dark:border-slate-800">
+                            <span class="text-[9.5px] font-mono uppercase text-slate-400 block mb-1.5">Other Recent Projects:</span>
+                            <div id="quick-projects-list" class="flex flex-wrap gap-1.5"></div>
+                        </div>
+                    </div>
+
+                    <div id="sidebar-hint-card" class="p-5 rounded-2xl bg-slate-50/75 dark:bg-slate-900/40 border border-dashed border-slate-300 dark:border-slate-700 text-center flex flex-col items-center gap-1.5 text-slate-400">
+                        <i class="fa-solid fa-wand-magic-sparkles text-xl text-shift opacity-70"></i>
+                        <p class="text-xs font-bold text-slate-600 dark:text-slate-300">Select your name on the left</p>
+                        <p class="text-[10.5px] leading-relaxed">Your weekly RPH stats &amp; recent projects will appear here for 1-click quick entry.</p>
+                    </div>
+                </div>
             </div>
         </div>
 
+        <div id="toastBar" class="pointer-events-none opacity-0 translate-y-6 absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-2xl border border-slate-700 dark:border-slate-200 flex items-center gap-2 text-xs font-bold z-50">
+            <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span id="toastMsg">Done!</span>
+        </div>
     </div>
 
-    <!-- 🔹 SCRIPT LOGIC -->
-    <script>
-        // SCRIPT_URL ab config.js se auto-load hoga
+    <!-- REVIEW MODAL -->
+    <div id="confirmation-modal-overlay" onclick="if(event.target === this) closeConfirmModal()" class="inner-modal fixed inset-0 z-[1000] flex items-center justify-center bg-slate-950/65 backdrop-blur-md p-4">
+        <div onclick="event.stopPropagation()" class="inner-modal-card w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden flex flex-col">
+            <div class="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/80 dark:bg-slate-800/50">
+                <h3 class="font-heading font-black text-sm text-slate-800 dark:text-white">Review Your Daily Output</h3>
+                <button type="button" id="cancel-x-btn" class="w-7 h-7 rounded-full bg-slate-200/70 dark:bg-slate-800 text-slate-500 hover:text-rose-500 flex items-center justify-center text-xs">✕</button>
+            </div>
+            <div id="summary-list" class="p-5 max-h-[60vh] overflow-y-auto custom-scroll flex flex-col gap-3 text-xs"></div>
+            <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-100 dark:border-slate-800 flex gap-2.5">
+                <button type="button" id="cancel-submit-btn" class="flex-1 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs hover:bg-slate-300 transition">Edit Form</button>
+                <button type="button" id="confirm-submit-btn" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs uppercase tracking-wider shadow-md transition">Confirm &amp; Submit</button>
+            </div>
+        </div>
+    </div>
 
-        // Sync theme with parent
-        function syncTheme() {
-            if (localStorage.getItem('theme') === 'dark' || 
-                (window.parent && window.parent.document && window.parent.document.documentElement.classList.contains('dark'))) {
-                document.documentElement.classList.add('dark');
-            } else {
-                document.documentElement.classList.remove('dark');
-            }
+    <!-- SUCCESS MODAL -->
+    <div id="summary-modal-overlay" onclick="if(event.target === this) resetAfterSuccess()" class="inner-modal fixed inset-0 z-[1000] flex items-center justify-center bg-slate-950/65 backdrop-blur-md p-4">
+        <div onclick="event.stopPropagation()" class="inner-modal-card w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl p-6 text-center flex flex-col gap-4">
+            <div id="summary-modal-body"></div>
+            <div class="flex gap-2">
+                <button type="button" id="summary-modal-close-btn" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-heading font-extrabold text-xs uppercase tracking-wider shadow-md transition">Log Another</button>
+                <button type="button" onclick="resetAfterSuccess(true)" class="px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30 font-bold text-xs transition">Live Metrics →</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function escHtml(str) {
+            if (typeof window.pblEscapeHtml === 'function') return window.pblEscapeHtml(str);
+            return String(str ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
         }
 
-        document.addEventListener("DOMContentLoaded", () => {
-            syncTheme();
-
-            // 🌌 Initialize Floating Indigo Constellation Particles
-            if (window.particlesJS) {
-                particlesJS("particles-js", {
-                    "particles": {
-                        "number": { "value": 75, "density": { "enable": true, "value_area": 800 } },
-                        "color": { "value": "#6366f1" },
-                        "shape": { "type": "circle" },
-                        "opacity": { "value": 0.45, "random": false },
-                        "size": { "value": 3, "random": true },
-                        "line_linked": { "enable": true, "distance": 140, "color": "#6366f1", "opacity": 0.35, "width": 1 },
-                        "move": { "enable": true, "speed": 2.2, "direction": "none", "random": false, "straight": false, "out_mode": "out", "bounce": false }
-                    },
-                    "interactivity": {
-                        "detect_on": "window",
-                        "events": { "onhover": { "enable": true, "mode": "repulse" }, "onclick": { "enable": true, "mode": "push" }, "resize": true },
-                        "modes": { "repulse": { "distance": 120, "duration": 0.4 }, "push": { "particles_nb": 4 } }
-                    },
-                    "retina_detect": true
+        function sanitizeSimpleHtml(raw) {
+            const doc = new DOMParser().parseFromString(String(raw || ''), 'text/html');
+            const allowed = new Set(['STRONG', 'B', 'EM', 'I', 'BR']);
+            const walk = (node) => {
+                Array.from(node.childNodes).forEach(child => {
+                    if (child.nodeType === 1) {
+                        if (!allowed.has(child.tagName)) node.replaceChild(document.createTextNode(child.textContent || ''), child);
+                        else { Array.from(child.attributes).forEach(a => child.removeAttribute(a.name)); walk(child); }
+                    }
                 });
+            };
+            walk(doc.body);
+            return doc.body.innerHTML;
+        }
+
+        function syncTheme() {
+            const isDark = localStorage.getItem('theme') === 'dark' ||
+                (window.parent && window.parent !== window && window.parent.document?.documentElement?.classList?.contains('dark'));
+            document.documentElement.classList.toggle('dark', isDark);
+        }
+        syncTheme();
+        window.addEventListener('storage', (e) => { if (e.key === 'theme') syncTheme(); });
+
+        var APP_VERSION = window.PBL_APP_VERSION || 'v2.6';
+        var SCRIPT_URL = window.SCRIPT_URL || window.PBL_MASTER_API_URL ||
+            "https://script.google.com/macros/s/AKfycbzS9ap4lNjf14O7rVPqKGIF6HeySpEfQUQ1UEG7qdP-BdIeouWaf5nyKHhB8jERTHlGtg/exec";
+
+        const DRAFT_KEY = 'pbl_output_draft_v2';
+        const DRAFT_TTL_MS = 18 * 60 * 60 * 1000; // 18 hours auto-expiry (shared-PC safe)
+
+        // State
+        let allOutputs = [];
+        let currentDataset = [];
+        let activeTimeframe = 'today';
+        let smartLastActiveDate = null;
+        let leaderboardMode = 'volume';
+        let leaderboardShowAll = false;
+        let initialLoadDone = false;
+        let activeMode = 'metrics';
+
+        let employeeOptionsCache = [];
+        let projectOptionsCache = { citrix: [], nonCitrix: [] };
+        let pendingSubmitQueue = []; // [{ payload, saved: false }] prevents duplicate partial saves!
+        let isSubmitting = false;
+        let shiftInterval = null;
+        let draftReady = false;
+
+        // DOM Refs
+        const outputForm = document.getElementById('output-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const entriesContainer = document.getElementById('project-entries-container');
+        const addProjectBtn = document.getElementById('add-project-btn');
+        const userNameDropdown = document.getElementById('user-name-dropdown');
+        const confirmationModal = document.getElementById('confirmation-modal-overlay');
+        const confirmBtn = document.getElementById('confirm-submit-btn');
+        const cancelBtn = document.getElementById('cancel-submit-btn');
+        const summaryList = document.getElementById('summary-list');
+        const summaryModal = document.getElementById('summary-modal-overlay');
+        const summaryBody = document.getElementById('summary-modal-body');
+        const summaryCloseBtn = document.getElementById('summary-modal-close-btn');
+
+        // Helpers
+        async function fetchWithTimeout(url, options = {}, timeoutMs = 14000) {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+            try { return await fetch(url, { ...options, signal: ctrl.signal }); }
+            finally { clearTimeout(timer); }
+        }
+
+        function localISODate(d = new Date()) {
+            if (typeof window.pblToLocalISODate === 'function') return window.pblToLocalISODate(d);
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function parseSafeTimestamp(ts) {
+            if (!ts) return null;
+            if (ts instanceof Date) return isNaN(ts.getTime()) ? null : ts;
+            const direct = new Date(ts);
+            if (!isNaN(direct.getTime())) return direct;
+            const m = String(ts).match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+            if (m) {
+                return new Date(parseInt(m[3], 10), parseInt(m[2], 10) - 1, parseInt(m[1], 10),
+                    parseInt(m[4] || '0', 10), parseInt(m[5] || '0', 10), parseInt(m[6] || '0', 10));
             }
-
-            loadProductionData();
-            loadAnnouncementsAndFocus();
-            loadSopLibrary();
-            setupEasterEgg();
-
-            // Auto-refresh data every 2 mins
-            setInterval(loadProductionData, 120000);
-        });
-
-        // Helper: Calculate last working day (Mon-Sat)
-        function getLastWorkingDay() {
-            const today = new Date();
-            const dayOfWeek = today.getDay(); 
-            const lastWorkingDay = new Date(today);
-
-            if (dayOfWeek === 1) { 
-                lastWorkingDay.setDate(today.getDate() - 3); 
-            } else if (dayOfWeek === 0) { 
-                lastWorkingDay.setDate(today.getDate() - 1);
-            } else { 
-                lastWorkingDay.setDate(today.getDate() - 1);
-            }
-            return lastWorkingDay;
+            return null;
         }
 
         function parseHours(timeStr) {
             if (!timeStr) return 0;
+            if (typeof timeStr === 'number') return timeStr;
             const t = String(timeStr);
-            const h = t.match(/(\d+)\s*hr/);
-            const m = t.match(/(\d+)\s*min/);
+            const h = t.match(/(\d+)\s*hr/), m = t.match(/(\d+)\s*min/);
             return (h ? parseInt(h[1], 10) : 0) + (m ? parseInt(m[1], 10) / 60 : 0);
         }
 
-        function formatHours(decimalHours) {
-            if (isNaN(decimalHours) || decimalHours < 0) return '0 min';
-            const hours = Math.floor(decimalHours);
-            const minutes = Math.round((decimalHours - hours) * 60);
-            if (hours === 0) return `${minutes} min`;
-            if (minutes === 0) return `${hours} hr`;
-            return `${hours} hr ${minutes} min`;
+        function getShortCode(fullCode) {
+            if (!fullCode) return '';
+            const parts = String(fullCode).split('/');
+            return parts[parts.length - 1];
         }
 
-        // Live Production Performance Fetcher
-        async function loadProductionData() {
-            try {
-                const response = await fetch(`${SCRIPT_URL}?action=getOutputs`);
-                if (!response.ok) throw new Error('Network error');
-                const data = await response.json();
+        function getRphMeta(rph) {
+            if (rph >= 60) return { emoji: '🔥', cls: 'bg-purple-50 dark:bg-purple-500/20 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-500/35' };
+            if (rph >= 40) return { emoji: '👍', cls: 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-500/30' };
+            if (rph >= 20) return { emoji: '✅', cls: 'bg-sky-50 dark:bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-200 dark:border-sky-500/30' };
+            return { emoji: '⚠️', cls: 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-500/30' };
+        }
 
-                const targetDate = getLastWorkingDay();
-                const targetDateString = targetDate.toDateString();
-                const formattedDate = targetDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-                
-                document.getElementById('ribbon-date').textContent = formattedDate;
-                document.getElementById('snapshot-date').textContent = formattedDate;
-                document.getElementById('performers-date-badge').textContent = formattedDate;
+        function animateCountUp(el, endVal, isFloat = false) {
+            if (!el) return;
+            let step = 0, total = 14;
+            const iv = setInterval(() => {
+                step++; const val = (endVal / total) * step;
+                if (step >= total) { el.textContent = isFloat ? endVal.toFixed(1) : Math.round(endVal).toLocaleString(); clearInterval(iv); }
+                else el.textContent = isFloat ? val.toFixed(1) : Math.round(val).toLocaleString();
+            }, 20);
+        }
 
-                const targetDateData = data.filter(r => new Date(r.Timestamp).toDateString() === targetDateString);
-                
-                const totalRecords = targetDateData.reduce((sum, r) => sum + (Number(r.RecordsCompleted) || 0), 0);
-                const totalHours = targetDateData.reduce((sum, r) => sum + parseHours(r.HoursWorked), 0);
-                const teamRph = totalHours > 0 ? (totalRecords / totalHours) : 0;
+        function copyText(text, label) {
+            if (!text) return;
+            const fb = () => {
+                const ta = document.createElement('textarea');
+                ta.value = text; document.body.appendChild(ta); ta.select();
+                try { document.execCommand('copy'); } catch {}
+                document.body.removeChild(ta);
+            };
+            if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).catch(fb);
+            else fb();
+            showToast(`Copied ${label}!`, 'success');
+        }
 
-                document.getElementById('ribbon-records').textContent = totalRecords.toLocaleString() + ' Recs';
-                document.getElementById('ribbon-rph').textContent = teamRph.toFixed(1) + ' RPH';
-                document.getElementById('today-records-total').textContent = totalRecords.toLocaleString();
-                document.getElementById('today-team-rph').textContent = teamRph.toFixed(1);
-                
-                // Aggregate User Performance
-                const userPerformance = targetDateData.reduce((acc, r) => {
-                    const name = r.UserName;
-                    if (!name) return acc;
-                    if (!acc[name]) acc[name] = { totalRecords: 0, totalHours: 0, projects: new Set() };
-                    acc[name].totalRecords += Number(r.RecordsCompleted) || 0;
-                    acc[name].totalHours += parseHours(r.HoursWorked);
-                    if (r.ProjectName) acc[name].projects.add(r.ProjectName);
-                    return acc;
-                }, {});
+        let toastTimer;
+        function showToast(msg, type = 'success') {
+            clearTimeout(toastTimer);
+            const bar = document.getElementById('toastBar');
+            document.getElementById('toastMsg').textContent = msg;
+            document.getElementById('toastIcon').className = type === 'error' ? 'fa-solid fa-circle-exclamation text-rose-400' : 'fa-solid fa-circle-check text-emerald-400';
+            bar.classList.remove('opacity-0', 'translate-y-6'); bar.classList.add('opacity-100', 'translate-y-0');
+            toastTimer = setTimeout(() => { bar.classList.add('opacity-0', 'translate-y-6'); bar.classList.remove('opacity-100', 'translate-y-0'); }, 2800);
+        }
 
-                const sortedPerformers = Object.entries(userPerformance)
-                    .map(([name, d]) => ({
-                        name,
-                        ...d,
-                        projects: Array.from(d.projects),
-                        rph: d.totalHours > 0 ? (d.totalRecords / d.totalHours) : 0
-                    }))
-                    .sort((a, b) => b.totalRecords - a.totalRecords)
-                    .slice(0, 3);
+        // Mode Switcher (Live Metrics | Daily Output)
+        function switchMode(mode) {
+            activeMode = mode;
+            const metricsBtn = document.getElementById('tab-metrics');
+            const outputBtn = document.getElementById('tab-output');
+            const metricsView = document.getElementById('metricsView');
+            const outputView = document.getElementById('outputView');
+            const metricsRibbon = document.getElementById('metricsRibbon');
+            const outputRibbon = document.getElementById('outputRibbon');
+            const tfWrap = document.getElementById('metricsTimeframeWrap');
 
-                const performersContainer = document.getElementById('top-performers-list');
-                performersContainer.innerHTML = '';
-                const rankClasses = ['rank-gold', 'rank-silver', 'rank-bronze'];
-                const rankLabels = ['1st', '2nd', '3rd'];
+            const act = 'px-3 py-1.5 rounded-lg transition-all bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm flex items-center gap-1.5';
+            const inact = 'px-3 py-1.5 rounded-lg transition-all text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white flex items-center gap-1.5';
 
-                if (sortedPerformers.length > 0) {
-                    sortedPerformers.forEach((perf, index) => {
-                        const div = document.createElement('div');
-                        div.className = "p-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between gap-3 cursor-pointer hover:shadow-md transition active:scale-95";
-                        
-                        div.innerHTML = `
-                            <div class="flex items-center gap-2.5 min-w-0">
-                                <div class="w-7 h-7 rounded-full flex items-center justify-center font-black text-xs shrink-0 ${rankClasses[index]}">
-                                    ${rankLabels[index]}
-                                </div>
-                                <div class="flex flex-col min-w-0">
-                                    <h5 class="font-bold text-xs text-slate-800 dark:text-white truncate">${perf.name}</h5>
-                                    <span class="text-[9.5px] text-slate-400 truncate">${perf.projects.join(', ') || 'Production'}</span>
-                                </div>
-                            </div>
-                            <div class="text-right shrink-0">
-                                <span class="font-mono font-bold text-xs text-indigo-600 dark:text-indigo-400 block">${perf.totalRecords.toLocaleString()}</span>
-                                <span class="text-[9.5px] font-mono text-emerald-500 font-semibold">${perf.rph.toFixed(1)} RPH</span>
-                            </div>
-                        `;
-
-                        // Confetti Celebration Trigger
-                        div.addEventListener('click', (e) => {
-                            confetti({ particleCount: 70, spread: 60, origin: { y: 0.7 } });
-                        });
-                        
-                        performersContainer.appendChild(div);
-                    });
-                } else {
-                    performersContainer.innerHTML = `<div class="p-3 text-center text-slate-400 text-xs">No outputs submitted for ${formattedDate}.</div>`;
-                }
-
-            } catch (error) {
-                console.error("Error loading production data:", error);
-                document.getElementById('today-records-total').textContent = "--";
-                document.getElementById('today-team-rph').textContent = "--";
-                document.getElementById('top-performers-list').innerHTML = '<div class="p-3 text-center text-rose-500 text-xs">Data sync pending...</div>';
+            if (mode === 'output') {
+                metricsBtn.className = inact;
+                outputBtn.className = act.replace('text-indigo-600 dark:text-indigo-300', 'text-emerald-600 dark:text-emerald-300');
+                metricsView.classList.add('hidden'); metricsView.classList.remove('grid');
+                metricsRibbon.classList.add('hidden'); metricsRibbon.classList.remove('flex');
+                tfWrap.classList.add('hidden'); tfWrap.classList.remove('md:flex');
+                outputView.classList.remove('hidden'); outputView.classList.add('grid');
+                outputRibbon.classList.remove('hidden'); outputRibbon.classList.add('flex');
+            } else {
+                metricsBtn.className = act;
+                outputBtn.className = inact;
+                outputView.classList.add('hidden'); outputView.classList.remove('grid');
+                outputRibbon.classList.add('hidden'); outputRibbon.classList.remove('flex');
+                metricsView.classList.remove('hidden'); metricsView.classList.add('grid');
+                metricsRibbon.classList.remove('hidden'); metricsRibbon.classList.add('flex');
+                tfWrap.classList.remove('hidden'); tfWrap.classList.add('md:flex');
             }
         }
 
-        // Announcements and Project Focus
-        async function loadAnnouncementsAndFocus() {
+        // =============================================================
+        // TAB 1: LIVE METRICS ENGINE
+        // =============================================================
+        function getLastWorkingDay() {
+            const today = new Date();
+            const last = new Date(today);
+            last.setDate(today.getDate() - (today.getDay() === 1 ? 2 : 1));
+            last.setHours(0, 0, 0, 0);
+            return last;
+        }
+
+        function getWeekStart() {
+            const d = new Date();
+            const dow = d.getDay();
+            const start = new Date(d);
+            start.setDate(d.getDate() - dow + (dow === 0 ? -6 : 1));
+            start.setHours(0, 0, 0, 0);
+            return start;
+        }
+
+        async function loadFloorAnnouncements() {
             try {
-                let response = await fetch(`data/production-announcements.json?v=${new Date().getTime()}`);
-                if (!response.ok) response = await fetch(`/data/production-announcements.json?v=${new Date().getTime()}`);
-                if (!response.ok) throw new Error("File not found");
-                const data = await response.json();
+                const res = await fetchWithTimeout(`data/production-announcements.json?v=${APP_VERSION}`, {}, 8000);
+                if (!res.ok) return;
+                const data = await res.json();
+                const focus = data.projectFocus || [];
+                const anns = data.announcements || [];
+                if (!focus.length && !anns.length) return;
 
-                const annContainer = document.getElementById('production-announcements');
-                annContainer.innerHTML = '';
-                if (data.announcements && data.announcements.length > 0) {
-                    data.announcements.forEach(item => {
-                        annContainer.innerHTML += `
-                            <div class="flex items-start gap-2 leading-relaxed">
-                                <i class="${item.icon || 'fa-solid fa-angle-right'} text-[10px] mt-1 text-indigo-500"></i>
-                                <span>${item.text}</span>
-                            </div>`;
-                    });
-                } else {
-                    annContainer.innerHTML = '<span class="text-slate-400 text-[11px]">No active announcements.</span>';
-                }
+                document.getElementById('floorFocusList').innerHTML = focus.map(f => `
+                    <div class="p-2.5 rounded-xl bg-white/90 dark:bg-slate-800/80 border border-slate-200/75 dark:border-slate-700">
+                        <strong class="text-indigo-700 dark:text-indigo-300 block mb-0.5">${escHtml(f.title)}</strong>
+                        <p class="text-slate-600 dark:text-slate-300 leading-snug">${sanitizeSimpleHtml(f.description)}</p>
+                    </div>`).join('');
 
-                const focusContainer = document.getElementById('project-focus-area');
-                focusContainer.innerHTML = '';
-                if (data.projectFocus && data.projectFocus.length > 0) {
-                    data.projectFocus.forEach(item => {
-                        focusContainer.innerHTML += `
-                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800 flex flex-col justify-between">
-                                <h5 class="font-bold text-xs text-slate-800 dark:text-white mb-0.5">${item.title}</h5>
-                                <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">${item.description}</p>
-                            </div>`;
-                    });
-                } else {
-                    focusContainer.innerHTML = '<div class="p-3 text-xs text-slate-400 col-span-2">Standard operational workflows in focus.</div>';
-                }
+                document.getElementById('floorAnnouncementsList').innerHTML = anns.map(a => `
+                    <div class="flex items-start gap-2 text-slate-600 dark:text-slate-300">
+                        <i class="fa-solid fa-bullhorn text-amber-500 mt-0.5 text-[10px] shrink-0"></i>
+                        <span>${escHtml(a.text)}</span>
+                    </div>`).join('');
 
-            } catch (error) {
-                document.getElementById('production-announcements').innerHTML = '<span class="text-slate-400 text-[11px]">Announcements synchronized.</span>';
-                document.getElementById('project-focus-area').innerHTML = '<div class="p-3 text-xs text-slate-400 col-span-2">Regular production pipeline active.</div>';
+                document.getElementById('floorFocusCard').classList.remove('hidden');
+            } catch {}
+        }
+
+        function updateLiveShiftHUD() {
+            const now = new Date();
+            const ist = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+            const dow = ist.getDay(), cur = ist.getHours() + ist.getMinutes() / 60;
+            const iconEl = document.getElementById('liveShiftIcon'), titleEl = document.getElementById('liveShiftTitle');
+            const countEl = document.getElementById('liveShiftCountdown'), barEl = document.getElementById('liveShiftBar');
+            const clkEl = document.getElementById('metricsIstClock');
+            if (clkEl) clkEl.textContent = now.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: true });
+
+            if (dow === 0) {
+                iconEl.textContent = '🌴'; titleEl.textContent = 'Sunday • Production Floor Off'; countEl.textContent = 'Resumes Mon 8:30 AM';
+                barEl.style.width = '100%'; barEl.className = 'h-full rounded-full bg-slate-400'; return;
+            }
+            if (cur >= 8.5 && cur < 14.25) {
+                const remM = Math.round((16.5 - cur) * 60);
+                iconEl.textContent = '☀️'; titleEl.textContent = 'Morning Shift Active (8:30 AM – 4:30 PM)'; countEl.textContent = `${Math.floor(remM / 60)}h ${remM % 60}m left`;
+                barEl.style.width = `${Math.round(((cur - 8.5) / 8) * 100)}%`; barEl.className = 'shimmer-bar h-full rounded-full bg-gradient-to-r from-rose-500 to-amber-400';
+            } else if (cur >= 14.25 && cur <= 16.5) {
+                const remM = Math.round((21.5 - cur) * 60);
+                iconEl.textContent = '⚡'; titleEl.textContent = 'Overlap Window • Morning + Evening Active'; countEl.textContent = `Eve ends in ${Math.floor(remM / 60)}h ${remM % 60}m`;
+                barEl.style.width = `${Math.max(10, Math.round(((cur - 14.25) / 7.25) * 100))}%`; barEl.className = 'shimmer-bar h-full rounded-full bg-gradient-to-r from-rose-500 via-indigo-500 to-purple-500';
+            } else if (cur > 16.5 && cur <= 21.5) {
+                const remM = Math.round((21.5 - cur) * 60);
+                iconEl.textContent = '🌙'; titleEl.textContent = 'Evening Shift Active (2:15 PM – 9:30 PM)'; countEl.textContent = `${Math.floor(remM / 60)}h ${remM % 60}m left`;
+                barEl.style.width = `${Math.round(((cur - 14.25) / 7.25) * 100)}%`; barEl.className = 'shimmer-bar h-full rounded-full bg-gradient-to-r from-indigo-500 to-purple-500';
+            } else {
+                iconEl.textContent = '⏸️'; titleEl.textContent = 'Off-Shift Hours'; countEl.textContent = 'Next Shift: 8:30 AM'; barEl.style.width = '0%';
             }
         }
 
-        // SOP Library
-        async function loadSopLibrary() {
-            const container = document.getElementById('sop-library-content');
-            const filters = document.getElementById('sop-filters');
-            const search = document.getElementById('sop-search-input');
+        function computeSmartLastActiveDate() {
+            const todayIso = localISODate();
+            const lastWorkIso = localISODate(getLastWorkingDay());
+            const hasLastWork = allOutputs.some(r => r._iso === lastWorkIso);
+            if (hasLastWork) { smartLastActiveDate = lastWorkIso; return; }
+            const prior = allOutputs.find(r => r._iso && r._iso < todayIso);
+            smartLastActiveDate = prior ? prior._iso : lastWorkIso;
+        }
 
+        async function loadProductionData(manual = false) {
+            const icon = document.getElementById('syncIcon'); if (icon) icon.classList.add('fa-spin');
             try {
-                let response = await fetch(`data/sop-library.json?v=${new Date().getTime()}`);
-                if (!response.ok) response = await fetch(`/data/sop-library.json?v=${new Date().getTime()}`);
-                if (!response.ok) throw new Error("File not found");
-                const data = await response.json();
+                const res = await fetchWithTimeout(`${SCRIPT_URL}?action=getOutputs`, {}, 14000);
+                if (!res.ok) throw new Error();
+                const data = await res.json();
+                allOutputs = (Array.isArray(data) ? data : []).map(r => {
+                    const dt = parseSafeTimestamp(r.Timestamp);
+                    return { ...r, _dt: dt, _iso: dt ? localISODate(dt) : '' };
+                }).sort((a, b) => (b._dt?.getTime() || 0) - (a._dt?.getTime() || 0));
 
-                container.innerHTML = '';
-                filters.innerHTML = '<button class="filter-btn px-2.5 py-1 rounded-lg text-[10.5px] font-bold bg-indigo-600 text-white shadow-sm transition-all" data-category="all">All</button>';
+                computeSmartLastActiveDate();
+                if (!initialLoadDone) {
+                    const todayIso = localISODate();
+                    activeTimeframe = allOutputs.some(r => r._iso === todayIso) ? 'today' : 'lastDay';
+                    initialLoadDone = true;
+                }
+                setTimeframe(activeTimeframe);
 
-                data.categories.forEach(category => {
-                    const btn = document.createElement('button');
-                    btn.className = 'filter-btn px-2.5 py-1 rounded-lg text-[10.5px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 transition-all';
-                    btn.dataset.category = category.name;
-                    btn.textContent = category.name;
-                    filters.appendChild(btn);
+                // Refresh Output Tab personal stats if a user is already picked
+                const selUser = userNameDropdown.dataset.selectedValue;
+                if (selUser) { calculateUserStats(selUser); showLastEntryCard(selUser); }
 
-                    category.documents.forEach(doc => {
-                        const lastUpdated = new Date(doc.lastUpdated);
-                        const isNew = (new Date() - lastUpdated) / (1000 * 60 * 60 * 24) < 20;
+                document.getElementById('ribbon-sync').innerHTML = `<i class="fa-solid fa-satellite-dish text-emerald-500 mr-1"></i> Synced ${new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}`;
+                if (manual) showToast('Live production outputs synced!', 'success');
+            } catch (err) {
+                const msg = err?.name === 'AbortError' ? 'Sync timed out. Click refresh to retry.' : 'Unable to reach Production DB. Click refresh to retry.';
+                document.getElementById('projects-breakdown-list').innerHTML = `<div class="py-8 text-center text-rose-500 text-xs font-semibold">${escHtml(msg)}</div>`;
+                document.getElementById('top-performers-list').innerHTML = '<div class="py-6 text-center text-rose-500 text-xs">Sync unavailable</div>';
+                if (manual) showToast(msg, 'error');
+            } finally {
+                if (icon) icon.classList.remove('fa-spin');
+            }
+        }
 
-                        const a = document.createElement('a');
-                        a.href = doc.link || '#';
-                        a.target = '_blank';
-                        a.className = 'sop-item p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800 hover:border-indigo-300 flex items-center justify-between text-xs transition duration-150';
-                        a.dataset.category = category.name;
-                        a.dataset.title = doc.title.toLowerCase();
+        function setTimeframe(tf) {
+            activeTimeframe = tf;
+            document.querySelectorAll('.tf-btn').forEach(btn => btn.className = 'tf-btn px-2.5 py-1 rounded-lg transition-all text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white');
+            const activeBtn = document.getElementById(`tf-${tf}`);
+            if (activeBtn) activeBtn.className = 'tf-btn px-2.5 py-1 rounded-lg transition-all bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm';
 
-                        a.innerHTML = `
-                            <div class="flex items-center gap-2 min-w-0">
-                                <i class="fa-regular fa-file-lines text-indigo-500 text-sm"></i>
-                                <span class="font-bold text-slate-800 dark:text-slate-200 truncate">${doc.title}</span>
-                                ${isNew ? '<span class="px-1.5 py-0.5 rounded text-[8px] font-bold bg-emerald-100 text-emerald-700">NEW</span>' : ''}
+            ['today', 'lastDay', 'week'].forEach(k => {
+                const mb = document.getElementById(`tfm-${k}`);
+                if (mb) mb.className = k === tf ? 'px-2 py-0.5 rounded bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm' : 'px-2 py-0.5 rounded text-slate-500';
+            });
+
+            const today = new Date(), todayIso = localISODate(today), weekStart = getWeekStart();
+            let label = '';
+            if (tf === 'today') {
+                currentDataset = allOutputs.filter(r => r._iso === todayIso);
+                label = `Today • ${today.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' })}`;
+            } else if (tf === 'lastDay') {
+                const targetIso = smartLastActiveDate || localISODate(getLastWorkingDay());
+                currentDataset = allOutputs.filter(r => r._iso === targetIso);
+                const dObj = parseSafeTimestamp(targetIso + 'T00:00:00');
+                const isYesterday = targetIso === localISODate(getLastWorkingDay());
+                label = dObj ? `${isYesterday ? '' : 'Last • '}${dObj.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}` : targetIso;
+            } else {
+                const weekIso = localISODate(weekStart);
+                currentDataset = allOutputs.filter(r => r._iso && r._iso >= weekIso);
+                label = `Week of ${weekStart.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' })}`;
+            }
+            document.getElementById('ribbon-date').textContent = label;
+            document.getElementById('snapshot-date').textContent = label;
+            renderMetrics(); renderShiftComparison(); renderProjectsBreakdown(); renderLeaderboard();
+        }
+
+        function renderMetrics() {
+            const totalRecords = currentDataset.reduce((s, r) => s + (Number(r.RecordsCompleted) || 0), 0);
+            const totalHours = currentDataset.reduce((s, r) => s + parseHours(r.HoursWorked), 0);
+            const teamRph = totalHours > 0 ? totalRecords / totalHours : 0;
+            const producers = new Set(currentDataset.map(r => r.UserName).filter(Boolean)).size;
+            document.getElementById('ribbon-records').textContent = `${totalRecords.toLocaleString()} Recs`;
+            document.getElementById('ribbon-rph').textContent = `${teamRph.toFixed(1)} RPH`;
+            document.getElementById('today-records-total').textContent = totalRecords.toLocaleString();
+            document.getElementById('today-team-rph').textContent = teamRph.toFixed(1);
+            document.getElementById('snap-producers').textContent = producers;
+            document.getElementById('snap-hours').textContent = `${totalHours.toFixed(1)}h`;
+        }
+
+        function renderShiftComparison() {
+            const calc = (shiftName, prefix) => {
+                const rows = currentDataset.filter(r => String(r.Shift || '').toLowerCase() === shiftName.toLowerCase());
+                const recs = rows.reduce((s, r) => s + (Number(r.RecordsCompleted) || 0), 0);
+                const hrs = rows.reduce((s, r) => s + parseHours(r.HoursWorked), 0);
+                document.getElementById(`${prefix}-recs`).textContent = recs.toLocaleString();
+                document.getElementById(`${prefix}-rph`).textContent = (hrs > 0 ? recs / hrs : 0).toFixed(1);
+                document.getElementById(`${prefix}-users`).textContent = new Set(rows.map(r => r.UserName).filter(Boolean)).size;
+                document.getElementById(`${prefix}-hrs`).textContent = hrs.toFixed(1);
+            };
+            calc('Morning', 'morn'); calc('Evening', 'eve');
+        }
+
+        function clearProjSearch() {
+            const inp = document.getElementById('projSearch');
+            inp.value = ''; renderProjectsBreakdown(); inp.focus();
+        }
+
+        function renderProjectsBreakdown() {
+            const container = document.getElementById('projects-breakdown-list');
+            const query = (document.getElementById('projSearch').value || '').toLowerCase().trim();
+            document.getElementById('clearProjSearchBtn').classList.toggle('hidden', !query);
+
+            const totalAllRecs = currentDataset.reduce((s, r) => s + (Number(r.RecordsCompleted) || 0), 0);
+            const projMap = currentDataset.reduce((acc, r) => {
+                const name = r.ProjectName || 'General';
+                if (!acc[name]) acc[name] = { records: 0, hours: 0, users: new Set() };
+                acc[name].records += Number(r.RecordsCompleted) || 0;
+                acc[name].hours += parseHours(r.HoursWorked);
+                if (r.UserName) acc[name].users.add(r.UserName);
+                return acc;
+            }, {});
+            const list = Object.entries(projMap).map(([name, d]) => ({
+                name, records: d.records, producers: d.users.size,
+                share: totalAllRecs > 0 ? Math.round((d.records / totalAllRecs) * 100) : 0,
+                rph: d.hours > 0 ? d.records / d.hours : 0
+            })).filter(p => !query || p.name.toLowerCase().includes(query)).sort((a, b) => b.records - a.records);
+
+            document.getElementById('projCountBadge').textContent = list.length;
+            if (!list.length) {
+                container.innerHTML = `<div class="py-8 text-center text-slate-400 text-xs bg-white/60 dark:bg-slate-800/30 rounded-xl border border-dashed border-slate-200 dark:border-slate-800">${query ? 'No project matches your search.' : 'No output entries logged for this window yet.'}</div>`;
+                return;
+            }
+            const maxRec = Math.max(1, list[0].records);
+            container.innerHTML = list.map(p => {
+                const meta = getRphMeta(p.rph);
+                return `
+                    <div class="p-3 rounded-xl bg-white dark:bg-slate-800/75 border border-slate-200/75 dark:border-slate-700/70 flex flex-col gap-1.5 shadow-sm">
+                        <div class="flex items-center justify-between gap-2 text-xs">
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                <span class="font-bold text-slate-800 dark:text-white truncate">${escHtml(p.name)}</span>
+                                <span class="px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[9px] font-mono font-bold text-slate-500 shrink-0">${p.share}%</span>
                             </div>
-                            <span class="text-[9px] font-mono text-slate-400 shrink-0">v${doc.version || '1.0'}</span>
-                        `;
-                        container.appendChild(a);
-                    });
+                            <div class="flex items-center gap-1.5 shrink-0 font-mono">
+                                <span class="hidden sm:inline text-[10px] text-slate-400">${p.producers} staff</span>
+                                <span class="px-1.5 py-0.2 rounded border text-[9.5px] font-bold ${meta.cls}">${p.rph.toFixed(1)} RPH</span>
+                                <strong class="text-indigo-600 dark:text-indigo-400">${p.records.toLocaleString()}</strong>
+                            </div>
+                        </div>
+                        <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-900 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-indigo-500 via-blue-500 to-sky-400 transition-all duration-500" style="width:${Math.max(5, Math.round((p.records / maxRec) * 100))}%"></div></div>
+                    </div>`;
+            }).join('');
+        }
+
+        function setLeaderboardMode(mode) {
+            leaderboardMode = mode;
+            document.querySelectorAll('.lb-btn').forEach(b => b.className = 'lb-btn px-2 py-0.5 rounded text-slate-500');
+            const active = document.getElementById(`lb-${mode}`);
+            if (active) active.className = 'lb-btn px-2 py-0.5 rounded bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm';
+            renderLeaderboard();
+        }
+
+        function toggleLeaderboardLimit() {
+            leaderboardShowAll = !leaderboardShowAll;
+            document.getElementById('lbExpandBtn').textContent = leaderboardShowAll ? 'Show All' : 'Top 5';
+            renderLeaderboard();
+        }
+
+        function renderLeaderboard() {
+            const container = document.getElementById('top-performers-list');
+            const perfMap = currentDataset.reduce((acc, r) => {
+                if (!r.UserName) return acc;
+                if (!acc[r.UserName]) acc[r.UserName] = { records: 0, hours: 0, projects: new Set() };
+                acc[r.UserName].records += Number(r.RecordsCompleted) || 0;
+                acc[r.UserName].hours += parseHours(r.HoursWorked);
+                if (r.ProjectName) acc[r.UserName].projects.add(r.ProjectName);
+                return acc;
+            }, {});
+
+            let list = Object.entries(perfMap).map(([name, d]) => ({
+                name, records: d.records, projects: Array.from(d.projects), rph: d.hours > 0 ? d.records / d.hours : 0
+            }));
+            list = leaderboardMode === 'volume'
+                ? list.sort((a, b) => b.records - a.records)
+                : list.filter(u => u.records >= 10 && u.rph > 0).sort((a, b) => b.rph - a.rph);
+
+            const shown = leaderboardShowAll ? list : list.slice(0, 5);
+            if (!shown.length) {
+                container.innerHTML = `<div class="py-6 text-center text-slate-400 text-xs">${leaderboardMode === 'rph' ? 'Min 10 records required for Speed RPH ranking.' : 'No champions logged in this window yet.'}</div>`;
+                return;
+            }
+            const ord = (i) => i === 0 ? '1st' : (i === 1 ? '2nd' : (i === 2 ? '3rd' : `${i + 1}th`));
+            const rankCls = (i) => i === 0 ? 'rank-1' : (i === 1 ? 'rank-2' : (i === 2 ? 'rank-3' : 'rank-n'));
+            container.innerHTML = '';
+            shown.forEach((u, idx) => {
+                const div = document.createElement('div');
+                div.className = 'p-2.5 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between gap-2.5 cursor-pointer hover:border-indigo-400 hover:shadow-md transition active:scale-95';
+                div.onclick = () => celebrateChampion(u.name);
+                div.innerHTML = `
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-7 h-7 rounded-full flex items-center justify-center font-mono font-black text-[10px] shrink-0 ${rankCls(idx)}">${ord(idx)}</div>
+                        <div class="min-w-0"><h5 class="font-bold text-xs text-slate-800 dark:text-white truncate">${escHtml(u.name)}</h5><span class="text-[9.5px] text-slate-400 truncate block">${escHtml(u.projects.slice(0, 2).join(', ') || 'Production')}</span></div>
+                    </div>
+                    <div class="text-right shrink-0 font-mono">
+                        ${leaderboardMode === 'volume'
+                            ? `<strong class="text-xs text-indigo-600 dark:text-indigo-400 block">${u.records.toLocaleString()}</strong><span class="text-[9.5px] text-emerald-500 font-bold">${u.rph.toFixed(1)} RPH</span>`
+                            : `<strong class="text-xs text-emerald-600 dark:text-emerald-400 block">${u.rph.toFixed(1)} RPH</strong><span class="text-[9.5px] text-slate-400">${u.records.toLocaleString()} recs</span>`}
+                    </div>`;
+                container.appendChild(div);
+            });
+        }
+
+        function celebrateChampion(name) {
+            if (typeof confetti === 'function') confetti({ particleCount: 90, spread: 65, origin: { y: 0.68 }, zIndex: 99999 });
+            showToast(`Kudos to ${name}! 🎉`, 'success');
+        }
+
+        function copyMetricsSummary() {
+            const label = document.getElementById('snapshot-date').textContent;
+            const total = document.getElementById('today-records-total').textContent;
+            const rph = document.getElementById('today-team-rph').textContent;
+            const staff = document.getElementById('snap-producers').textContent;
+            const hrs = document.getElementById('snap-hours').textContent;
+            const mRec = document.getElementById('morn-recs').textContent;
+            const eRec = document.getElementById('eve-recs').textContent;
+            const txt = `PBL Production Snapshot (${label})\nTotal Records: ${total} | Team Avg RPH: ${rph}\nProducers: ${staff} | Logged Hrs: ${hrs}\nMorning: ${mRec} recs | Evening: ${eRec} recs`;
+            copyText(txt, 'Production Summary');
+        }
+
+        // =============================================================
+        // TAB 2: DAILY OUTPUT FORM ENGINE (Merged & Bug-Fixed)
+        // =============================================================
+        function saveDraft() {
+            if (!draftReady) return;
+            const rows = Array.from(entriesContainer.querySelectorAll('.project-entry')).map(card => ({
+                project: card.querySelector('.project-name-dropdown').dataset.selectedValue || '',
+                records: card.querySelector('.records-completed').value || '',
+                hours: card.querySelector('.hours-input').value || '0',
+                minutes: card.querySelector('.minutes-input').value || '0'
+            }));
+            const userName = userNameDropdown.dataset.selectedValue || '';
+            const pfCode = userNameDropdown.dataset.selectedPf || '';
+            const location = userNameDropdown.dataset.selectedLoc || '';
+            const shift = document.querySelector('input[name="Shift"]:checked')?.value || '';
+            const comments = document.getElementById('comments').value || '';
+            const hasData = rows.some(r => r.project || r.records) || comments.trim().length > 0;
+            if (!hasData) {
+                localStorage.removeItem(DRAFT_KEY);
+                document.getElementById('draftBadge').classList.add('hidden');
+                return;
+            }
+            const ts = Date.now();
+            localStorage.setItem(DRAFT_KEY, JSON.stringify({ ts, userName, pfCode, location, shift, comments, rows }));
+            const timeLbl = new Date(ts).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+            const badge = document.getElementById('draftBadge');
+            document.getElementById('draftBadgeText').textContent = userName ? `Draft: ${userName.split(' ')[0]} • ${timeLbl}` : `Draft • ${timeLbl}`;
+            badge.classList.remove('hidden'); badge.classList.add('flex');
+        }
+
+        function restoreDraftIfAny() {
+            try {
+                const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+                if (!draft || !Array.isArray(draft.rows) || !draft.rows.length) return false;
+                if (draft.ts && (Date.now() - draft.ts > DRAFT_TTL_MS)) {
+                    localStorage.removeItem(DRAFT_KEY);
+                    return false;
+                }
+                if (/^(UK\/|DDN)/i.test(String(draft.pfCode || '')) || (draft.location && String(draft.location).toLowerCase() !== 'noida')) {
+                    localStorage.removeItem(DRAFT_KEY);
+                    return false;
+                }
+                if (draft.userName) {
+                    const code = getShortCode(draft.pfCode);
+                    const locTag = draft.location ? ` • ${draft.location === 'Dehradun' ? 'DDN' : 'Noida'}` : '';
+                    userNameDropdown.querySelector('.dropdown-selected-option span').textContent = code ? `${draft.userName} (${code}${locTag})` : draft.userName;
+                    userNameDropdown.dataset.selectedValue = draft.userName;
+                    userNameDropdown.dataset.selectedPf = draft.pfCode || '';
+                    userNameDropdown.dataset.selectedLoc = draft.location || '';
+                    onUserSelected(draft.userName, draft.pfCode || '', true);
+                }
+                if (draft.shift) {
+                    const rad = document.querySelector(`input[name="Shift"][value="${draft.shift}"]`);
+                    if (rad) { rad.checked = true; applyShiftTheme(draft.shift); }
+                }
+                if (draft.comments) {
+                    document.getElementById('comments').value = draft.comments;
+                    updateCommentsCounter();
+                    if (/--\s*Training Entry\s*--/i.test(draft.comments)) {
+                        document.getElementById('work-mode-toggle').checked = true;
+                        syncWorkModeUI(true);
+                    }
+                }
+                entriesContainer.innerHTML = '';
+                draft.rows.forEach((r, idx) => {
+                    addProjectEntry(idx === 0);
+                    const card = entriesContainer.lastElementChild;
+                    if (r.project) {
+                        const dd = card.querySelector('.project-name-dropdown');
+                        dd.querySelector('.dropdown-selected-option span').textContent = r.project;
+                        dd.dataset.selectedValue = r.project;
+                    }
+                    card.querySelector('.records-completed').value = r.records || '';
+                    card.querySelector('.hours-input').value = Math.min(14, Math.max(0, parseInt(r.hours, 10) || 0));
+                    card.querySelector('.minutes-input').value = Math.min(59, Math.max(0, parseInt(r.minutes, 10) || 0));
+                    card.querySelector('.records-completed').dispatchEvent(new Event('input'));
                 });
+                const timeLbl = draft.ts ? new Date(draft.ts).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true }) : '';
+                document.getElementById('draftBadgeText').textContent = draft.userName ? `Draft: ${draft.userName.split(' ')[0]}${timeLbl ? ' • ' + timeLbl : ''}` : 'Draft Restored';
+                const badge = document.getElementById('draftBadge');
+                badge.classList.remove('hidden'); badge.classList.add('flex');
+                return true;
+            } catch { return false; }
+        }
 
-                // Filter button triggers
-                filters.addEventListener('click', (e) => {
-                    if (e.target.classList.contains('filter-btn')) {
-                        const cat = e.target.dataset.category;
-                        filters.querySelectorAll('.filter-btn').forEach(b => {
-                            b.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
-                            b.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
-                        });
-                        e.target.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+        function discardDraft() {
+            localStorage.removeItem(DRAFT_KEY);
+            document.getElementById('draftBadge').classList.add('hidden');
+            document.getElementById('comments').value = '';
+            updateCommentsCounter();
+            document.getElementById('work-mode-toggle').checked = false;
+            syncWorkModeUI(false);
+            entriesContainer.innerHTML = '';
+            addProjectEntry(true);
+            showToast('Draft cleared', 'success');
+        }
 
-                        document.querySelectorAll('.sop-item').forEach(item => {
-                            item.style.display = (cat === 'all' || item.dataset.category === cat) ? 'flex' : 'none';
+        function setupCustomDropdown(container, options, isUserDropdown = false) {
+            const selectedOptionEl = container.querySelector('.dropdown-selected-option span');
+            const optionsListEl = container.querySelector('.dropdown-options-list');
+            selectedOptionEl.textContent = isUserDropdown ? '-- Select Your Name --' : '-- Select Project --';
+            optionsListEl.innerHTML = '';
+
+            const searchWrap = document.createElement('div');
+            searchWrap.className = 'sticky -top-1.5 z-10 bg-white dark:bg-slate-900 pt-1.5 pb-1.5 -mx-1.5 px-1.5 mb-1 border-b border-slate-100 dark:border-slate-800';
+            const searchInput = document.createElement('input');
+            searchInput.type = 'text';
+            searchInput.placeholder = isUserDropdown ? 'Search Noida HQ Name or PF...' : 'Search project...';
+            searchInput.className = 'w-full p-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-800 dark:text-white text-xs outline-none focus:border-indigo-500';
+            searchWrap.appendChild(searchInput);
+            optionsListEl.appendChild(searchWrap);
+
+            if (isUserDropdown) {
+                options.forEach(emp => {
+                    const cleanName = emp.fullName || String(emp.name || '').split(' (PF:')[0].trim();
+                    const pfFull = String(emp.pfCode || emp.code || '').trim();
+                    const code = getShortCode(pfFull);
+                    const display = code ? `${cleanName} (PF: ${code})` : cleanName;
+                    const item = document.createElement('div');
+                    item.className = 'dropdown-option-item text-slate-700 dark:text-slate-200 font-medium flex items-center justify-between gap-2';
+                    item.innerHTML = `<span class="truncate">${escHtml(cleanName)}</span><span class="font-mono text-[10.5px] text-indigo-500 dark:text-indigo-400 shrink-0">${escHtml(pfFull || 'N/A')}</span>`;
+                    item.dataset.display = display;
+                    item.dataset.value = cleanName;
+                    item.dataset.pf = pfFull;
+                    item.dataset.loc = 'Noida';
+                    optionsListEl.appendChild(item);
+                });
+            } else if (options.citrix !== undefined) {
+                const addCat = (title, items) => {
+                    if (!items || !items.length) return;
+                    const header = document.createElement('div');
+                    header.className = 'dropdown-category-header'; header.textContent = title;
+                    optionsListEl.appendChild(header);
+                    items.forEach(opt => {
+                        const item = document.createElement('div');
+                        item.className = 'dropdown-option-item text-slate-700 dark:text-slate-200 font-medium';
+                        item.textContent = opt; item.dataset.value = opt; item.dataset.display = opt;
+                        optionsListEl.appendChild(item);
+                    });
+                };
+                addCat('Citrix Projects', options.citrix);
+                addCat('Non-Citrix Projects', options.nonCitrix);
+            }
+
+            container.querySelector('.dropdown-selected-option').onclick = (e) => {
+                e.stopPropagation();
+                document.querySelectorAll('.dropdown-options-list').forEach(l => { if (l !== optionsListEl) l.classList.add('hidden'); });
+                optionsListEl.classList.toggle('hidden');
+                if (!optionsListEl.classList.contains('hidden')) {
+                    searchInput.value = '';
+                    optionsListEl.querySelectorAll('.dropdown-option-item').forEach(i => i.style.display = '');
+                    searchInput.focus();
+                }
+            };
+
+            optionsListEl.onclick = (e) => {
+                const item = e.target.closest('.dropdown-option-item');
+                if (!item) return;
+                selectedOptionEl.textContent = item.dataset.display || item.dataset.value;
+                container.dataset.selectedValue = item.dataset.value;
+                if (isUserDropdown) {
+                    container.dataset.selectedPf = item.dataset.pf || '';
+                    container.dataset.selectedLoc = item.dataset.loc || '';
+                    onUserSelected(item.dataset.value, item.dataset.pf || '', false);
+                }
+                optionsListEl.classList.add('hidden');
+                saveDraft();
+            };
+
+            searchInput.oninput = () => {
+                const f = searchInput.value.toLowerCase();
+                optionsListEl.querySelectorAll('.dropdown-option-item').forEach(i => {
+                    const hay = (i.dataset.display + ' ' + i.textContent).toLowerCase();
+                    i.style.display = hay.includes(f) ? '' : 'none';
+                });
+            };
+            searchInput.onkeydown = (e) => {
+                const visible = Array.from(optionsListEl.querySelectorAll('.dropdown-option-item')).filter(o => o.style.display !== 'none');
+                if (!visible.length) return;
+                const active = optionsListEl.querySelector('.dropdown-option-item.active');
+                let idx = active ? visible.indexOf(active) : -1;
+                if (e.key === 'ArrowDown') { e.preventDefault(); idx = (idx + 1) % visible.length; }
+                else if (e.key === 'ArrowUp') { e.preventDefault(); idx = (idx - 1 + visible.length) % visible.length; }
+                else if (e.key === 'Enter') { e.preventDefault(); (idx > -1 ? visible[idx] : visible[0]).click(); return; }
+                else return;
+                if (active) active.classList.remove('active');
+                visible[idx].classList.add('active');
+                visible[idx].scrollIntoView({ block: 'nearest' });
+            };
+        }
+
+        async function populateEmployeeList() {
+            const seen = new Set();
+            const isNoidaEmployee = (pf, location) => {
+                const loc = String(location || '').trim().toLowerCase();
+                if (loc && loc !== 'noida') return false;
+                if (/^(UK\/|DDN)/i.test(String(pf || '').trim())) return false;
+                return true;
+            };
+            const add = (emp) => {
+                if (!emp.fullName) return;
+                const pf = String(emp.pfCode || '').trim();
+                if (!isNoidaEmployee(pf, emp.location)) return;
+                const normName = emp.fullName.toLowerCase().replace(/\s+/g, ' ').trim();
+                const key = pf ? `pf:${pf.toLowerCase()}` : `nm:${normName}`;
+                if (seen.has(key)) return;
+                if (!pf && employeeOptionsCache.some(x => x.fullName.toLowerCase() === normName)) return;
+                seen.add(key);
+                employeeOptionsCache.push({ fullName: emp.fullName.trim(), pfCode: pf, location: 'Noida' });
+            };
+            try {
+                const loc = await fetchWithTimeout(`data/employees.json?v=${APP_VERSION}`, {}, 8000);
+                if (loc.ok) {
+                    const arr = await loc.json();
+                    arr.forEach(e => add({ fullName: e.fullName, pfCode: e.pfCode || '', location: e.location || '' }));
+                }
+            } catch {}
+            try {
+                const res = await fetchWithTimeout(`${SCRIPT_URL}?action=getEmployeeList`, {}, 10000);
+                const json = await res.json();
+                const raw = Array.isArray(json) ? json : (json.employees || json.data || []);
+                raw.forEach(e => {
+                    if (typeof e === 'string') {
+                        const pfMatch = e.match(/\(PF:\s*([^)•]+)/i);
+                        add({ fullName: e.split(' (PF:')[0].trim(), pfCode: pfMatch ? pfMatch[1].trim() : '', location: '' });
+                    } else {
+                        const rawName = String(e.fullName || e.name || '');
+                        const pfMatch = rawName.match(/\(PF:\s*([^)•]+)/i);
+                        add({
+                            fullName: rawName.split(' (PF:')[0].trim(),
+                            pfCode: e.pfCode || e.code || (pfMatch ? pfMatch[1].trim() : ''),
+                            location: e.location || ''
                         });
                     }
                 });
+            } catch {}
+            employeeOptionsCache.sort((a, b) => a.fullName.localeCompare(b.fullName));
+            setupCustomDropdown(userNameDropdown, employeeOptionsCache, true);
+        }
 
-                // Search trigger
-                search.addEventListener('input', () => {
-                    const q = search.value.toLowerCase();
-                    document.querySelectorAll('.sop-item').forEach(item => {
-                        item.style.display = item.dataset.title.includes(q) ? 'flex' : 'none';
-                    });
-                });
-
-            } catch (e) {
-                container.innerHTML = '<div class="p-3 text-center text-slate-400 text-xs">SOP guidelines updated in direct client workflows.</div>';
+        async function populateProjectList() {
+            const citrixNames = ["GDP 116 (DB)", "GDP 116 (RD)", "GDP 116 (POS)", "GDP 116 (Fullna)", "GDP 116 (Base)", "GDP 116 (SVC)", "PDE", "GDP 189 (Main Class)", "GDP 189 (Prio Comp)", "GDP 189 (Prio Completion)", "GDP 189 (Completion)", "GDP 200"];
+            try {
+                const res = await fetchWithTimeout(`${SCRIPT_URL}?action=getProjectList`, {}, 10000);
+                const allProjects = await res.json();
+                projectOptionsCache.citrix = allProjects.filter(p => citrixNames.includes(p)).sort();
+                projectOptionsCache.nonCitrix = allProjects.filter(p => !citrixNames.includes(p)).sort();
+            } catch {
+                projectOptionsCache.citrix = ["GDP 116 (DB)", "GDP 116 (RD)", "GDP 189 (Main Class)", "GDP 200", "PDE"];
+                projectOptionsCache.nonCitrix = ["Generali Life", "Generali Non-Life", "Data Cleansing", "General Support"];
             }
         }
 
-        // Easter Egg (Typing 'v-i-k-a-s' opens leader dashboard)
-        function setupEasterEgg() {
-            const secret = ['v', 'i', 'k', 'a', 's'];
-            let seq = [];
+        function onUserSelected(userName, pfCode = '', skipShiftRestore = false) {
+            document.getElementById('sidebar-hint-card').classList.add('hidden');
+            if (!skipShiftRestore) {
+                try {
+                    const saved = JSON.parse(localStorage.getItem(`pbl_userDefaults_${pfCode || userName}`) || 'null');
+                    if (saved && saved.shift) {
+                        const rad = document.querySelector(`input[name="Shift"][value="${saved.shift}"]`);
+                        if (rad) { rad.checked = true; applyShiftTheme(saved.shift); }
+                    }
+                } catch {}
+            }
+            calculateUserStats(userName);
+            showLastEntryCard(userName);
+        }
+
+        function calculateUserStats(userName) {
+            const card = document.getElementById('personal-stats-card');
+            const weekIso = localISODate(getWeekStart());
+            const entries = allOutputs.filter(e => e.UserName === userName && e._iso && e._iso >= weekIso);
+            if (!entries.length) { card.classList.add('hidden'); return; }
+            let totalRecs = 0, totalHrs = 0, bestRph = 0;
+            entries.forEach(e => {
+                const r = Number(e.RecordsCompleted) || 0, h = parseHours(e.HoursWorked);
+                totalRecs += r; totalHrs += h; if (h > 0 && r / h > bestRph) bestRph = r / h;
+            });
+            document.getElementById('welcome-message').textContent = `Welcome back, ${userName.split(' ')[0]}! 🔥`;
+            card.classList.remove('hidden');
+            animateCountUp(document.getElementById('best-rph'), bestRph, true);
+            animateCountUp(document.getElementById('avg-rph'), totalHrs > 0 ? totalRecs / totalHrs : 0, true);
+            animateCountUp(document.getElementById('week-recs'), totalRecs, false);
+        }
+
+        function showLastEntryCard(userName) {
+            const card = document.getElementById('quick-add-card');
+            const userEntries = allOutputs.filter(e => e.UserName === userName);
+            if (!userEntries.length) { card.classList.add('hidden'); return; }
+            const last = userEntries[0];
+            document.getElementById('last-project-date').textContent = last._dt ? `On ${last._dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}` : '--';
+            document.getElementById('last-project-name').textContent = last.ProjectName;
+            document.getElementById('last-project-records').textContent = (Number(last.RecordsCompleted) || 0).toLocaleString();
+            document.getElementById('last-project-time').textContent = last.HoursWorked || '0 hr';
+            document.getElementById('add-again-btn').onclick = () => quickAssignProject(last.ProjectName);
+
+            const others = [...new Set(userEntries.map(e => e.ProjectName))].filter(p => p && p !== last.ProjectName).slice(0, 4);
+            const otherWrap = document.getElementById('other-projects-wrapper'), listEl = document.getElementById('quick-projects-list');
+            listEl.innerHTML = '';
+            if (others.length) {
+                others.forEach(p => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'px-2.5 py-1 rounded-full bg-white hover:bg-indigo-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10px] font-bold text-slate-600 dark:text-slate-300 transition';
+                    btn.textContent = p;
+                    btn.onclick = () => quickAssignProject(p);
+                    listEl.appendChild(btn);
+                });
+                otherWrap.classList.remove('hidden');
+            } else otherWrap.classList.add('hidden');
+            card.classList.remove('hidden');
+        }
+
+        function quickAssignProject(projectName) {
+            let targetEntry = Array.from(entriesContainer.querySelectorAll('.project-entry')).find(ent => !ent.querySelector('.project-name-dropdown').dataset.selectedValue);
+            if (!targetEntry) { addProjectEntry(false); targetEntry = entriesContainer.lastElementChild; }
+            const dd = targetEntry.querySelector('.project-name-dropdown');
+            dd.querySelector('.dropdown-selected-option span').textContent = projectName;
+            dd.dataset.selectedValue = projectName;
+            targetEntry.querySelector('.records-completed').focus();
+            saveDraft();
+            showToast(`Added "${projectName}"`, 'success');
+        }
+
+        function checkSavedUser() {
+            try {
+                const saved = JSON.parse(localStorage.getItem('pbl_output_last_user_v2') || 'null');
+                const fallbackName = localStorage.getItem('pbl_output_last_user');
+                const name = saved?.name || fallbackName;
+                if (name) {
+                    const btn = document.getElementById('autoFillBtn');
+                    document.getElementById('autoFillLabel').textContent = `Auto-fill: ${name.split(' ')[0]}`;
+                    btn.classList.remove('hidden'); btn.classList.add('flex');
+                }
+            } catch {}
+        }
+
+        function applySavedUser() {
+            try {
+                const saved = JSON.parse(localStorage.getItem('pbl_output_last_user_v2') || 'null');
+                const name = saved?.name || localStorage.getItem('pbl_output_last_user');
+                const pf = saved?.pfCode || '';
+                const loc = saved?.location || '';
+                if (!name) return;
+                if (/^(UK\/|DDN)/i.test(String(pf)) || (loc && String(loc).toLowerCase() !== 'noida')) {
+                    localStorage.removeItem('pbl_output_last_user_v2');
+                    localStorage.removeItem('pbl_output_last_user');
+                    document.getElementById('autoFillBtn')?.classList.add('hidden');
+                    return;
+                }
+                const code = getShortCode(pf);
+                userNameDropdown.querySelector('.dropdown-selected-option span').textContent = code ? `${name} (PF: ${code})` : name;
+                userNameDropdown.dataset.selectedValue = name;
+                userNameDropdown.dataset.selectedPf = pf;
+                userNameDropdown.dataset.selectedLoc = loc;
+                onUserSelected(name, pf, false);
+                saveDraft();
+                showToast(`Profile loaded: ${name.split(' ')[0]}`, 'success');
+            } catch {}
+        }
+
+        // Scoped ONLY to #outputView & #outputRibbon (Never pollutes Live Metrics!)
+        function applyShiftTheme(shiftVal) {
+            const isEve = shiftVal === 'Evening';
+            document.getElementById('outputView').classList.toggle('evening-theme', isEve);
+            document.getElementById('outputRibbon').classList.toggle('evening-theme', isEve);
+            startShiftTimer(shiftVal);
+        }
+
+        function startShiftTimer(shiftVal) {
+            clearInterval(shiftInterval);
+            const spentEl = document.getElementById('timer-hud-spent-value');
+            const leftEl = document.getElementById('timer-hud-left-value');
+            const leftLbl = document.getElementById('timer-hud-left-lbl');
+            const emojiEl = document.getElementById('timer-hud-emoji');
+            const endEl = document.getElementById('timer-hud-end-time');
+            const barEl = document.getElementById('timer-hud-progress-fill');
+
+            const isMorning = shiftVal === 'Morning';
+            emojiEl.textContent = isMorning ? '☀️' : '🌙';
+            const startSec = isMorning ? (8 * 3600 + 30 * 60) : (14 * 3600 + 15 * 60);
+            const endSec = isMorning ? (16 * 3600 + 30 * 60) : (21 * 3600 + 30 * 60);
+            const totalSec = endSec - startSec;
+            endEl.textContent = isMorning ? '• 8:30 AM – 4:30 PM IST' : '• 2:15 PM – 9:30 PM IST';
+
+            const fmt = (sec) => {
+                const s = Math.max(0, Math.floor(sec));
+                return `${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+            };
+
+            const update = () => {
+                const ist = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+                const nowSec = ist.getHours() * 3600 + ist.getMinutes() * 60 + ist.getSeconds();
+                if (nowSec < startSec) {
+                    spentEl.textContent = 'Not Started';
+                    leftLbl.textContent = 'Starts in:';
+                    leftEl.textContent = fmt(startSec - nowSec);
+                    barEl.style.width = '0%';
+                } else if (nowSec >= endSec) {
+                    spentEl.textContent = 'Completed';
+                    leftLbl.textContent = 'Ended:';
+                    leftEl.textContent = isMorning ? '4:30 PM' : '9:30 PM';
+                    barEl.style.width = '100%';
+                } else {
+                    const elapsed = nowSec - startSec;
+                    spentEl.textContent = fmt(elapsed);
+                    leftLbl.textContent = 'Left:';
+                    leftEl.textContent = fmt(endSec - nowSec);
+                    barEl.style.width = `${Math.min(100, (elapsed / totalSec) * 100)}%`;
+                }
+            };
+            update();
+            shiftInterval = setInterval(update, 1000);
+        }
+
+        function syncWorkModeUI(isTrain) {
+            const pill = document.getElementById('work-mode-pill');
+            const liveLbl = document.getElementById('mode-live-lbl');
+            const trainLbl = document.getElementById('mode-train-lbl');
+            pill.className = isTrain
+                ? 'h-10 px-3 rounded-xl bg-slate-200/80 dark:bg-slate-800 border border-slate-400/70 dark:border-slate-600 flex items-center justify-between transition-colors'
+                : 'h-10 px-3 rounded-xl bg-emerald-50/85 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 flex items-center justify-between transition-colors';
+            liveLbl.className = isTrain ? 'text-[11px] font-bold text-slate-400 cursor-pointer' : 'text-[11px] font-extrabold text-emerald-700 dark:text-emerald-400 cursor-pointer';
+            trainLbl.className = isTrain ? 'text-[11px] font-extrabold text-slate-700 dark:text-slate-200 cursor-pointer' : 'text-[11px] font-bold text-slate-400 cursor-pointer';
+        }
+
+        function updateCommentsCounter() {
+            const len = document.getElementById('comments').value.length;
+            const badge = document.getElementById('commentsCharBadge');
+            if (badge) badge.textContent = `${len} / 500`;
+        }
+
+        function setupWorkModeSwitch() {
+            const toggle = document.getElementById('work-mode-toggle');
+            const liveLbl = document.getElementById('mode-live-lbl');
+            const trainLbl = document.getElementById('mode-train-lbl');
+            const comments = document.getElementById('comments');
+            const marker = '-- Training Entry --';
+            const regex = /--\s*Training Entry\s*--/gi;
+
+            const sync = () => {
+                const isTrain = toggle.checked;
+                syncWorkModeUI(isTrain);
+                const clean = comments.value.replace(regex, '').trim();
+                comments.value = isTrain ? (clean ? `${clean}\n${marker}` : marker) : clean;
+                updateCommentsCounter();
+                saveDraft();
+            };
+            toggle.addEventListener('change', sync);
+            liveLbl.onclick = () => { if (toggle.checked) { toggle.checked = false; sync(); } };
+            trainLbl.onclick = () => { if (!toggle.checked) { toggle.checked = true; sync(); } };
+        }
+
+        function addProjectEntry(isFirst = false) {
+            const card = document.createElement('div');
+            card.className = 'project-entry relative p-3.5 sm:p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/85 dark:border-slate-800 flex flex-col gap-3 shadow-sm';
+            card.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span class="entry-badge text-[9.5px] font-mono font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 text-slate-500 border border-slate-200 dark:border-slate-700">Project #1</span>
+                    <div class="flex items-center gap-2">
+                        <span class="live-rph-preview hidden px-2 py-0.5 rounded-full text-[10px] font-mono font-black border"></span>
+                        ${!isFirst ? '<button type="button" class="remove-project-btn w-6 h-6 rounded-full bg-rose-50 hover:bg-rose-500 text-rose-500 hover:text-white dark:bg-rose-500/15 flex items-center justify-center text-[10px] transition"><i class="fa-solid fa-xmark"></i></button>' : ''}
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                    <div class="sm:col-span-7">
+                        <label class="block text-[9.5px] font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Project Name <span class="text-rose-500">*</span></label>
+                        <div class="custom-dropdown-container project-name-dropdown relative" tabindex="0">
+                            <div class="dropdown-selected-option h-10 px-3 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-white flex items-center justify-between cursor-pointer hover:border-slate-400 transition">
+                                <span class="truncate">-- Select Project --</span><i class="fa-solid fa-chevron-down text-[10px] text-slate-400 shrink-0 ml-2"></i>
+                            </div>
+                            <div class="dropdown-options-list hidden absolute top-[calc(100%+6px)] left-0 right-0 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-2xl z-50 max-h-52 overflow-y-auto custom-scroll p-1.5"></div>
+                        </div>
+                    </div>
+                    <div class="sm:col-span-5">
+                        <label class="block text-[9.5px] font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Records <span class="text-rose-500">*</span></label>
+                        <input type="number" min="1" required placeholder="e.g. 240" class="records-completed w-full h-10 px-3 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 font-mono font-bold text-sm text-slate-800 dark:text-white outline-none focus:border-indigo-500 transition">
+                    </div>
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                        <label class="text-[9.5px] font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Duration <span class="text-rose-500">*</span></label>
+                        <div class="flex items-center gap-1">
+                            <button type="button" data-preset-h="1" data-preset-m="0" class="time-preset px-2 py-0.5 rounded-md bg-white hover:bg-indigo-600 hover:text-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[9.5px] font-mono font-bold text-slate-500 dark:text-slate-300 transition">1h</button>
+                            <button type="button" data-preset-h="2" data-preset-m="0" class="time-preset px-2 py-0.5 rounded-md bg-white hover:bg-indigo-600 hover:text-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[9.5px] font-mono font-bold text-slate-500 dark:text-slate-300 transition">2h</button>
+                            <button type="button" data-preset-h="3" data-preset-m="30" class="time-preset px-2 py-0.5 rounded-md bg-white hover:bg-indigo-600 hover:text-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[9.5px] font-mono font-bold text-slate-500 dark:text-slate-300 transition">3h 30m</button>
+                            <button type="button" data-preset-h="7" data-preset-m="0" class="time-preset px-2 py-0.5 rounded-md bg-white hover:bg-indigo-600 hover:text-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[9.5px] font-mono font-bold text-slate-500 dark:text-slate-300 transition">7h</button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5 p-2 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+                        <div class="flex items-center justify-between gap-1 px-1">
+                            <button type="button" class="adjust-btn w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-bold text-slate-600 dark:text-slate-300 hover:border-indigo-500 transition active:scale-90" data-target="hours" data-action="minus">−</button>
+                            <div class="text-center"><input type="number" min="0" max="14" value="0" class="hours-input w-10 text-center bg-transparent font-mono font-black text-lg text-shift outline-none"><span class="text-[10px] font-mono text-slate-400">hr</span></div>
+                            <button type="button" class="adjust-btn w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-bold text-slate-600 dark:text-slate-300 hover:border-indigo-500 transition active:scale-90" data-target="hours" data-action="plus">+</button>
+                        </div>
+                        <div class="flex items-center justify-between gap-1 px-1 border-l border-slate-200 dark:border-slate-700 pl-2.5">
+                            <button type="button" class="adjust-btn w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-bold text-slate-600 dark:text-slate-300 hover:border-indigo-500 transition active:scale-90" data-target="minutes" data-action="minus">−</button>
+                            <div class="text-center"><input type="number" min="0" max="59" value="0" class="minutes-input w-10 text-center bg-transparent font-mono font-black text-lg text-shift outline-none"><span class="text-[10px] font-mono text-slate-400">min</span></div>
+                            <button type="button" class="adjust-btn w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-bold text-slate-600 dark:text-slate-300 hover:border-indigo-500 transition active:scale-90" data-target="minutes" data-action="plus">+</button>
+                        </div>
+                    </div>
+                </div>`;
+            entriesContainer.appendChild(card);
+            setupCustomDropdown(card.querySelector('.project-name-dropdown'), projectOptionsCache, false);
+            wireEntryControls(card);
+            renumberEntries();
+            updateLiveTotalsPreview();
+        }
+
+        function normalizeDuration(rawH, rawM) {
+            let totalMins = Math.max(0, (parseInt(rawH, 10) || 0) * 60 + (parseInt(rawM, 10) || 0));
+            totalMins = Math.min(14 * 60 + 59, totalMins);
+            return { hrs: Math.floor(totalMins / 60), mins: totalMins % 60, totalMins };
+        }
+
+        function wireEntryControls(card) {
+            const recInput = card.querySelector('.records-completed');
+            const hrsInput = card.querySelector('.hours-input');
+            const minInput = card.querySelector('.minutes-input');
+            const rphBadge = card.querySelector('.live-rph-preview');
+            const removeBtn = card.querySelector('.remove-project-btn');
+
+            const refreshCardRph = () => {
+                const recs = Math.max(0, parseFloat(recInput.value) || 0);
+                const { totalMins } = normalizeDuration(hrsInput.value, minInput.value);
+                const totalH = totalMins / 60;
+                if (recs > 0 && totalH > 0) {
+                    const rph = recs / totalH;
+                    const meta = getRphMeta(rph);
+                    rphBadge.className = `live-rph-preview px-2 py-0.5 rounded-full text-[10px] font-mono font-black border ${meta.cls}`;
+                    rphBadge.textContent = `${meta.emoji} ${rph.toFixed(1)} RPH`;
+                } else {
+                    rphBadge.className = 'live-rph-preview hidden px-2 py-0.5 rounded-full text-[10px] font-mono font-black border';
+                }
+                updateLiveTotalsPreview();
+                saveDraft();
+            };
+
+            // Proper Hour Carry (+55 -> +1h 0m, 0 - 5 -> -1h 55m)
+            const adjust = (target, action) => {
+                let h = Math.max(0, parseInt(hrsInput.value, 10) || 0);
+                let m = Math.max(0, parseInt(minInput.value, 10) || 0);
+                if (target === 'hours') {
+                    h = action === 'plus' ? Math.min(14, h + 1) : Math.max(0, h - 1);
+                } else {
+                    let total = h * 60 + m + (action === 'plus' ? 5 : -5);
+                    total = Math.max(0, Math.min(14 * 60 + 55, total));
+                    h = Math.floor(total / 60);
+                    m = total % 60;
+                }
+                hrsInput.value = h;
+                minInput.value = m;
+                refreshCardRph();
+            };
+
+            card.querySelectorAll('.adjust-btn').forEach(btn => {
+                let to, iv;
+                const start = (e) => { e.preventDefault(); adjust(btn.dataset.target, btn.dataset.action); to = setTimeout(() => { iv = setInterval(() => adjust(btn.dataset.target, btn.dataset.action), 110); }, 350); };
+                const stop = () => { clearTimeout(to); clearInterval(iv); };
+                btn.addEventListener('mousedown', start); btn.addEventListener('mouseup', stop); btn.addEventListener('mouseleave', stop);
+                btn.addEventListener('touchstart', start); btn.addEventListener('touchend', stop);
+            });
+            card.querySelectorAll('.time-preset').forEach(btn => {
+                btn.onclick = () => { hrsInput.value = btn.dataset.presetH; minInput.value = btn.dataset.presetM; refreshCardRph(); };
+            });
+            [recInput, hrsInput, minInput].forEach(el => {
+                el.addEventListener('input', refreshCardRph);
+                el.addEventListener('keydown', (e) => { if (e.key === 'Enter') e.preventDefault(); });
+            });
+            if (removeBtn) removeBtn.onclick = () => { card.remove(); renumberEntries(); updateLiveTotalsPreview(); saveDraft(); };
+        }
+
+        function renumberEntries() {
+            const entries = entriesContainer.querySelectorAll('.project-entry');
+            entries.forEach((el, idx) => { el.querySelector('.entry-badge').textContent = `Project #${idx + 1}`; });
+            document.getElementById('live-entry-count').textContent = `${entries.length} Project${entries.length === 1 ? '' : 's'}`;
+        }
+
+        function updateLiveTotalsPreview() {
+            let totalRecs = 0, totalMins = 0;
+            entriesContainer.querySelectorAll('.project-entry').forEach(card => {
+                totalRecs += Math.max(0, parseFloat(card.querySelector('.records-completed').value) || 0);
+                totalMins += normalizeDuration(card.querySelector('.hours-input').value, card.querySelector('.minutes-input').value).totalMins;
+            });
+            document.getElementById('live-total-recs').textContent = Math.round(totalRecs).toLocaleString();
+            document.getElementById('live-total-time').textContent = `${Math.floor(totalMins / 60)}h ${totalMins % 60}m`;
+            document.getElementById('live-total-rph').textContent = totalMins > 0 ? (totalRecs / (totalMins / 60)).toFixed(1) : '0.0';
+            const pct = Math.min(100, Math.round((totalMins / (7 * 60)) * 100));
+            document.getElementById('targetHoursPct').textContent = `${pct}%`;
+            document.getElementById('targetHoursBar').style.width = `${pct}%`;
+        }
+
+        function showConfirmationModal(queue) {
+            const entries = queue.map(q => q.payload);
+            const isTraining = entries[0].Comments.includes('-- Training Entry --');
+            let hasLowRph = false;
+            let totalHrs = 0;
+            const seenProj = new Set();
+            let hasDuplicateProj = false;
+
+            const listHtml = entries.map(ent => {
+                if (seenProj.has(ent.ProjectName)) hasDuplicateProj = true;
+                seenProj.add(ent.ProjectName);
+                const h = parseHours(ent.HoursWorked), r = Number(ent.RecordsCompleted), rph = h > 0 ? r / h : 0;
+                totalHrs += h;
+                if (rph > 0 && rph < 10) hasLowRph = true;
+                return `
+                    <li class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border ${rph < 10 ? 'border-rose-400' : 'border-slate-200 dark:border-slate-700'} flex items-center justify-between gap-2">
+                        <div><strong class="text-slate-800 dark:text-white block">${escHtml(ent.ProjectName)}</strong><span class="text-[10px] font-mono text-slate-400">${escHtml(ent.HoursWorked)} • ${rph.toFixed(1)} RPH</span></div>
+                        <span class="font-mono font-black text-sm text-indigo-600 dark:text-indigo-400">${r.toLocaleString()} recs</span>
+                    </li>`;
+            }).join('');
+
+            summaryList.innerHTML = `
+                <div class="grid grid-cols-2 gap-2 text-center">
+                    <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><span class="text-[9px] font-mono uppercase text-slate-400 block">Producer</span><strong class="text-slate-800 dark:text-white">${escHtml(entries[0].UserName)}</strong></div>
+                    <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><span class="text-[9px] font-mono uppercase text-slate-400 block">Shift</span><strong class="text-indigo-600 dark:text-indigo-400">${escHtml(entries[0].Shift)}</strong></div>
+                </div>
+                ${isTraining ? '<div class="p-2 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-center font-bold text-slate-700 dark:text-slate-200"><i class="fa-solid fa-flask mr-1"></i> TRAINING MODE ENTRY</div>' : ''}
+                <ul class="flex flex-col gap-1.5">${listHtml}</ul>
+                ${hasDuplicateProj ? '<div class="p-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 text-amber-700 dark:text-amber-300 text-center font-bold"><i class="fa-solid fa-clone mr-1"></i> Duplicate project selected — verify if intentional.</div>' : ''}
+                ${totalHrs > 10 ? `<div class="p-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 text-amber-700 dark:text-amber-300 text-center font-bold"><i class="fa-regular fa-clock mr-1"></i> Total duration is ${totalHrs.toFixed(1)}h (>10h) — double check hours.</div>` : ''}
+                ${hasLowRph ? '<div class="p-2 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 text-rose-600 dark:text-rose-300 text-center font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Low RPH (&lt;10) detected — verify before submit.</div>' : ''}`;
+            confirmationModal.classList.add('visible');
+            confirmBtn.textContent = 'Confirm & Submit';
+            confirmBtn.focus();
+        }
+        function closeConfirmModal() { confirmationModal.classList.remove('visible'); }
+
+        // Duplicate-Safe Partial-Retry Submission Engine
+        async function submitData() {
+            if (isSubmitting || !pendingSubmitQueue.length) return;
+            isSubmitting = true; confirmBtn.disabled = true; submitBtn.disabled = true;
+            try {
+                for (let i = 0; i < pendingSubmitQueue.length; i++) {
+                    if (pendingSubmitQueue[i].saved) continue;
+                    confirmBtn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin mr-1"></i> Logging ${i + 1}/${pendingSubmitQueue.length}...`;
+                    const res = await fetchWithTimeout(SCRIPT_URL, {
+                        method: 'POST',
+                        body: JSON.stringify(pendingSubmitQueue[i].payload)
+                    }, 18000);
+                    const result = await res.json();
+                    if (result.status !== 'success') throw new Error(result.message || 'Server error');
+                    pendingSubmitQueue[i].saved = true;
+                }
+
+                const entries = pendingSubmitQueue.map(q => q.payload);
+                localStorage.removeItem(DRAFT_KEY);
+                document.getElementById('draftBadge').classList.add('hidden');
+
+                let totalRecs = 0, totalHrs = 0, projects = [];
+                entries.forEach(e => {
+                    totalRecs += Number(e.RecordsCompleted);
+                    totalHrs += parseHours(e.HoursWorked);
+                    if (!projects.includes(e.ProjectName)) projects.push(e.ProjectName);
+                });
+                const avgRph = totalHrs > 0 ? (totalRecs / totalHrs).toFixed(1) : '0.0';
+                const hrsFmt = `${Math.floor(totalHrs)}h ${Math.round((totalHrs % 1) * 60)}m`;
+
+                summaryBody.innerHTML = `
+                    <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-2xl mb-2"><i class="fa-solid fa-circle-check"></i></div>
+                    <h2 class="font-heading font-black text-xl text-slate-900 dark:text-white">Great Work, ${escHtml(entries[0].UserName.split(' ')[0])}! 🔥</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Output logged successfully to Production Sheet.</p>
+                    <div class="grid grid-cols-3 gap-2 my-3.5">
+                        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><span class="text-[8.5px] font-mono uppercase text-slate-400 block">Records</span><strong class="font-mono text-base text-slate-800 dark:text-white">${totalRecs.toLocaleString()}</strong></div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><span class="text-[8.5px] font-mono uppercase text-slate-400 block">Hours</span><strong class="font-mono text-sm text-slate-800 dark:text-white">${hrsFmt}</strong></div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><span class="text-[8.5px] font-mono uppercase text-slate-400 block">Avg RPH</span><strong class="font-mono text-base text-emerald-600 dark:text-emerald-400">${avgRph}</strong></div>
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400"><strong>Projects:</strong> ${escHtml(projects.join(', '))}</p>`;
+                closeConfirmModal(); summaryModal.classList.add('visible');
+                if (typeof confetti === 'function') confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 }, zIndex: 99999 });
+                pendingSubmitQueue = [];
+                loadProductionData(false);
+            } catch (err) {
+                const savedCount = pendingSubmitQueue.filter(q => q.saved).length;
+                const msg = err?.name === 'AbortError'
+                    ? `Timed out (18s). ${savedCount > 0 ? `${savedCount} saved ✓ — retry sends only remaining.` : 'Check network before retrying.'}`
+                    : `${err.message || 'Network Error'}${savedCount > 0 ? ` (${savedCount} already saved ✓)` : ''}`;
+                showToast(msg, 'error');
+                confirmBtn.textContent = savedCount > 0 ? 'Retry Remaining' : 'Confirm & Submit';
+            } finally {
+                isSubmitting = false; confirmBtn.disabled = false; submitBtn.disabled = false;
+            }
+        }
+
+        function resetAfterSuccess(goToMetrics = false) {
+            summaryModal.classList.remove('visible');
+            pendingSubmitQueue = [];
+            outputForm.reset();
+            entriesContainer.innerHTML = '';
+            addProjectEntry(true);
+            autoSelectShift();
+            document.getElementById('work-mode-toggle').checked = false;
+            syncWorkModeUI(false);
+            updateCommentsCounter();
+            const user = userNameDropdown.dataset.selectedValue;
+            if (user) { calculateUserStats(user); showLastEntryCard(user); }
+            if (goToMetrics) {
+                switchMode('metrics');
+                setTimeframe('today');
+            }
+        }
+
+        function autoSelectShift() {
+            const ist = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+            const shift = (ist.getHours() + ist.getMinutes() / 60) < (16 + 40 / 60) ? 'Morning' : 'Evening';
+            const rad = document.querySelector(`input[name="Shift"][value="${shift}"]`);
+            if (rad) { rad.checked = true; applyShiftTheme(shift); }
+        }
+
+        // Secret Shortcut (`vikas` -> Leader Mission Control)
+        function setupSecretShortcut() {
+            const secret = 'vikas'; let buffer = '';
             window.addEventListener('keydown', (e) => {
-                seq.push(e.key.toLowerCase());
-                seq = seq.slice(-secret.length);
-                if (seq.join('') === secret.join('')) {
-                    window.location.href = 'leader-dashboard.html';
+                const tag = (e.target?.tagName || '').toUpperCase();
+                if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return;
+                if (e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey) {
+                    buffer = (buffer + e.key.toLowerCase()).slice(-secret.length);
+                    if (buffer === secret) {
+                        buffer = '';
+                        showToast('Launching Leader Mission Control...', 'success');
+                        window.open('leader-dashboard.html', '_blank', 'noopener,noreferrer');
+                    }
                 }
             });
         }
 
-        // Open IT Ticket Handshake
-        function openItTicket() {
+        function openSubApp(url, title) {
             try {
                 if (window.parent && window.parent.Alpine) {
-                    const parentApp = window.parent.Alpine.$data(window.parent.document.querySelector('[x-data]'));
-                    if (parentApp && typeof parentApp.openApp === 'function') {
-                        parentApp.openApp('submit-ticket.html', 'Raise IT Ticket');
-                        return;
-                    }
+                    const hubData = window.parent.Alpine.$data(window.parent.document.body) || window.parent.Alpine.$data(window.parent.document.querySelector('[x-data]'));
+                    if (hubData && typeof hubData.openApp === 'function') { hubData.openApp(url, title); return; }
                 }
-            } catch(e) {}
-            window.location.href = 'submit-ticket.html';
+            } catch {}
+            window.location.href = url;
         }
 
-        // Close Modal Window Handshake
         function closeModalWindow() {
             try {
-                if (window.parent && window.parent.Alpine) {
-                    const parentApp = window.parent.Alpine.$data(window.parent.document.querySelector('[x-data]'));
-                    if (parentApp && typeof parentApp.closeApp === 'function') {
-                        parentApp.closeApp();
-                        return;
+                if (window.parent && window.parent !== window) {
+                    window.parent.postMessage({ action: 'closePblModal' }, '*');
+                    if (window.parent.Alpine) {
+                        const hubData = window.parent.Alpine.$data(window.parent.document.body) || window.parent.Alpine.$data(window.parent.document.querySelector('[x-data]'));
+                        if (hubData && typeof hubData.closeApp === 'function') { hubData.closeApp(); return; }
                     }
                 }
-            } catch (e) {}
-            window.close();
+            } catch {
+                if (window.parent && window.parent !== window) { window.parent.postMessage({ action: 'closePblModal' }, '*'); return; }
+            }
+            if (window.opener) window.close();
+            else if (window.parent === window) window.location.href = 'index.html';
         }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (window.particlesJS && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                particlesJS("particles-js", {
+                    particles: { number: { value: 45, density: { enable: true, value_area: 900 } }, color: { value: "#6366f1" }, shape: { type: "circle" }, opacity: { value: 0.35 }, size: { value: 2.5, random: true }, line_linked: { enable: true, distance: 145, color: "#6366f1", opacity: 0.24, width: 1 }, move: { enable: true, speed: 1.6, out_mode: "out" } },
+                    interactivity: { detect_on: "window", events: { onhover: { enable: true, mode: "repulse" }, onclick: { enable: false }, resize: true }, modes: { repulse: { distance: 105, duration: 0.4 } } },
+                    retina_detect: true
+                });
+            }
+
+            updateLiveShiftHUD();
+            setupWorkModeSwitch();
+            setupSecretShortcut();
+            loadFloorAnnouncements();
+
+            document.querySelectorAll('input[name="Shift"]').forEach(r => r.addEventListener('change', () => { applyShiftTheme(r.value); saveDraft(); }));
+            document.getElementById('comments').addEventListener('input', () => { updateCommentsCounter(); saveDraft(); });
+
+            // URL Deep-Link Support (?tab=output matches index.html Launchpad & Ctrl+K!)
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('tab') === 'output') switchMode('output');
+
+            await Promise.all([populateEmployeeList(), populateProjectList(), loadProductionData(false)]);
+            addProjectEntry(true);
+            autoSelectShift();
+            checkSavedUser();
+            if (restoreDraftIfAny()) {
+                if (activeMode === 'output') showToast('Unsaved draft restored!', 'success');
+            }
+            draftReady = true;
+
+            addProjectBtn.onclick = () => { addProjectEntry(false); saveDraft(); };
+
+            // Capture-phase outside click closes any open dropdown reliably inside modal-shell
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('.custom-dropdown-container')) {
+                    document.querySelectorAll('.dropdown-options-list').forEach(l => l.classList.add('hidden'));
+                }
+            }, true);
+
+            outputForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const userName = userNameDropdown.dataset.selectedValue;
+                const pfCode = userNameDropdown.dataset.selectedPf || '';
+                const location = userNameDropdown.dataset.selectedLoc || '';
+                const shiftRadio = document.querySelector('input[name="Shift"]:checked');
+                if (!userName) return showToast('Please select your Name.', 'error');
+                if (!shiftRadio) return showToast('Please select your Shift.', 'error');
+
+                const built = [];
+                let valid = true;
+                const commentsVal = document.getElementById('comments').value.trim() || 'N/A';
+
+                entriesContainer.querySelectorAll('.project-entry').forEach(card => {
+                    const projectName = card.querySelector('.project-name-dropdown').dataset.selectedValue;
+                    const records = parseInt(card.querySelector('.records-completed').value, 10) || 0;
+                    const { hrs, mins, totalMins } = normalizeDuration(
+                        card.querySelector('.hours-input').value,
+                        card.querySelector('.minutes-input').value
+                    );
+                    card.querySelector('.hours-input').value = hrs;
+                    card.querySelector('.minutes-input').value = mins;
+                    if (!projectName || records < 1 || totalMins === 0) valid = false;
+                    built.push({
+                        payload: {
+                            action: 'output',
+                            UserName: userName,
+                            Shift: shiftRadio.value,
+                            ProjectName: projectName,
+                            RecordsCompleted: records,
+                            HoursWorked: `${hrs} hr ${mins} min`,
+                            Comments: commentsVal
+                        },
+                        saved: false
+                    });
+                });
+
+                if (!valid) return showToast('Fill Project Name, Records (>0) & Duration for all rows.', 'error');
+
+                pendingSubmitQueue = built;
+                localStorage.setItem('pbl_output_last_user', userName);
+                localStorage.setItem('pbl_output_last_user_v2', JSON.stringify({ name: userName, pfCode, location }));
+                localStorage.setItem(`pbl_userDefaults_${pfCode || userName}`, JSON.stringify({ shift: shiftRadio.value }));
+                checkSavedUser();
+                showConfirmationModal(pendingSubmitQueue);
+            });
+
+            confirmBtn.onclick = submitData;
+            cancelBtn.onclick = closeConfirmModal;
+            document.getElementById('cancel-x-btn').onclick = closeConfirmModal;
+            summaryCloseBtn.onclick = () => resetAfterSuccess(false);
+
+            setInterval(updateLiveShiftHUD, 30000);
+            setInterval(() => loadProductionData(false), 120000);
+        });
+
+        // Smart Keyboard Shortcuts (Ctrl+Enter submits Output form; Esc closes modals -> dropdowns -> Hub)
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                if (activeMode === 'output' && !confirmationModal.classList.contains('visible') && !summaryModal.classList.contains('visible')) {
+                    e.preventDefault();
+                    outputForm.requestSubmit();
+                }
+                return;
+            }
+            if (e.key === 'Escape') {
+                if (confirmationModal.classList.contains('visible')) { closeConfirmModal(); return; }
+                if (summaryModal.classList.contains('visible')) { resetAfterSuccess(false); return; }
+                const openDrop = Array.from(document.querySelectorAll('.dropdown-options-list')).find(l => !l.classList.contains('hidden'));
+                if (openDrop) { openDrop.classList.add('hidden'); return; }
+                closeModalWindow();
+            }
+        });
     </script>
 </body>
 </html>
