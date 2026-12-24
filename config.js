@@ -140,6 +140,6 @@ window.pblFormatEmployeeDisplay = function (emp) {
 window.PBL_IT_SHIFTS = {
     vikas:     { name: "Vikas Rawat",     location: "All",      role: "IT Head",               start: 9.5,  end: 17.5,  days: [1, 2, 3, 4, 5],    startLbl: "9:30 AM", endLbl: "5:30 PM", phone: "+91 9911958778", email: "vik24x7@gmail.com" },
     anil:      { name: "Anil Singh",      location: "Noida",    role: "Networking & Security", start: 8.0,  end: 15.75, days: [1, 2, 3, 4, 5],    startLbl: "8:00 AM", endLbl: "3:45 PM", phone: "+91 9871118774", email: "kaintura.singh22@gmail.com" },
-    ashok:     { name: "Ashok Singh",     location: "Noida",    role: "Hardware & Peripherals",start: 14.5, end: 21.5,  days: [1, 2, 3, 4, 5, 6], startLbl: "2:30 PM", endLbl: "9:30 PM", phone: "+91 7210903753", email: "as1704510@gmail.com" },
+    ashok:     { name: "Ashok Singh",     location: "Noida",    role: "Hardware & Peripherals",start: 14.25, end: 21.5, satStart: 8.5, satEnd: 16.5, days: [1, 2, 3, 4, 5, 6], startLbl: "2:15 PM", endLbl: "9:30 PM", satStartLbl: "8:30 AM", satEndLbl: "4:30 PM", phone: "+91 7210903753", email: "as1704510@gmail.com" },
     deependra: { name: "Deependra Singh", location: "Dehradun", role: "Network & User Support",start: 9.5,  end: 17.5,  days: [1, 2, 3, 4, 5, 6], startLbl: "9:30 AM", endLbl: "5:30 PM", phone: "+91 8587034911", email: "singhdeepu320@gmail.com" }
 };
