@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PBL Connect | Coming Soon — Pan Business Lists (Noida HQ)</title>
+    <link rel="icon" type="image/png" href="assets/images/pbl-logo.png">
+
+    <!-- Optional: gracefully works even if config.js isn't loaded -->
+    <script src="config.js" onerror="window.PBL_NO_CONFIG=true;"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+    <style>
+        html, body {
+            margin: 0; padding: 0;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.25s ease, color 0.2s ease;
+        }
+
+        .mesh-bg {
+            background-color: #eef2f7;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.14) 0px, transparent 48%),
+                radial-gradient(at 52% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 46%),
+                radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.09) 0px, transparent 48%),
+                radial-gradient(at 80% 100%, rgba(16, 185, 129, 0.10) 0px, transparent 50%),
+                radial-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+        }
+        .dark .mesh-bg {
+            background-color: #020617;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.22) 0px, transparent 48%),
+                radial-gradient(at 50% 0%, rgba(99, 102, 241, 0.16) 0px, transparent 45%),
+                radial-gradient(at 100% 0%, rgba(244, 63, 94, 0.12) 0px, transparent 48%),
+                radial-gradient(at 85% 100%, rgba(16, 185, 129, 0.12) 0px, transparent 50%),
+                radial-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+        }
+
+        #particles-js {
+            position: fixed; inset: 0; width: 100%; height: 100%;
+            z-index: 0; pointer-events: none;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(24px, -16px, 0) scale(1.07); }
+        }
+        .aurora-orb { animation: floatSlow 14s ease-in-out infinite; will-change: transform; }
+        .aurora-orb-delay { animation: floatSlow 18s ease-in-out infinite reverse; will-change: transform; }
+
+        /* === CLASSIC HTC SPLIT-FLAP FLIP CLOCK === */
+        .flip-unit {
+            display: flex; flex-direction: column; align-items: center; gap: 7px;
+        }
+        .flip-box {
+            position: relative; width: 100%; height: 64px;
+            perspective: 460px; border-radius: 16px;
+            background: #e2e8f0;
+            box-shadow: 0 12px 26px -10px rgba(15, 23, 42, 0.22), 0 3px 0 rgba(15, 23, 42, 0.08);
+        }
+        @media (min-width: 640px) {
+            .flip-box { height: 92px; border-radius: 20px; }
+        }
+        .dark .flip-box {
+            background: #020617;
+            box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.7), 0 3px 0 rgba(0, 0, 0, 0.45);
+        }
+
+        .flip-half {
+            position: absolute; left: 0; right: 0; height: 50%;
+            overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+        }
+        .flip-half span {
+            position: absolute; left: 0; right: 0; height: 200%;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'JetBrains Mono', monospace; font-weight: 900;
+            font-size: 1.85rem; line-height: 1; font-variant-numeric: tabular-nums;
+            color: #0f172a;
+        }
+        @media (min-width: 640px) {
+            .flip-half span { font-size: 3.1rem; }
+        }
+        .dark .flip-half span { color: #f8fafc; }
+        .flip-unit.is-sec .flip-half span { color: #059669; }
+        .dark .flip-unit.is-sec .flip-half span { color: #34d399; }
+
+        /* Static Top & Bottom Halves */
+        .flip-top {
+            top: 0; border-radius: 16px 16px 0 0;
+            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+            border: 1px solid rgba(15, 23, 42, 0.08); border-bottom: 0;
+        }
+        .flip-top span { top: 0; }
+        .flip-bottom {
+            bottom: 0; border-radius: 0 0 16px 16px;
+            background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+            border: 1px solid rgba(15, 23, 42, 0.08); border-top: 0;
+        }
+        .flip-bottom span { bottom: 0; }
+
+        @media (min-width: 640px) {
+            .flip-top { border-radius: 20px 20px 0 0; }
+            .flip-bottom { border-radius: 0 0 20px 20px; }
+        }
+        .dark .flip-top {
+            background: linear-gradient(180deg, #1e293b 0%, #151e30 100%);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+        .dark .flip-bottom {
+            background: linear-gradient(180deg, #0f172a 0%, #162033 100%);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        /* Animated Flaps */
+        .flip-leaf-top {
+            top: 0; z-index: 4; transform-origin: bottom center;
+            border-radius: 16px 16px 0 0;
+            background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+            border: 1px solid rgba(15, 23, 42, 0.08); border-bottom: 0;
+            display: none;
+        }
+        .flip-leaf-top span { top: 0; }
+        .flip-leaf-bottom {
+            bottom: 0; z-index: 5; transform-origin: top center;
+            transform: rotateX(90deg);
+            border-radius: 0 0 16px 16px;
+            background: linear-gradient(180deg, #f1f5f9 0%, #ffffff 100%);
+            border: 1px solid rgba(15, 23, 42, 0.08); border-top: 0;
+            display: none;
+        }
+        .flip-leaf-bottom span { bottom: 0; }
+        @media (min-width: 640px) {
+            .flip-leaf-top { border-radius: 20px 20px 0 0; }
+            .flip-leaf-bottom { border-radius: 0 0 20px 20px; }
+        }
+        .dark .flip-leaf-top {
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+        .dark .flip-leaf-bottom {
+            background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .flip-box.is-flipping .flip-leaf-top {
+            display: block;
+            animation: htcFlapTop 0.26s ease-in forwards;
+        }
+        .flip-box.is-flipping .flip-leaf-bottom {
+            display: block;
+            animation: htcFlapBottom 0.26s ease-out 0.25s forwards;
+        }
+        @keyframes htcFlapTop {
+            0% { transform: rotateX(0deg); filter: brightness(1); }
+            100% { transform: rotateX(-90deg); filter: brightness(0.84); }
+        }
+        @keyframes htcFlapBottom {
+            0% { transform: rotateX(90deg); filter: brightness(0.86); }
+            100% { transform: rotateX(0deg); filter: brightness(1); }
+        }
+
+        /* Center Mechanical Hinge Line & Side Notches */
+        .flip-hinge {
+            position: absolute; top: 50%; left: 0; right: 0; height: 2px;
+            transform: translateY(-50%); z-index: 6; pointer-events: none;
+            background: rgba(15, 23, 42, 0.16);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+        }
+        .dark .flip-hinge {
+            background: rgba(0, 0, 0, 0.72);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+        .flip-hinge::before, .flip-hinge::after {
+            content: ''; position: absolute; top: 50%; transform: translateY(-50%);
+            width: 5px; height: 10px; border-radius: 2px;
+            background: rgba(15, 23, 42, 0.22);
+        }
+        .dark .flip-hinge::before, .dark .flip-hinge::after { background: rgba(148, 163, 184, 0.28); }
+        .flip-hinge::before { left: 2px; }
+        .flip-hinge::after { right: 2px; }
+
+        .flip-accent-bar {
+            position: absolute; top: 0; left: 14px; right: 14px; height: 3px;
+            border-radius: 0 0 99px 99px; z-index: 7; pointer-events: none;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .flip-box.is-flipping .flip-leaf-top,
+            .flip-box.is-flipping .flip-leaf-bottom { animation: none !important; display: none !important; }
+        }
+
+        @keyframes shimmerSlide {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .shimmer-bar { position: relative; overflow: hidden; }
+        .shimmer-bar::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+            animation: shimmerSlide 2.4s infinite linear;
+        }
+
+        .portal-card {
+            position: relative; overflow: hidden;
+            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+        .portal-card::before {
+            content: ''; position: absolute; top: 0; left: -115%; width: 55%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transform: skewX(-24deg); transition: left 0.65s ease; pointer-events: none;
+        }
+        .dark .portal-card::before {
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+        }
+        .portal-card:hover::before { left: 155%; }
+        .portal-card:hover { transform: translateY(-2.5px); }
+
+        .countdown-box {
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.9));
+        }
+        .dark .countdown-box {
+            background: linear-gradient(160deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.95));
+        }
+
+        .custom-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+        .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 10px; }
+
+        #toastBar { transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1); }
+
+        @media (prefers-reduced-motion: reduce) {
+            .aurora-orb, .aurora-orb-delay, .shimmer-bar::after, .digit-pop { animation: none !important; }
+            #particles-js { display: none !important; }
+        }
+
+        /* Full HD (1920x1080 @ 100%) -> Exact 125% Proportions (Leaves 1280x1024 & Modals Untouched!) */
+        @media (min-width: 1680px) and (min-height: 900px) {
+            body > header,
+            body > main,
+            body > footer {
+                zoom: 1.25;
+            }
+        }
+    </style>
+</head>
+
+<body class="mesh-bg min-h-[100dvh] lg:h-[100dvh] w-screen flex flex-col overflow-y-auto lg:overflow-hidden text-slate-800 dark:text-slate-100 relative">
+
+    <!-- 🌌 AMBIENT AURORA ORBS & PARTICLES -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="aurora-orb absolute -top-24 -left-24 w-[440px] h-[440px] rounded-full blur-[100px] bg-blue-500/15 dark:bg-blue-500/20"></div>
+        <div class="aurora-orb-delay absolute -bottom-28 right-6 w-[460px] h-[460px] rounded-full blur-[110px] bg-indigo-500/15 dark:bg-purple-500/15"></div>
+        <div class="aurora-orb absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] rounded-full blur-[120px] bg-emerald-400/10 dark:bg-teal-500/10"></div>
+    </div>
+    <div id="particles-js"></div>
+
+    <!-- TOP GRADIENT ACCENT STRIP -->
+    <div class="h-1 w-full bg-gradient-to-r from-blue-600 via-indigo-500 to-emerald-500 shrink-0 relative z-30"></div>
+
+    <!-- 🚀 HEADER -->
+    <header class="px-3 sm:px-6 pt-3 pb-2 shrink-0 relative z-30">
+        <div class="max-w-[1440px] mx-auto h-14 px-3 sm:px-4 rounded-2xl bg-white/90 dark:bg-[#0b1222]/90 backdrop-blur-2xl border border-slate-200/90 dark:border-white/10 shadow-[0_10px_28px_-8px_rgba(15,23,42,0.08)] flex items-center justify-between gap-3">
+            <!-- Brand -->
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="flex items-center gap-2 bg-slate-50 dark:bg-slate-800/90 pl-2.5 pr-3.5 py-1.5 rounded-full border border-slate-200/90 dark:border-slate-700 shrink-0">
+                    <img src="assets/images/pbl-logo.png" alt="PBL Logo" class="h-4 sm:h-5 w-auto object-contain dark:brightness-0 dark:invert"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span style="display:none;" class="w-5 h-5 rounded-md bg-gradient-to-tr from-blue-600 to-indigo-600 text-white text-xs font-black items-center justify-center">P</span>
+                    <span class="font-heading font-black text-sm sm:text-base tracking-tight text-slate-900 dark:text-white leading-none">PBL<span class="text-blue-600 dark:text-blue-400">Connect</span></span>
+                </div>
+                <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-200/90 dark:border-amber-500/30 font-mono font-black text-[9.5px] uppercase tracking-wider shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span> NOIDA HQ • PRE-LAUNCH
+                </span>
+            </div>
+
+            <!-- Right Telemetry Controls -->
+            <div class="flex items-center gap-2 shrink-0">
+                <!-- Weather + AQI Pill -->
+                <div id="weatherPill" class="hidden md:flex items-center gap-2 h-9 px-3 rounded-full bg-slate-50 dark:bg-slate-800/90 border border-slate-200/90 dark:border-slate-700 font-mono text-[11.5px] font-bold text-slate-700 dark:text-slate-200" title="Live Noida Weather & AQI">
+                    <span id="weatherEmoji" class="text-sm leading-none">🌤️</span>
+                    <span id="weatherTemp">--°C</span>
+                    <span id="weatherAqi" class="hidden px-2 py-0.5 rounded-full text-[9.5px] font-black text-white leading-none">AQI --</span>
+                </div>
+
+                <!-- Dual Live Clocks (Real Inline SVG Flags!) -->
+                <div class="hidden xl:flex items-center gap-2.5 h-9 px-3.5 rounded-full bg-slate-50 dark:bg-slate-800/90 border border-slate-200/90 dark:border-slate-700 font-mono text-[11.5px] font-bold">
+                    <div class="flex items-center gap-1.5">
+                        <svg viewBox="0 0 24 16" class="w-4 h-3 rounded-[2px] shadow-sm shrink-0" aria-label="India"><rect width="24" height="5.33" y="0" fill="#FF9933"/><rect width="24" height="5.34" y="5.33" fill="#FFFFFF"/><rect width="24" height="5.33" y="10.67" fill="#138808"/><circle cx="12" cy="8" r="1.9" fill="none" stroke="#000080" stroke-width="0.6"/></svg>
+                        <span class="text-[9px] text-slate-400">IST</span>
+                        <span id="indiaClock" class="tabular-nums text-slate-800 dark:text-white">--:--</span>
+                    </div>
+                    <div class="w-px h-3.5 bg-slate-300 dark:bg-slate-600"></div>
+                    <div class="flex items-center gap-1.5">
+                        <svg viewBox="0 0 24 16" class="w-4 h-3 rounded-[2px] shadow-sm shrink-0" aria-label="Germany"><rect width="24" height="5.33" y="0" fill="#000000"/><rect width="24" height="5.34" y="5.33" fill="#DD0000"/><rect width="24" height="5.33" y="10.67" fill="#FFCE00"/></svg>
+                        <span class="text-[9px] text-slate-400">CET</span>
+                        <span id="germanyClock" class="tabular-nums text-blue-600 dark:text-blue-400">--:--</span>
+                    </div>
+                </div>
+
+                <!-- Live Infra Badge -->
+                <div id="infraBadge" class="hidden sm:flex items-center gap-1.5 h-9 px-3 rounded-full bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 font-mono text-[10px] font-black text-emerald-700 dark:text-emerald-300">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span id="infraText">Core OK</span>
+                </div>
+
+                <!-- IT Support / Contacts Modal Button -->
+                <button type="button" onclick="openSupportModal()" class="h-9 px-3 rounded-full bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white dark:bg-blue-500/15 dark:text-blue-300 dark:hover:bg-blue-600 border border-blue-200 dark:border-blue-500/30 text-xs font-bold flex items-center gap-1.5 transition active:scale-95" title="IT Desk & Office Numbers">
+                    <i class="fa-solid fa-headset text-[11px]"></i>
+                    <span class="hidden sm:inline">IT Desk</span>
+                </button>
+
+                <!-- Theme Toggle -->
+                <button type="button" onclick="toggleTheme()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-amber-50 dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700 text-slate-500 hover:text-amber-500 dark:text-amber-400 flex items-center justify-center transition active:scale-95" title="Toggle Light / Dark">
+                    <i id="themeIcon" class="fa-solid fa-moon text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 🌟 MAIN HERO WORKSPACE -->
+    <main class="flex-1 min-h-0 px-3 sm:px-6 py-5 sm:py-6 flex items-center justify-center relative z-20">
+        <div class="max-w-[1440px] w-full grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center">
+
+            <!-- LEFT (7 COLS): HEADLINE, LIVE COUNTDOWN, PROGRESS & PREVIEW -->
+            <section class="lg:col-span-7 flex flex-col gap-3.5 sm:gap-4">
+                <div class="flex flex-col gap-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-600 text-white text-[10px] font-mono font-black uppercase tracking-widest shadow-md shadow-blue-600/25">
+                            <i class="fa-solid fa-rocket text-[9px]"></i> Launching Soon
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-[10.5px] font-mono font-bold text-slate-600 dark:text-slate-300 shadow-sm">
+                            <i class="fa-regular fa-calendar-check text-emerald-500"></i>
+                            <span id="launchDateLabel">01 Jan 2027 • 08:30 AM IST</span>
+                        </span>
+                        <button type="button" id="onDutyPill" onclick="openSupportModal()" title="Click for IT Desk Contacts"
+                                class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-500/15 dark:hover:bg-emerald-500/25 border border-emerald-200/90 dark:border-emerald-500/30 text-[10.5px] font-mono font-bold text-emerald-700 dark:text-emerald-300 shadow-sm transition active:scale-95 cursor-pointer">
+                            <span id="onDutyDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+                            <span id="onDutyText">IT On Duty: Checking...</span>
+                        </button>
+                    </div>
+
+                    <h1 class="font-heading font-black text-3xl sm:text-5xl xl:text-[54px] tracking-tight text-slate-900 dark:text-white leading-[1.08]">
+                        The New <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-emerald-500 dark:from-blue-400 dark:via-indigo-300 dark:to-emerald-300">PBL Connect</span><br>
+                        Intranet Is Almost Here.
+                    </h1>
+
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 font-medium leading-relaxed max-w-2xl">
+                        We're putting final touches on a faster, unified workspace for <strong>Pan Business Lists (Noida HQ)</strong>.
+                        Meanwhile, all your essential work portals are live and accessible on the right.
+                    </p>
+                </div>
+
+                <!-- HTC SPLIT-FLAP LIVE COUNTDOWN TIMER -->
+                <div id="countdownWrap" class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-2xl">
+                    <div class="flip-unit">
+                        <div class="flip-box" id="flip-days">
+                            <div class="flip-accent-bar bg-gradient-to-r from-blue-500 to-sky-400"></div>
+                            <div class="flip-half flip-top"><span>00</span></div>
+                            <div class="flip-half flip-bottom"><span>00</span></div>
+                            <div class="flip-half flip-leaf-top"><span>00</span></div>
+                            <div class="flip-half flip-leaf-bottom"><span>00</span></div>
+                            <div class="flip-hinge"></div>
+                        </div>
+                        <span class="text-[9.5px] sm:text-[11px] font-mono font-black uppercase tracking-[0.2em] text-blue-600 dark:text-blue-400">Days</span>
+                    </div>
+                    <div class="flip-unit">
+                        <div class="flip-box" id="flip-hours">
+                            <div class="flip-accent-bar bg-gradient-to-r from-indigo-500 to-violet-500"></div>
+                            <div class="flip-half flip-top"><span>00</span></div>
+                            <div class="flip-half flip-bottom"><span>00</span></div>
+                            <div class="flip-half flip-leaf-top"><span>00</span></div>
+                            <div class="flip-half flip-leaf-bottom"><span>00</span></div>
+                            <div class="flip-hinge"></div>
+                        </div>
+                        <span class="text-[9.5px] sm:text-[11px] font-mono font-black uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400">Hours</span>
+                    </div>
+                    <div class="flip-unit">
+                        <div class="flip-box" id="flip-mins">
+                            <div class="flip-accent-bar bg-gradient-to-r from-purple-500 to-pink-500"></div>
+                            <div class="flip-half flip-top"><span>00</span></div>
+                            <div class="flip-half flip-bottom"><span>00</span></div>
+                            <div class="flip-half flip-leaf-top"><span>00</span></div>
+                            <div class="flip-half flip-leaf-bottom"><span>00</span></div>
+                            <div class="flip-hinge"></div>
+                        </div>
+                        <span class="text-[9.5px] sm:text-[11px] font-mono font-black uppercase tracking-[0.2em] text-purple-600 dark:text-purple-400">Minutes</span>
+                    </div>
+                    <div class="flip-unit is-sec">
+                        <div class="flip-box" id="flip-secs">
+                            <div class="flip-accent-bar bg-gradient-to-r from-emerald-500 to-teal-400"></div>
+                            <div class="flip-half flip-top"><span>00</span></div>
+                            <div class="flip-half flip-bottom"><span>00</span></div>
+                            <div class="flip-half flip-leaf-top"><span>00</span></div>
+                            <div class="flip-half flip-leaf-bottom"><span>00</span></div>
+                            <div class="flip-hinge"></div>
+                        </div>
+                        <span class="text-[9.5px] sm:text-[11px] font-mono font-black uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400">Seconds</span>
+                    </div>
+                </div>
+
+                <!-- LIVE STATE (Shown Automatically When Countdown Reaches Zero!) -->
+                <div id="liveBanner" class="hidden max-w-2xl p-5 rounded-3xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-xl flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-2xl shrink-0"><i class="fa-solid fa-party-horn"></i>🎉</div>
+                        <div>
+                            <h2 class="font-heading font-black text-xl leading-tight">We Are Live!</h2>
+                            <p class="text-xs text-emerald-100 mt-0.5">The upgraded PBL Connect Intranet is now open.</p>
+                        </div>
+                    </div>
+                    <a id="enterLiveBtn" href="portal.html" class="px-5 py-2.5 rounded-xl bg-white text-emerald-700 hover:bg-emerald-50 font-heading font-black text-sm shadow-md transition active:scale-95 shrink-0">
+                        Enter PBL Connect &rarr;
+                    </a>
+                </div>
+
+                <!-- BUILD / LAUNCH TIMELINE (04 Oct 2026 -> 01 Mar 2027) + DONE vs REMAINING -->
+                <div class="max-w-2xl p-3.5 sm:p-4 rounded-2xl bg-white/90 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200/90 dark:border-white/10 shadow-sm flex flex-col gap-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span class="font-heading font-extrabold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                            <i class="fa-solid fa-gear fa-spin text-blue-500 text-[11px]"></i>
+                            <span>Portal Launch Progress</span>
+                        </span>
+                        <div class="flex items-center gap-2 font-mono text-[10px] font-bold">
+                            <span class="text-slate-400 hidden sm:inline">04 Oct 2026 &rarr; 01 Mar 2027</span>
+                            <span id="launchPctText" class="px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 border border-blue-200/80 dark:border-blue-500/30 font-black">0%</span>
+                        </div>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-slate-200/85 dark:bg-slate-800 overflow-hidden">
+                        <div id="launchPctBar" class="shimmer-bar h-full rounded-full bg-gradient-to-r from-blue-600 via-indigo-500 to-emerald-500 transition-all duration-700" style="width: 0%;"></div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-0.5 text-[11px]">
+                        <div class="p-2.5 rounded-xl bg-emerald-50/75 dark:bg-emerald-950/25 border border-emerald-200/80 dark:border-emerald-500/30">
+                            <span class="text-[9px] font-mono font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-400 block mb-1">✅ Completed</span>
+                            <ul id="doneTasksList" class="space-y-0.5 text-slate-700 dark:text-slate-200 font-semibold"></ul>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-amber-50/75 dark:bg-amber-950/25 border border-amber-200/80 dark:border-amber-500/30">
+                            <span class="text-[9px] font-mono font-black uppercase tracking-wider text-amber-700 dark:text-amber-400 block mb-1">🚧 In Progress &amp; Left</span>
+                            <ul id="todoTasksList" class="space-y-0.5 text-slate-700 dark:text-slate-200 font-semibold"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6 MODULE PREVIEW CHIPS (1 Single Line on Desktop!) -->
+                <div class="flex flex-wrap lg:flex-nowrap items-center gap-1.5">
+                    <span class="text-[9.5px] font-mono font-black uppercase tracking-wider text-slate-400 mr-0.5 whitespace-nowrap">Inside:</span>
+                    <span class="inline-flex items-center gap-1 px-2 xl:px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-500/30 text-[10px] xl:text-[10.5px] font-bold whitespace-nowrap"><i class="fa-solid fa-headset text-[9.5px]"></i> IT Support</span>
+                    <span class="inline-flex items-center gap-1 px-2 xl:px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/30 text-[10px] xl:text-[10.5px] font-bold whitespace-nowrap"><i class="fa-regular fa-calendar-check text-[9.5px]"></i> Leave &amp; Policy</span>
+                    <span class="inline-flex items-center gap-1 px-2 xl:px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-500/30 text-[10px] xl:text-[10.5px] font-bold whitespace-nowrap"><i class="fa-solid fa-industry text-[9.5px]"></i> Production</span>
+                    <span class="inline-flex items-center gap-1 px-2 xl:px-2.5 py-1 rounded-full bg-purple-50 dark:bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-200/80 dark:border-purple-500/30 text-[10px] xl:text-[10.5px] font-bold whitespace-nowrap"><i class="fa-regular fa-flag text-[9.5px]"></i> Holidays</span>
+                    <span class="inline-flex items-center gap-1 px-2 xl:px-2.5 py-1 rounded-full bg-sky-50 dark:bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-200/80 dark:border-sky-500/30 text-[10px] xl:text-[10.5px] font-bold whitespace-nowrap"><i class="fa-regular fa-comment-dots text-[9.5px]"></i> Suggestions</span>
+                    <span class="inline-flex items-center gap-1 px-2 xl:px-2.5 py-1 rounded-full bg-teal-50 dark:bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-200/80 dark:border-teal-500/30 text-[10px] xl:text-[10.5px] font-bold whitespace-nowrap"><i class="fa-solid fa-book-open text-[9.5px]"></i> SOPs &amp; Labs</span>
+                </div>
+            </section>
+
+            <!-- RIGHT (5 COLS): ESSENTIAL LIVE PORTALS PANEL -->
+            <aside class="lg:col-span-5">
+                <div class="rounded-[1.85rem] bg-white/95 dark:bg-[#0b1222]/95 backdrop-blur-2xl border border-slate-200/90 dark:border-white/10 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.22)] dark:shadow-[0_28px_70px_-15px_rgba(0,0,0,0.7)] overflow-hidden">
+                    <div class="h-1 w-full bg-gradient-to-r from-emerald-500 via-sky-500 to-orange-500"></div>
+
+                    <div class="px-5 py-3.5 border-b border-slate-200/75 dark:border-white/10 flex items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-900/50">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center text-sm"><i class="fa-solid fa-bolt"></i></span>
+                            <div>
+                                <h2 class="font-heading font-black text-base text-slate-900 dark:text-white leading-tight">Essential Work Portals</h2>
+                                <span class="text-[10.5px] text-slate-500 dark:text-slate-400 font-medium block">Available 24×7 while intranet upgrades</span>
+                            </div>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30 text-[9.5px] font-mono font-black">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> LIVE
+                        </span>
+                    </div>
+
+                    <div class="p-4 flex flex-col gap-3">
+                        <!-- 1. Generali Portal -->
+                        <a href="https://workplace.generali.de/logon/LogonPoint/tmindex.html" target="_blank" rel="noopener noreferrer"
+                           class="portal-card group p-4 rounded-2xl bg-white dark:bg-slate-800/70 border border-slate-200/90 dark:border-slate-700/80 border-l-4 border-l-emerald-500 hover:border-emerald-300 dark:hover:border-emerald-500/60 shadow-sm hover:shadow-lg flex items-center gap-3.5">
+                            <i class="fa-solid fa-briefcase absolute -right-2 -bottom-3 text-[58px] text-emerald-500/[0.06] group-hover:scale-110 group-hover:-rotate-6 transition-transform pointer-events-none"></i>
+                            <div class="relative z-10 w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 text-white flex items-center justify-center text-lg shadow-md shadow-emerald-500/25 shrink-0 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-briefcase"></i>
+                            </div>
+                            <div class="relative z-10 flex-1 min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <h3 class="font-heading font-extrabold text-[15px] text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors truncate">Generali Portal</h3>
+                                    <span class="px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30 text-[8px] font-mono font-black shrink-0">CLIENT</span>
+                                </div>
+                                <p class="text-[11.5px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">Client Production Workflows</p>
+                                <span class="text-[10px] font-mono font-bold text-emerald-600/85 dark:text-emerald-400/85 block mt-0.5 truncate">workplace.generali.de • Token Auth • Any IP</span>
+                            </div>
+                            <div class="relative z-10 w-9 h-9 rounded-full bg-emerald-50 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/30 flex items-center justify-center group-hover:bg-emerald-500 group-hover:text-white transition-all shrink-0">
+                                <i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 text-xs transition-transform"></i>
+                            </div>
+                        </a>
+
+                        <!-- 2. Citrix Workspace -->
+                        <a href="https://ede.dp-ds.de/vpn/index.html" target="_blank" rel="noopener noreferrer"
+                           class="portal-card group p-4 rounded-2xl bg-white dark:bg-slate-800/70 border border-slate-200/90 dark:border-slate-700/80 border-l-4 border-l-sky-500 hover:border-sky-300 dark:hover:border-sky-500/60 shadow-sm hover:shadow-lg flex items-center gap-3.5">
+                            <i class="fa-solid fa-desktop absolute -right-2 -bottom-3 text-[58px] text-sky-500/[0.06] group-hover:scale-110 group-hover:-rotate-6 transition-transform pointer-events-none"></i>
+                            <div class="relative z-10 w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 text-white flex items-center justify-center text-lg shadow-md shadow-sky-500/25 shrink-0 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-desktop"></i>
+                            </div>
+                            <div class="relative z-10 flex-1 min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <h3 class="font-heading font-extrabold text-[15px] text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors truncate">Citrix Workspace</h3>
+                                    <span id="citrixPill" class="px-1.5 py-0.5 rounded bg-sky-50 dark:bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-500/30 text-[8px] font-mono font-black shrink-0">SECURE</span>
+                                </div>
+                                <p class="text-[11.5px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">Remote Desktop VPN Gateway</p>
+                                <span class="text-[10px] font-mono font-bold text-sky-600/85 dark:text-sky-400/85 block mt-0.5 truncate">ede.dp-ds.de • IP Whitelist • User ID</span>
+                            </div>
+                            <div class="relative z-10 w-9 h-9 rounded-full bg-sky-50 dark:bg-sky-500/20 text-sky-600 dark:text-sky-300 border border-sky-200/80 dark:border-sky-500/30 flex items-center justify-center group-hover:bg-sky-500 group-hover:text-white transition-all shrink-0">
+                                <i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 text-xs transition-transform"></i>
+                            </div>
+                        </a>
+
+                        <!-- 3. DE ⇄ EN Translator -->
+                        <a href="https://translate.google.com/?sl=de&tl=en&op=translate" target="_blank" rel="noopener noreferrer"
+                           class="portal-card group p-4 rounded-2xl bg-white dark:bg-slate-800/70 border border-slate-200/90 dark:border-slate-700/80 border-l-4 border-l-indigo-500 hover:border-indigo-300 dark:hover:border-indigo-500/60 shadow-sm hover:shadow-lg flex items-center gap-3.5">
+                            <i class="fa-solid fa-language absolute -right-2 -bottom-3 text-[58px] text-indigo-500/[0.06] group-hover:scale-110 group-hover:-rotate-6 transition-transform pointer-events-none"></i>
+                            <div class="relative z-10 w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white flex items-center justify-center text-xl shadow-md shadow-indigo-500/25 shrink-0 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-language"></i>
+                            </div>
+                            <div class="relative z-10 flex-1 min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <h3 class="font-heading font-extrabold text-[15px] text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors truncate">DE ⇄ EN Translator</h3>
+                                    <span class="px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30 text-[8px] font-mono font-black shrink-0">TOOL</span>
+                                </div>
+                                <p class="text-[11.5px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">German to English Instant Lookup</p>
+                                <span class="text-[10px] font-mono font-bold text-indigo-600/85 dark:text-indigo-400/85 block mt-0.5 truncate">translate.google.com</span>
+                            </div>
+                            <div class="relative z-10 w-9 h-9 rounded-full bg-indigo-50 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-500/30 flex items-center justify-center group-hover:bg-indigo-500 group-hover:text-white transition-all shrink-0">
+                                <i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 text-xs transition-transform"></i>
+                            </div>
+                        </a>
+
+                        <!-- 4. PBL Global Portal -->
+                        <a href="https://www.panbusiness.net/eng/index.php" target="_blank" rel="noopener noreferrer"
+                           class="portal-card group p-4 rounded-2xl bg-white dark:bg-slate-800/70 border border-slate-200/90 dark:border-slate-700/80 border-l-4 border-l-orange-500 hover:border-orange-300 dark:hover:border-orange-500/60 shadow-sm hover:shadow-lg flex items-center gap-3.5">
+                            <i class="fa-solid fa-globe absolute -right-2 -bottom-3 text-[58px] text-orange-500/[0.06] group-hover:scale-110 group-hover:-rotate-6 transition-transform pointer-events-none"></i>
+                            <div class="relative z-10 w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-400 to-amber-500 text-white flex items-center justify-center text-lg shadow-md shadow-orange-500/25 shrink-0 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-globe"></i>
+                            </div>
+                            <div class="relative z-10 flex-1 min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <h3 class="font-heading font-extrabold text-[15px] text-slate-900 dark:text-white group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors truncate">PBL Global Portal</h3>
+                                    <span class="px-1.5 py-0.5 rounded bg-orange-50 dark:bg-orange-500/15 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-500/30 text-[8px] font-mono font-black shrink-0">WEB</span>
+                                </div>
+                                <p class="text-[11.5px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">Corporate Website &amp; Info</p>
+                                <span class="text-[10px] font-mono font-bold text-orange-600/85 dark:text-orange-400/85 block mt-0.5 truncate">panbusiness.net</span>
+                            </div>
+                            <div class="relative z-10 w-9 h-9 rounded-full bg-orange-50 dark:bg-orange-500/20 text-orange-600 dark:text-orange-300 border border-orange-200/80 dark:border-orange-500/30 flex items-center justify-center group-hover:bg-orange-500 group-hover:text-white transition-all shrink-0">
+                                <i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 text-xs transition-transform"></i>
+                            </div>
+                        </a>
+
+                        <!-- Urgent Help Strip -->
+                        <button type="button" onclick="openSupportModal()" class="mt-0.5 w-full p-3 rounded-2xl bg-slate-50 hover:bg-blue-50/80 dark:bg-slate-800/60 dark:hover:bg-blue-950/35 border border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-400 flex items-center justify-between gap-2 text-xs transition">
+                            <span class="font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-2">
+                                <i class="fa-solid fa-phone-volume text-blue-500"></i>
+                                Need urgent IT or Reception help?
+                            </span>
+                            <span class="font-heading font-extrabold text-blue-600 dark:text-blue-400">View Contacts &rarr;</span>
+                        </button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- 🔻 FOOTER -->
+    <footer class="px-3 sm:px-6 pb-3 pt-1 shrink-0 relative z-30">
+        <div class="max-w-[1440px] mx-auto px-3.5 sm:px-4 py-2 rounded-2xl bg-white/90 dark:bg-[#0b1222]/90 backdrop-blur-2xl border border-slate-200/90 dark:border-white/10 shadow-[0_8px_24px_-8px_rgba(15,23,42,0.08)] flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <div class="flex items-center gap-2 font-mono font-bold text-slate-500 dark:text-slate-400">
+                <span>&copy; <span id="yearNow">2026</span> <strong class="text-slate-800 dark:text-white font-heading">PBL<span class="text-blue-600 dark:text-blue-400">Connect</span></strong></span>
+                <span class="text-slate-300 dark:text-slate-700">•</span>
+                <span class="inline-flex items-center gap-1 text-teal-600 dark:text-teal-400" title="Certified by Euroglobal Certifications (UK) Limited">
+                    <i class="fa-solid fa-shield-halved text-[10px]"></i> ISO/IEC 27001:2022
+                </span>
+            </div>
+
+            <!-- Auto-Rotating 15s Tip -->
+            <div id="tipWrap" class="hidden md:flex items-center gap-2 max-w-[540px] px-3 py-1 rounded-xl bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700">
+                <span class="text-[9.5px] font-mono font-black uppercase text-amber-600 dark:text-amber-400 shrink-0"><i class="fa-solid fa-lightbulb mr-1"></i>Tip</span>
+                <span id="tipText" class="text-[11px] font-medium text-slate-600 dark:text-slate-300 transition-opacity duration-300 truncate">Press <strong>Win + L</strong> every time you leave your desk.</span>
+            </div>
+
+            <button type="button" onclick="copyText('E-31, Sector-8, Noida-201301', 'Office Address')" class="font-mono text-[10.5px] font-bold text-slate-500 hover:text-blue-600 dark:text-slate-400 transition">
+                <i class="fa-solid fa-location-dot text-rose-500 mr-1"></i>E-31, Sector-8, Noida-201301
+            </button>
+        </div>
+    </footer>
+
+    <!-- 📞 IT DESK & RECEPTION MODAL (Larger & Richer) -->
+    <div id="supportModal" onclick="if(event.target === this) closeSupportModal()"
+         class="hidden fixed inset-0 z-[100] bg-slate-950/65 backdrop-blur-md items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-[1.85rem] border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden flex flex-col">
+            <div class="h-1.5 w-full bg-gradient-to-r from-blue-600 via-indigo-500 to-sky-400"></div>
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-gradient-to-r from-blue-50/80 via-white to-sky-50/60 dark:from-slate-800/80 dark:via-slate-900 dark:to-slate-900">
+                <div class="flex items-center gap-3.5">
+                    <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center text-base shadow-md"><i class="fa-solid fa-headset"></i></span>
+                    <div>
+                        <h3 class="font-heading font-black text-lg text-slate-900 dark:text-white leading-tight">Noida HQ Support Desk</h3>
+                        <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Click any phone, email, or extension to copy</span>
+                    </div>
+                </div>
+                <button type="button" id="closeSupportBtn" onclick="closeSupportModal()" class="outline-none focus-visible:ring-2 focus-visible:ring-rose-400 w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-50 hover:text-rose-600 dark:bg-slate-800 text-slate-400 flex items-center justify-center transition cursor-pointer"><i class="fa-solid fa-xmark text-sm"></i></button>
+            </div>
+            <div id="supportList" class="p-5 flex flex-col gap-3 max-h-[68vh] overflow-y-auto custom-scroll"></div>
+            <div class="px-6 py-3 bg-slate-50 dark:bg-black/25 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-500">
+                <span>Reception (Hema Bisht): <strong class="text-slate-800 dark:text-white">EXT 701</strong> &bull; IT Ext: <strong class="text-slate-800 dark:text-white">719</strong></span>
+                <button type="button" onclick="copyText('4250700', 'Reception Landline')" class="px-3 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-blue-600 dark:text-blue-400 font-bold hover:border-blue-400 transition">Copy 4250700</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toastBar" class="pointer-events-none opacity-0 translate-y-6 fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-2xl flex items-center gap-2 text-xs font-bold z-[120]">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toastMsg">Copied!</span>
+    </div>
+
+    <script>
+        // ============================================================
+        // 🎯 LAUNCH CONFIGURATION (Edit Only These Values!)
+        // ============================================================
+        const LAUNCH_CONFIG = {
+            launchDateISO: "2027-03-01T08:30:00+05:30",  // Target Launch (IST)
+            launchLabel:   "01 Mar 2027 • 08:30 AM IST",
+            buildStartISO: "2026-10-04T09:00:00+05:30",  // Progress bar start
+            livePortalUrl: "portal.html",                // Real intranet file
+            previewKeyword: "vikas143"                   // Secret key to preview live portal
+        };
+
+        const QUICK_TIPS = [
+            "Press <strong>Win + L</strong> every time you step away from your desk.",
+            "Save official files strictly on <strong>Production Share Drive</strong> — never on Desktop or USB.",
+            "Check the <strong>sender domain after @</strong> to spot phishing emails.",
+            "Use <strong>10+ complex characters</strong> rotated every 90 days.",
+            "Zero <strong>mobile photos</strong> of client invoices or screens.",
+            "Clicked something suspicious? <strong>Stop → Do Not Hide → Tell IT</strong>.",
+            "Use <strong>Win + Shift + S</strong> for quick area screenshots.",
+            "Remember the <strong>20-20-20 rule</strong> to rest your eyes."
+        ];
+
+        function escHtml(str) {
+            if (typeof window.pblEscapeHtml === 'function') return window.pblEscapeHtml(str);
+            return String(str ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        }
+
+        // Theme Sync
+        function applyTheme(dark) {
+            document.documentElement.classList.toggle('dark', dark);
+            document.documentElement.classList.toggle('light', !dark);
+            document.getElementById('themeIcon').className = dark ? 'fa-solid fa-sun text-xs text-amber-400' : 'fa-solid fa-moon text-xs';
+            try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+        }
+        function toggleTheme() { applyTheme(!document.documentElement.classList.contains('dark')); }
+        (function initTheme() {
+            let stored = null;
+            try { stored = localStorage.getItem('theme'); } catch {}
+            const isDark = stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            applyTheme(isDark);
+        })();
+
+        // Toast & Clipboard
+        let toastTimer;
+        function showToast(msg) {
+            clearTimeout(toastTimer);
+            const bar = document.getElementById('toastBar');
+            document.getElementById('toastMsg').textContent = msg;
+            bar.classList.remove('opacity-0', 'translate-y-6');
+            bar.classList.add('opacity-100', 'translate-y-0');
+            toastTimer = setTimeout(() => {
+                bar.classList.add('opacity-0', 'translate-y-6');
+                bar.classList.remove('opacity-100', 'translate-y-0');
+            }, 2400);
+        }
+        function copyText(text, label) {
+            const fb = () => {
+                const ta = document.createElement('textarea');
+                ta.value = text; document.body.appendChild(ta); ta.select();
+                try { document.execCommand('copy'); } catch {}
+                document.body.removeChild(ta);
+            };
+            if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).catch(fb);
+            else fb();
+            showToast(`Copied ${label}: ${text}`);
+        }
+
+        // ============================================================
+        // ✅ AUTO-ADVANCING ROADMAP (Synced Live with Build %!)
+        // ============================================================
+        const ROADMAP_MILESTONES = [
+            { atPct: 15, label: "Dashboard Layout & Theme" },
+            { atPct: 35, label: "Header, Clocks & Live Health" },
+            { atPct: 50, label: "IT Support, Leave & Holidays" },
+            { atPct: 70, label: "Production, SOPs & Quick Search" },
+            { atPct: 85, label: "2027 Calendar & Floor Testing" },
+            { atPct: 98, label: "Final Audit & Go-Live Cutover" }
+        ];
+        let lastMilestoneSig = '';
+
+        function renderLaunchChecklist(pct) {
+            const done = [];
+            const remaining = [];
+            let activeAssigned = false;
+
+            ROADMAP_MILESTONES.forEach(m => {
+                if (pct >= m.atPct) {
+                    done.push(m.label);
+                } else {
+                    remaining.push({ label: m.label, active: !activeAssigned });
+                    activeAssigned = true;
+                }
+            });
+
+            const sig = `${done.length}:${remaining.length}`;
+            if (sig === lastMilestoneSig) return;
+            lastMilestoneSig = sig;
+
+            const doneEl = document.getElementById('doneTasksList');
+            const todoEl = document.getElementById('todoTasksList');
+
+            if (doneEl) {
+                // Show latest 3 completed milestones so card stays compact & balanced
+                const shownDone = done.slice(-3);
+                doneEl.innerHTML = shownDone.length
+                    ? shownDone.map(t => `<li class="flex items-center gap-1.5"><i class="fa-solid fa-check text-[9.5px] text-emerald-600 dark:text-emerald-400 shrink-0"></i><span class="truncate">${escHtml(t)}</span></li>`).join('')
+                    : `<li class="text-slate-400">Initializing build...</li>`;
+            }
+
+            if (todoEl) {
+                const shownTodo = remaining.slice(0, 3);
+                todoEl.innerHTML = shownTodo.length
+                    ? shownTodo.map(t =>
+                        t.active
+                            ? `<li class="flex items-center gap-1.5 text-amber-800 dark:text-amber-300"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse shrink-0"></span><span class="truncate">${escHtml(t.label)}</span></li>`
+                            : `<li class="flex items-center gap-1.5 text-slate-600 dark:text-slate-300"><i class="fa-regular fa-clock text-[9px] text-slate-400 shrink-0"></i><span class="truncate">${escHtml(t.label)}</span></li>`
+                    ).join('')
+                    : `<li class="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300"><i class="fa-solid fa-rocket text-[9.5px] shrink-0"></i><span>All milestones ready — Live!</span></li>`;
+            }
+        }
+
+        // HTC Split-Flap Countdown Engine + Date Timeline %
+        const targetMs = new Date(LAUNCH_CONFIG.launchDateISO).getTime();
+        const startMs = new Date(LAUNCH_CONFIG.buildStartISO).getTime();
+        let lastVals = { d: '', h: '', m: '', s: '' };
+        let flipTimers = {};
+        let launchedOnce = false;
+
+        document.getElementById('launchDateLabel').textContent = LAUNCH_CONFIG.launchLabel;
+        document.getElementById('enterLiveBtn').href = LAUNCH_CONFIG.livePortalUrl;
+        document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+        function setFlipUnit(boxId, key, val) {
+            const box = document.getElementById(boxId);
+            if (!box) return;
+            const nextStr = String(val).padStart(2, '0');
+            const prevStr = lastVals[key];
+
+            const topStatic = box.querySelector('.flip-top span');
+            const botStatic = box.querySelector('.flip-bottom span');
+            const leafTop = box.querySelector('.flip-leaf-top span');
+            const leafBot = box.querySelector('.flip-leaf-bottom span');
+
+            // First paint: no flip animation
+            if (!prevStr) {
+                topStatic.textContent = nextStr;
+                botStatic.textContent = nextStr;
+                leafTop.textContent = nextStr;
+                leafBot.textContent = nextStr;
+                lastVals[key] = nextStr;
+                return;
+            }
+            if (prevStr === nextStr) return;
+
+            clearTimeout(flipTimers[key]);
+            box.classList.remove('is-flipping');
+
+            // Prepare HTC split-flap halves
+            topStatic.textContent = nextStr;  // Behind upper flap: NEW
+            botStatic.textContent = prevStr;  // Static bottom until flap lands: OLD
+            leafTop.textContent = prevStr;    // Upper falling flap: OLD
+            leafBot.textContent = nextStr;    // Lower swinging flap: NEW
+
+            void box.offsetWidth; // Restart CSS animation cleanly
+            box.classList.add('is-flipping');
+            lastVals[key] = nextStr;
+
+            flipTimers[key] = setTimeout(() => {
+                botStatic.textContent = nextStr;
+                leafTop.textContent = nextStr;
+                box.classList.remove('is-flipping');
+            }, 540);
+        }
+
+        function updateCountdown() {
+            const now = Date.now();
+            const diff = targetMs - now;
+
+            const rawPct = ((now - startMs) / Math.max(1, targetMs - startMs)) * 100;
+            const pct = diff <= 0 ? 100 : Math.max(5, Math.min(99, Math.round(Number.isFinite(rawPct) ? rawPct : 0)));
+            document.getElementById('launchPctBar').style.width = `${pct}%`;
+            document.getElementById('launchPctText').textContent = `${pct}%`;
+            renderLaunchChecklist(pct);
+
+            if (diff <= 0) {
+                document.getElementById('countdownWrap').classList.add('hidden');
+                document.getElementById('liveBanner').classList.remove('hidden');
+                if (!launchedOnce && typeof confetti === 'function') {
+                    launchedOnce = true;
+                    confetti({ particleCount: 160, spread: 80, origin: { y: 0.55 }, zIndex: 9999 });
+                }
+                return;
+            }
+
+            const days = Math.floor(diff / 86400000);
+            const hours = Math.floor((diff % 86400000) / 3600000);
+            const mins = Math.floor((diff % 3600000) / 60000);
+            const secs = Math.floor((diff % 60000) / 1000);
+
+            setFlipUnit('flip-days', 'd', days);
+            setFlipUnit('flip-hours', 'h', hours);
+            setFlipUnit('flip-mins', 'm', mins);
+            setFlipUnit('flip-secs', 's', secs);
+        }
+
+        // Dual Clocks + Noida On-Duty IT
+        function getNoidaIT() {
+            const src = window.PBL_IT_SHIFTS || {
+                vikas: { name: "Vikas Rawat", location: "All",   role: "IT Head",                start: 9.5,  end: 17.5,  days: [1, 2, 3, 4, 5],    startLbl: "9:30 AM", endLbl: "5:30 PM", phone: "+91 9911958778", email: "vik24x7@gmail.com" },
+                anil:  { name: "Anil Singh",  location: "Noida", role: "Networking & Security",  start: 8.0,  end: 15.75, days: [1, 2, 3, 4, 5],    startLbl: "8:00 AM", endLbl: "3:45 PM", phone: "+91 9871118774", email: "kaintura.singh22@gmail.com" },
+                ashok: { name: "Ashok Singh", location: "Noida", role: "Hardware & Peripherals", start: 14.5, end: 21.5,  days: [1, 2, 3, 4, 5, 6], startLbl: "2:30 PM", endLbl: "9:30 PM", phone: "+91 7210903753", email: "as1704510@gmail.com" }
+            };
+            return Object.values(src).filter(e => {
+                const loc = String(e.location || '').toLowerCase();
+                return !loc || loc === 'noida' || loc === 'all';
+            });
+        }
+
+        function updateClocksAndDuty() {
+            const now = new Date();
+            document.getElementById('indiaClock').textContent = now.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: true }).toUpperCase();
+            document.getElementById('germanyClock').textContent = now.toLocaleTimeString('en-DE', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit', hour12: false });
+
+            const ist = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+            const dow = ist.getDay(), cur = ist.getHours() + ist.getMinutes() / 60;
+            const iso = `${ist.getFullYear()}-${String(ist.getMonth() + 1).padStart(2, '0')}-${String(ist.getDate()).padStart(2, '0')}`;
+            const govtHols = new Set((window.PBL_DEFAULT_HOLIDAYS || []).filter(h => String(h.type).toLowerCase() === 'government').map(h => h.date));
+            const isHol = govtHols.has(iso);
+
+            const shifts = getNoidaIT();
+            const active = (dow === 0 || isHol) ? [] : shifts.filter(s => s.days.includes(dow) && cur >= s.start && cur <= s.end);
+            const floorActive = active.filter(s => !/head/i.test(s.role)).sort((a, b) => a.end - b.end);
+
+            const pill = document.getElementById('onDutyPill');
+            const dot = document.getElementById('onDutyDot');
+            const el = document.getElementById('onDutyText');
+            const onCls = 'hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-500/15 dark:hover:bg-emerald-500/25 border border-emerald-200/90 dark:border-emerald-500/30 text-[10.5px] font-mono font-bold text-emerald-700 dark:text-emerald-300 shadow-sm transition active:scale-95 cursor-pointer';
+            const offCls = 'hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-[10.5px] font-mono font-bold text-slate-600 dark:text-slate-300 shadow-sm transition active:scale-95 cursor-pointer';
+
+            if (floorActive.length > 0) {
+                const names = floorActive.map(s => s.name.split(' ')[0]).join(' & ');
+                const lastEnd = floorActive[floorActive.length - 1].endLbl || '';
+                el.textContent = `IT On Duty: ${names}${lastEnd ? ' (till ' + lastEnd + ')' : ''}`;
+                pill.className = onCls;
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0';
+                pill.title = floorActive.map(s => `${s.name} • ${s.role} (${s.startLbl} – ${s.endLbl})`).join(' | ') + ' • Click for contact';
+            } else if (active.length > 0) {
+                const h = active[0];
+                el.textContent = `IT On Duty: ${h.name.split(' ')[0]} (Head • till ${h.endLbl})`;
+                pill.className = onCls;
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0';
+                pill.title = `${h.name} • ${h.role} (${h.startLbl} – ${h.endLbl}) • Click for contact`;
+            } else {
+                el.textContent = isHol ? 'IT Desk: Holiday' : (dow === 0 ? 'IT Desk: Sunday Off' : 'IT Desk: Off-Hours');
+                pill.className = offCls;
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0';
+                pill.title = 'Floor IT Desk: 8:00 AM – 9:30 PM IST (Mon–Sat) • Click for contacts';
+            }
+        }
+
+        // Live Noida Weather & AQI (Open-Meteo, Keyless, 20m cache)
+        async function loadNoidaWeather() {
+            const cacheKey = 'pbl_cs_weather_v1';
+            const paint = (temp, emoji, aqi) => {
+                document.getElementById('weatherEmoji').textContent = emoji;
+                document.getElementById('weatherTemp').textContent = `${temp}°C`;
+                const aqiEl = document.getElementById('weatherAqi');
+                if (aqi !== null && aqi !== undefined) {
+                    const bg = aqi <= 50 ? '#10b981' : (aqi <= 100 ? '#f59e0b' : (aqi <= 150 ? '#f97316' : (aqi <= 200 ? '#ef4444' : '#991b1b')));
+                    aqiEl.style.background = bg;
+                    aqiEl.textContent = `AQI ${aqi}`;
+                    aqiEl.classList.remove('hidden');
+                }
+            };
+            try {
+                const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+                if (cached && (Date.now() - cached.ts < 20 * 60 * 1000)) { paint(cached.temp, cached.emoji, cached.aqi); return; }
+            } catch {}
+            try {
+                const [wRes, aRes] = await Promise.all([
+                    fetch('https://api.open-meteo.com/v1/forecast?latitude=28.5355&longitude=77.3910&current=temperature_2m,weather_code&timezone=Asia%2FKolkata'),
+                    fetch('https://air-quality-api.open-meteo.com/v1/air-quality?latitude=28.5355&longitude=77.3910&current=us_aqi').catch(() => null)
+                ]);
+                if (!wRes.ok) return;
+                const w = await wRes.json();
+                const a = aRes && aRes.ok ? await aRes.json() : null;
+                const code = w.current?.weather_code ?? 1;
+                const emoji = code === 0 ? '☀️' : (code <= 3 ? '⛅' : (code <= 48 ? '🌫️' : (code <= 67 ? '🌧️' : '⛈️')));
+                const temp = Math.round(w.current?.temperature_2m ?? 0);
+                const aqi = a?.current?.us_aqi !== undefined ? Math.round(a.current.us_aqi) : null;
+                paint(temp, emoji, aqi);
+                try { localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), temp, emoji, aqi })); } catch {}
+            } catch {}
+        }
+
+        // Live Infra / Citrix Status (Gracefully skips if standalone)
+        async function loadSystemStatus() {
+            try {
+                const res = await fetch('data/system-status.json?v=' + Date.now());
+                if (!res.ok) return;
+                const data = await res.json();
+                const systems = data.systems || [];
+                const downs = systems.filter(s => s.status === 'down').length;
+                const warns = systems.filter(s => s.status === 'warn').length;
+                const badge = document.getElementById('infraBadge');
+                const txt = document.getElementById('infraText');
+                if (downs > 0) {
+                    badge.className = 'hidden sm:flex items-center gap-1.5 h-9 px-3 rounded-full bg-rose-50 dark:bg-rose-500/15 border border-rose-200 dark:border-rose-500/30 font-mono text-[10px] font-black text-rose-700 dark:text-rose-300';
+                    txt.textContent = `${downs} Down`;
+                } else if (warns > 0) {
+                    badge.className = 'hidden sm:flex items-center gap-1.5 h-9 px-3 rounded-full bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 font-mono text-[10px] font-black text-amber-700 dark:text-amber-300';
+                    txt.textContent = `${warns} Alert`;
+                } else txt.textContent = 'All OK';
+
+                const citrix = systems.find(s => /citrix/i.test(s.name || ''));
+                const cPill = document.getElementById('citrixPill');
+                if (citrix && cPill) {
+                    if (citrix.status === 'down') { cPill.textContent = 'DOWN'; cPill.className = 'px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 border border-rose-300 text-[8px] font-mono font-black shrink-0'; }
+                    else if (citrix.status === 'warn') { cPill.textContent = 'SLOW'; cPill.className = 'px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 border border-amber-300 text-[8px] font-mono font-black shrink-0'; }
+                }
+            } catch {}
+        }
+
+        // Support Modal (Bigger Cards + Photo + Live On-Duty Badge + Bulletproof Close)
+        function openSupportModal() {
+            const ist = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+            const dow = ist.getDay(), cur = ist.getHours() + ist.getMinutes() / 60;
+            const photoMap = { 'Vikas Rawat': 'vikas-rawat.jpg', 'Anil Singh': 'anil-singh.jpg', 'Ashok Singh': 'ashok-singh.jpg' };
+
+            const list = document.getElementById('supportList');
+            list.innerHTML = getNoidaIT().map(c => {
+                const isOn = dow !== 0 && c.days.includes(dow) && cur >= c.start && cur <= c.end;
+                const photo = photoMap[c.name] || '';
+                const avatar = photo
+                    ? `<img src="assets/images/${photo}" alt="${escHtml(c.name)}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23dbeafe%22/><text x=%2250%%22 y=%2255%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2246%22>👨‍💻</text></svg>';">`
+                    : `<span class="font-bold text-sm text-blue-600">${escHtml(c.name.charAt(0))}</span>`;
+
+                return `
+                    <div class="p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-800/75 border ${isOn ? 'border-emerald-300/90 dark:border-emerald-500/40' : 'border-slate-200/85 dark:border-slate-700'} flex flex-wrap items-center justify-between gap-3 shadow-sm">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <div class="w-12 h-12 rounded-2xl overflow-hidden border-2 ${isOn ? 'border-emerald-500' : 'border-slate-200 dark:border-slate-700'} bg-slate-100 shrink-0 flex items-center justify-center">${avatar}</div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h4 class="font-heading font-black text-[15px] text-slate-900 dark:text-white">${escHtml(c.name)}</h4>
+                                    <span class="px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-600 dark:text-blue-300 text-[9px] font-mono font-black">${/head/i.test(c.role) ? 'IT HEAD' : 'NOIDA HQ'}</span>
+                                    ${isOn ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30 text-[9px] font-mono font-black"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>ON DUTY</span>' : ''}
+                                </div>
+                                <span class="text-xs text-slate-500 dark:text-slate-400 block mt-0.5">${escHtml(c.role)} • ${escHtml(c.startLbl)} – ${escHtml(c.endLbl)}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="copyText('${escHtml(c.phone)}', '${escHtml(c.name)} Phone')" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 hover:border-emerald-400 shadow-sm transition active:scale-95"><i class="fa-solid fa-phone mr-1.5"></i>${escHtml(c.phone)}</button>
+                            <button type="button" onclick="copyText('${escHtml(c.email)}', '${escHtml(c.name)} Email')" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-mono font-bold text-sky-600 dark:text-sky-400 hover:border-sky-400 shadow-sm transition active:scale-95" title="${escHtml(c.email)}"><i class="fa-solid fa-envelope mr-1"></i>Email</button>
+                        </div>
+                    </div>`;
+            }).join('');
+            const m = document.getElementById('supportModal');
+            if (!m) return;
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            m.style.display = 'flex';
+        }
+
+        function closeSupportModal() {
+            const m = document.getElementById('supportModal');
+            if (!m) return;
+            m.style.display = 'none';
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        document.getElementById('closeSupportBtn')?.addEventListener('click', closeSupportModal);
+
+        // Auto-Rotating Tips (15s)
+        let tipIdx = 0;
+        setInterval(() => {
+            const el = document.getElementById('tipText');
+            if (!el || document.hidden) return;
+            el.classList.add('opacity-0');
+            setTimeout(() => {
+                tipIdx = (tipIdx + 1) % QUICK_TIPS.length;
+                el.innerHTML = QUICK_TIPS[tipIdx];
+                el.classList.remove('opacity-0');
+            }, 240);
+        }, 15000);
+
+        // Secret Preview Shortcut ('vikas' -> live portal preview before launch!)
+        let secretBuf = '';
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') { closeSupportModal(); return; }
+            const tag = (e.target?.tagName || '').toUpperCase();
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || e.ctrlKey || e.altKey || e.metaKey) return;
+            if (e.key.length === 1) {
+                secretBuf = (secretBuf + e.key.toLowerCase()).slice(-LAUNCH_CONFIG.previewKeyword.length);
+                if (secretBuf === LAUNCH_CONFIG.previewKeyword.toLowerCase()) {
+                    secretBuf = '';
+                    showToast('Opening Live Intranet Preview...');
+                    setTimeout(() => { window.location.href = LAUNCH_CONFIG.livePortalUrl; }, 450);
+                }
+            }
+        });
+
+        // Boot
+        updateCountdown();
+        updateClocksAndDuty();
+        loadNoidaWeather();
+        loadSystemStatus();
+        setInterval(updateCountdown, 1000);
+        setInterval(updateClocksAndDuty, 1000);
+        setInterval(loadSystemStatus, 180000);
+
+        if (window.particlesJS && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            particlesJS("particles-js", {
+                particles: { number: { value: 42, density: { enable: true, value_area: 900 } }, color: { value: "#3b82f6" }, shape: { type: "circle" }, opacity: { value: 0.3 }, size: { value: 2.5, random: true }, line_linked: { enable: true, distance: 150, color: "#6366f1", opacity: 0.2, width: 1 }, move: { enable: true, speed: 1.4, out_mode: "out" } },
+                interactivity: { detect_on: "window", events: { onhover: { enable: true, mode: "repulse" }, onclick: { enable: false }, resize: true }, modes: { repulse: { distance: 105, duration: 0.4 } } },
+                retina_detect: true
+            });
+        }
+    </script>
+</body>
+</html>
