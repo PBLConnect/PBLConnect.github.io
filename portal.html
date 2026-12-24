@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Portal Under Construction | PBL Connect (Noida HQ)</title>
+    <link rel="icon" type="image/png" href="assets/images/pbl-logo.png">
+
+    <script src="config.js" onerror="window.PBL_NO_CONFIG=true;"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+    <style>
+        html, body {
+            margin: 0; padding: 0;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.25s ease, color 0.2s ease;
+        }
+
+        .mesh-bg {
+            background-color: #eef2f7;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(245, 158, 11, 0.13) 0px, transparent 48%),
+                radial-gradient(at 52% 0%, rgba(59, 130, 246, 0.12) 0px, transparent 46%),
+                radial-gradient(at 100% 100%, rgba(99, 102, 241, 0.11) 0px, transparent 50%),
+                radial-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+        }
+        .dark .mesh-bg {
+            background-color: #020617;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(245, 158, 11, 0.16) 0px, transparent 48%),
+                radial-gradient(at 50% 0%, rgba(37, 99, 235, 0.18) 0px, transparent 45%),
+                radial-gradient(at 100% 100%, rgba(99, 102, 241, 0.14) 0px, transparent 50%),
+                radial-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+        }
+
+        #particles-js {
+            position: fixed; inset: 0; width: 100%; height: 100%;
+            z-index: 0; pointer-events: none;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(20px, -14px, 0) scale(1.06); }
+        }
+        .aurora-orb { animation: floatSlow 14s ease-in-out infinite; will-change: transform; }
+        .aurora-orb-delay { animation: floatSlow 18s ease-in-out infinite reverse; will-change: transform; }
+
+        @keyframes spinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes spinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+        .gear-cw { animation: spinCW 9s linear infinite; }
+        .gear-ccw { animation: spinCCW 7s linear infinite; }
+
+        @keyframes scanBeam {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(220%); }
+        }
+        .scan-track { position: relative; overflow: hidden; }
+        .scan-track::after {
+            content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 45%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+            animation: scanBeam 2.1s infinite ease-in-out;
+        }
+
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            70% { transform: scale(1.18); opacity: 0; }
+            100% { transform: scale(1.18); opacity: 0; }
+        }
+        .pulse-ring { animation: pulseRing 2.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .aurora-orb, .aurora-orb-delay, .gear-cw, .gear-ccw, .scan-track::after, .pulse-ring { animation: none !important; }
+            #particles-js { display: none !important; }
+        }
+
+        /* Full HD (1920x1080 @ 100%) -> Exact 125% Proportions (Leaves 1280x1024 Untouched!) */
+        @media (min-width: 1680px) and (min-height: 900px) {
+            body > header,
+            body > main,
+            body > footer {
+                zoom: 1.25;
+            }
+        }
+    </style>
+</head>
+
+<body class="mesh-bg min-h-[100dvh] lg:h-[100dvh] w-screen flex flex-col overflow-y-auto lg:overflow-hidden text-slate-800 dark:text-slate-100 relative">
+
+    <!-- 🌌 AMBIENT ORBS & PARTICLES -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="aurora-orb absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full blur-[100px] bg-amber-500/15 dark:bg-amber-500/15"></div>
+        <div class="aurora-orb-delay absolute -bottom-28 right-6 w-[440px] h-[440px] rounded-full blur-[110px] bg-blue-500/15 dark:bg-indigo-500/20"></div>
+    </div>
+    <div id="particles-js"></div>
+
+    <!-- TOP CAUTION / CONSTRUCTION ACCENT STRIP -->
+    <div class="h-1 w-full bg-gradient-to-r from-amber-500 via-orange-500 to-blue-600 shrink-0 relative z-30"></div>
+
+    <!-- 🚀 HEADER -->
+    <header class="px-3 sm:px-6 pt-3 pb-1 shrink-0 relative z-30">
+        <div class="max-w-[1440px] mx-auto h-14 px-3 sm:px-4 rounded-2xl bg-white/90 dark:bg-[#0b1222]/90 backdrop-blur-2xl border border-slate-200/90 dark:border-white/10 shadow-[0_10px_28px_-8px_rgba(15,23,42,0.08)] flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <a href="index.html" class="flex items-center gap-2 bg-slate-50 dark:bg-slate-800/90 hover:border-blue-400 pl-2.5 pr-3.5 py-1.5 rounded-full border border-slate-200/90 dark:border-slate-700 transition shrink-0">
+                    <img src="assets/images/pbl-logo.png" alt="PBL Logo" class="h-4 sm:h-5 w-auto object-contain dark:brightness-0 dark:invert"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span style="display:none;" class="w-5 h-5 rounded-md bg-gradient-to-tr from-blue-600 to-indigo-600 text-white text-xs font-black items-center justify-center">P</span>
+                    <span class="font-heading font-black text-sm sm:text-base tracking-tight text-slate-900 dark:text-white leading-none">PBL<span class="text-blue-600 dark:text-blue-400">Connect</span></span>
+                </a>
+                <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-200/90 dark:border-amber-500/30 font-mono font-black text-[9.5px] uppercase tracking-wider shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span> UNDER CONSTRUCTION
+                </span>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <!-- Dual Clocks -->
+                <div class="hidden md:flex items-center gap-2.5 h-9 px-3.5 rounded-full bg-slate-50 dark:bg-slate-800/90 border border-slate-200/90 dark:border-slate-700 font-mono text-[11.5px] font-bold">
+                    <div class="flex items-center gap-1.5">
+                        <svg viewBox="0 0 24 16" class="w-4 h-3 rounded-[2px] shadow-sm shrink-0" aria-label="India"><rect width="24" height="5.33" y="0" fill="#FF9933"/><rect width="24" height="5.34" y="5.33" fill="#FFFFFF"/><rect width="24" height="5.33" y="10.67" fill="#138808"/><circle cx="12" cy="8" r="1.9" fill="none" stroke="#000080" stroke-width="0.6"/></svg>
+                        <span class="text-[9px] text-slate-400">IST</span>
+                        <span id="indiaClock" class="tabular-nums text-slate-800 dark:text-white">--:--</span>
+                    </div>
+                    <div class="w-px h-3.5 bg-slate-300 dark:bg-slate-600"></div>
+                    <div class="flex items-center gap-1.5">
+                        <svg viewBox="0 0 24 16" class="w-4 h-3 rounded-[2px] shadow-sm shrink-0" aria-label="Germany"><rect width="24" height="5.33" y="0" fill="#000000"/><rect width="24" height="5.34" y="5.33" fill="#DD0000"/><rect width="24" height="5.33" y="10.67" fill="#FFCE00"/></svg>
+                        <span class="text-[9px] text-slate-400">CET</span>
+                        <span id="germanyClock" class="tabular-nums text-blue-600 dark:text-blue-400">--:--</span>
+                    </div>
+                </div>
+
+                <a href="index.html" class="h-9 px-3.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm flex items-center gap-1.5 transition active:scale-95">
+                    <i class="fa-solid fa-arrow-left text-[10px]"></i>
+                    <span>Main Page</span>
+                </a>
+
+                <button type="button" onclick="toggleTheme()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-amber-50 dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700 text-slate-500 hover:text-amber-500 dark:text-amber-400 flex items-center justify-center transition active:scale-95" title="Toggle Light / Dark">
+                    <i id="themeIcon" class="fa-solid fa-moon text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 🚧 MAIN CENTER STAGE -->
+    <main class="flex-1 min-h-0 px-3 sm:px-6 py-4 flex items-center justify-center relative z-20">
+        <div class="w-full max-w-[920px] bg-white/95 dark:bg-[#0b1222]/95 backdrop-blur-2xl rounded-[2rem] border border-slate-200/90 dark:border-white/10 shadow-[0_28px_70px_-15px_rgba(15,23,42,0.22)] dark:shadow-[0_30px_80px_-15px_rgba(0,0,0,0.8)] overflow-hidden">
+            <div class="h-1.5 w-full bg-gradient-to-r from-amber-500 via-orange-500 to-indigo-600"></div>
+
+            <div class="p-6 sm:p-9 flex flex-col items-center text-center gap-5">
+
+                <!-- GRAPHICAL ANIMATED GEARS & SHIELD -->
+                <div class="relative flex items-center justify-center w-28 h-24">
+                    <div class="pulse-ring absolute w-24 h-24 rounded-full border-2 border-amber-400/50"></div>
+                    <div class="relative w-20 h-20 rounded-3xl bg-gradient-to-br from-amber-500 via-orange-500 to-rose-500 text-white shadow-xl shadow-amber-500/30 flex items-center justify-center border border-white/25">
+                        <i class="fa-solid fa-helmet-safety text-3xl drop-shadow"></i>
+                    </div>
+                    <!-- Orbiting Dual Gears -->
+                    <div class="gear-cw absolute -right-2 -top-1 w-10 h-10 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-md flex items-center justify-center text-blue-600 dark:text-blue-400">
+                        <i class="fa-solid fa-gear text-lg"></i>
+                    </div>
+                    <div class="gear-ccw absolute -left-2 -bottom-1 w-9 h-9 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-md flex items-center justify-center text-amber-500">
+                        <i class="fa-solid fa-gear text-sm"></i>
+                    </div>
+                </div>
+
+                <!-- BADGE & HEADLINE -->
+                <div class="flex flex-col items-center gap-2">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-500/35 font-mono font-black text-[10.5px] uppercase tracking-widest">
+                        <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span> Staging Environment • Build In Progress
+                    </span>
+                    <h1 class="font-heading font-black text-2xl sm:text-4xl tracking-tight text-slate-900 dark:text-white leading-tight">
+                        PBL Connect Portal Is <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 via-orange-500 to-blue-600 dark:from-amber-400 dark:to-sky-400">Under Construction</span>
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium max-w-xl leading-relaxed">
+                        We're performing final configuration, security checks, and Noida HQ floor testing before opening the full intranet workspace.
+                        All daily external work portals remain live below.
+                    </p>
+                </div>
+
+                <!-- ANIMATED STATUS BAR & 3 BUILD STAGES -->
+                <div class="w-full max-w-2xl p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/65 border border-slate-200/90 dark:border-slate-800 flex flex-col gap-3">
+                    <div class="flex items-center justify-between text-xs font-mono font-bold">
+                        <span class="text-slate-600 dark:text-slate-300 flex items-center gap-2">
+                            <i class="fa-solid fa-wrench text-amber-500"></i> Deployment Status
+                        </span>
+                        <span class="text-amber-600 dark:text-amber-400">Staging &amp; QA Active</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                        <div class="scan-track h-full w-[58%] rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-blue-600"></div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-left text-[11px]">
+                        <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800/80 border border-emerald-200/80 dark:border-emerald-500/30 flex items-center gap-2.5">
+                            <span class="w-6 h-6 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-check text-[10px]"></i></span>
+                            <div class="min-w-0"><strong class="block text-slate-800 dark:text-white leading-tight">UI &amp; Core Apps</strong><span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-mono">Built</span></div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800/80 border border-amber-300/90 dark:border-amber-500/40 flex items-center gap-2.5">
+                            <span class="w-6 h-6 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-gear fa-spin text-[10px]"></i></span>
+                            <div class="min-w-0"><strong class="block text-slate-800 dark:text-white leading-tight">Floor QA &amp; Sync</strong><span class="text-[10px] text-amber-600 dark:text-amber-400 font-mono">In Progress</span></div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex items-center gap-2.5">
+                            <span class="w-6 h-6 rounded-lg bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-rocket text-[10px]"></i></span>
+                            <div class="min-w-0"><strong class="block text-slate-800 dark:text-white leading-tight">Public Go-Live</strong><span class="text-[10px] text-slate-400 font-mono">Scheduled</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRIMARY CTA + QUICK WORK PORTALS -->
+                <div class="w-full max-w-2xl flex flex-col gap-3">
+                    <div class="flex flex-wrap items-center justify-center gap-2.5">
+                        <a href="index.html" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:brightness-110 text-white font-heading font-extrabold text-sm shadow-lg shadow-blue-600/25 flex items-center gap-2 transition active:scale-95">
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                            <span>Back to Countdown &amp; Main Page</span>
+                        </a>
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-200/80 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-bold">
+                        <a href="https://workplace.generali.de/logon/LogonPoint/tmindex.html" target="_blank" rel="noopener noreferrer"
+                           class="p-2.5 rounded-xl bg-emerald-50/80 hover:bg-emerald-100 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300 flex items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-briefcase text-xs"></i><span>Generali</span>
+                        </a>
+                        <a href="https://ede.dp-ds.de/vpn/index.html" target="_blank" rel="noopener noreferrer"
+                           class="p-2.5 rounded-xl bg-sky-50/80 hover:bg-sky-100 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-500/30 text-sky-700 dark:text-sky-300 flex items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-desktop text-xs"></i><span>Citrix VPN</span>
+                        </a>
+                        <a href="https://translate.google.com/?sl=de&tl=en&op=translate" target="_blank" rel="noopener noreferrer"
+                           class="p-2.5 rounded-xl bg-indigo-50/80 hover:bg-indigo-100 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-500/30 text-indigo-700 dark:text-indigo-300 flex items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-language text-xs"></i><span>DE ⇄ EN</span>
+                        </a>
+                        <a href="https://www.panbusiness.net/eng/index.php" target="_blank" rel="noopener noreferrer"
+                           class="p-2.5 rounded-xl bg-orange-50/80 hover:bg-orange-100 dark:bg-orange-950/30 border border-orange-200 dark:border-orange-500/30 text-orange-700 dark:text-orange-300 flex items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-globe text-xs"></i><span>PBL Global</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- 🔻 FOOTER -->
+    <footer class="px-3 sm:px-6 pb-3 pt-1 shrink-0 relative z-30">
+        <div class="max-w-[1440px] mx-auto px-4 py-2 rounded-2xl bg-white/90 dark:bg-[#0b1222]/90 backdrop-blur-2xl border border-slate-200/90 dark:border-white/10 shadow-[0_8px_24px_-8px_rgba(15,23,42,0.08)] flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+            <span>&copy; <span id="yearNow">2026</span> <strong class="font-heading text-slate-800 dark:text-white">PBL<span class="text-blue-600 dark:text-blue-400">Connect</span></strong></span>
+            <span class="inline-flex items-center gap-1.5 text-teal-600 dark:text-teal-400 font-bold"><i class="fa-solid fa-shield-halved text-[10px]"></i> ISO/IEC 27001:2022 Certified</span>
+            <span>E-31, Sector-8, Noida-201301</span>
+        </div>
+    </footer>
+
+    <script>
+        function applyTheme(dark) {
+            document.documentElement.classList.toggle('dark', dark);
+            document.documentElement.classList.toggle('light', !dark);
+            document.getElementById('themeIcon').className = dark ? 'fa-solid fa-sun text-xs text-amber-400' : 'fa-solid fa-moon text-xs';
+            try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+        }
+        function toggleTheme() { applyTheme(!document.documentElement.classList.contains('dark')); }
+        (function initTheme() {
+            let stored = null;
+            try { stored = localStorage.getItem('theme'); } catch {}
+            const isDark = stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            applyTheme(isDark);
+        })();
+
+        function updateClocks() {
+            const now = new Date();
+            document.getElementById('indiaClock').textContent = now.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: true }).toUpperCase();
+            document.getElementById('germanyClock').textContent = now.toLocaleTimeString('en-DE', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit', hour12: false });
+        }
+        document.getElementById('yearNow').textContent = new Date().getFullYear();
+        updateClocks();
+        setInterval(updateClocks, 1000);
+
+        if (window.particlesJS && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            particlesJS("particles-js", {
+                particles: { number: { value: 38, density: { enable: true, value_area: 900 } }, color: { value: "#f59e0b" }, shape: { type: "circle" }, opacity: { value: 0.3 }, size: { value: 2.5, random: true }, line_linked: { enable: true, distance: 150, color: "#3b82f6", opacity: 0.2, width: 1 }, move: { enable: true, speed: 1.3, out_mode: "out" } },
+                interactivity: { detect_on: "window", events: { onhover: { enable: true, mode: "repulse" }, onclick: { enable: false }, resize: true }, modes: { repulse: { distance: 100, duration: 0.4 } } },
+                retina_detect: true
+            });
+        }
+    </script>
+</body>
+</html>
