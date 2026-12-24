@@ -120,7 +120,7 @@
     <div id="particles-js"></div>
 
     <div onclick="event.stopPropagation()"
-         class="modal-shell w-full max-w-[1120px] 2xl:max-w-[1260px] max-h-[96vh] bg-white/95 dark:bg-[#0b1222]/95 backdrop-blur-2xl rounded-[1.85rem] border border-slate-200/90 dark:border-white/10 shadow-[0_28px_70px_-15px_rgba(15,23,42,0.42)] dark:shadow-[0_30px_80px_-15px_rgba(0,0,0,0.85)] overflow-hidden flex flex-col relative z-10 cursor-default">
+         class="modal-shell w-full max-w-[1180px] 2xl:max-w-[1320px] lg:h-[min(800px,94vh)] max-h-[96vh] bg-white/95 dark:bg-[#0b1222]/95 backdrop-blur-2xl rounded-[1.85rem] border border-slate-200/90 dark:border-white/10 shadow-[0_28px_70px_-15px_rgba(15,23,42,0.42)] dark:shadow-[0_30px_80px_-15px_rgba(0,0,0,0.85)] overflow-hidden flex flex-col relative z-10 cursor-default">
 
         <div class="h-1 w-full bg-gradient-to-r from-indigo-500 via-blue-500 to-purple-500 shrink-0"></div>
 
@@ -149,7 +149,14 @@
             </div>
 
             <div class="flex items-center gap-2 shrink-0">
-                <!-- 2-Tab Mode Switcher -->
+                <!-- Timeframe Toggle (Placed LEFT of Tab Switcher so Tab Buttons NEVER Shift!) -->
+                <div id="metricsTimeframeWrap" class="hidden md:flex bg-slate-100/95 dark:bg-slate-800/90 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700 text-[10.5px] font-bold gap-0.5">
+                    <button type="button" id="tf-today" onclick="setTimeframe('today')" class="tf-btn px-2.5 py-1 rounded-lg transition-all text-slate-500 dark:text-slate-400">Today</button>
+                    <button type="button" id="tf-lastDay" onclick="setTimeframe('lastDay')" class="tf-btn px-2.5 py-1 rounded-lg transition-all text-slate-500 dark:text-slate-400">Last Day</button>
+                    <button type="button" id="tf-week" onclick="setTimeframe('week')" class="tf-btn px-2.5 py-1 rounded-lg transition-all text-slate-500 dark:text-slate-400">Week</button>
+                </div>
+
+                <!-- 2-Tab Mode Switcher (Anchored Fixed Position) -->
                 <div class="flex bg-slate-100/95 dark:bg-slate-800/90 p-1 rounded-xl border border-slate-200/90 dark:border-slate-700 text-xs font-bold gap-0.5">
                     <button type="button" id="tab-metrics" onclick="switchMode('metrics')" class="px-3 py-1.5 rounded-lg transition-all bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm flex items-center gap-1.5">
                         <i class="fa-solid fa-chart-simple text-[10px]"></i><span class="hidden sm:inline">Live Metrics</span>
@@ -157,13 +164,6 @@
                     <button type="button" id="tab-output" onclick="switchMode('output')" class="px-3 py-1.5 rounded-lg transition-all text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white flex items-center gap-1.5">
                         <i class="fa-solid fa-pen-to-square text-[10px]"></i><span class="hidden sm:inline">Daily Output</span>
                     </button>
-                </div>
-
-                <!-- Timeframe Toggle (Shown on Live Metrics tab) -->
-                <div id="metricsTimeframeWrap" class="hidden md:flex bg-slate-100/95 dark:bg-slate-800/90 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700 text-[10.5px] font-bold gap-0.5">
-                    <button type="button" id="tf-today" onclick="setTimeframe('today')" class="tf-btn px-2.5 py-1 rounded-lg transition-all text-slate-500 dark:text-slate-400">Today</button>
-                    <button type="button" id="tf-lastDay" onclick="setTimeframe('lastDay')" class="tf-btn px-2.5 py-1 rounded-lg transition-all text-slate-500 dark:text-slate-400">Last Day</button>
-                    <button type="button" id="tf-week" onclick="setTimeframe('week')" class="tf-btn px-2.5 py-1 rounded-lg transition-all text-slate-500 dark:text-slate-400">Week</button>
                 </div>
 
                 <button type="button" onclick="loadProductionData(true)" class="w-9 h-9 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-500/15 dark:hover:bg-indigo-500/25 border border-indigo-200/80 dark:border-indigo-500/30 text-indigo-600 dark:text-indigo-300 flex items-center justify-center transition active:scale-95" title="Sync Live Outputs">
@@ -176,7 +176,7 @@
         </div>
 
         <!-- RIBBON 1: LIVE METRICS TELEMETRY -->
-        <div id="metricsRibbon" class="px-5 sm:px-6 py-2 bg-slate-50/90 dark:bg-slate-900/55 border-b border-slate-200/75 dark:border-white/5 flex flex-wrap items-center justify-between gap-2 shrink-0 text-[11px]">
+        <div id="metricsRibbon" class="min-h-[44px] px-5 sm:px-6 py-2 bg-slate-50/90 dark:bg-slate-900/55 border-b border-slate-200/75 dark:border-white/5 flex flex-wrap items-center justify-between gap-2 shrink-0 text-xs">
             <div class="flex flex-wrap items-center gap-3 sm:gap-5">
                 <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><span class="text-slate-500 dark:text-slate-400 font-medium">Window:</span><span id="ribbon-date" class="font-bold font-mono text-slate-800 dark:text-white">Syncing...</span></div>
                 <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-indigo-500"></span><span class="text-slate-500 dark:text-slate-400 font-medium">Volume:</span><span id="ribbon-records" class="font-bold font-mono text-slate-800 dark:text-white">-- Recs</span></div>
@@ -194,7 +194,7 @@
         </div>
 
         <!-- RIBBON 2: DAILY OUTPUT SHIFT TIMER & DRAFT -->
-        <div id="outputRibbon" class="hidden px-5 sm:px-6 py-2 bg-slate-50/90 dark:bg-slate-900/55 border-b border-slate-200/75 dark:border-white/5 flex-wrap items-center justify-between gap-2 shrink-0 text-[11px]">
+        <div id="outputRibbon" class="hidden min-h-[44px] px-5 sm:px-6 py-2 bg-slate-50/90 dark:bg-slate-900/55 border-b border-slate-200/75 dark:border-white/5 flex-wrap items-center justify-between gap-2 shrink-0 text-xs">
             <div class="flex items-center gap-3 flex-wrap">
                 <span class="flex items-center gap-1.5 font-mono font-bold text-slate-600 dark:text-slate-300">
                     <span id="timer-hud-emoji">☀️</span>
@@ -227,18 +227,18 @@
         <div class="flex-1 overflow-y-auto custom-scroll p-3.5 sm:p-5">
 
             <!-- VIEW 1: LIVE METRICS -->
-            <div id="metricsView" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+            <div id="metricsView" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch lg:h-full">
 
                 <!-- LEFT (7 COLS) -->
-                <div class="lg:col-span-7 flex flex-col gap-3.5">
+                <div class="lg:col-span-7 flex flex-col gap-3.5 min-h-0">
                     <!-- Shift Pulse Bar -->
-                    <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/85 dark:border-slate-800 flex flex-col gap-2 shadow-sm">
-                        <div class="flex items-center justify-between gap-2 text-xs">
+                    <div class="p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/85 dark:border-slate-800 flex flex-col gap-2.5 shadow-sm shrink-0">
+                        <div class="flex items-center justify-between gap-2 text-[13px]">
                             <div class="flex items-center gap-2 min-w-0">
-                                <span id="liveShiftIcon" class="text-sm shrink-0">☀️</span>
+                                <span id="liveShiftIcon" class="text-base shrink-0">☀️</span>
                                 <span id="liveShiftTitle" class="font-heading font-black text-slate-800 dark:text-white truncate">Checking Active Shift...</span>
                             </div>
-                            <div class="flex items-center gap-2.5 shrink-0 font-mono text-[10.5px]">
+                            <div class="flex items-center gap-2.5 shrink-0 font-mono text-xs">
                                 <span id="liveShiftCountdown" class="font-bold text-indigo-600 dark:text-indigo-400">--</span>
                                 <span id="metricsIstClock" class="hidden sm:inline text-slate-400 tabular-nums"></span>
                             </div>
@@ -247,241 +247,241 @@
                     </div>
 
                     <!-- Morning vs Evening Comparison -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 shrink-0">
                         <div class="p-4 rounded-2xl bg-gradient-to-br from-rose-50/85 via-white to-amber-50/50 dark:from-rose-950/25 dark:via-slate-800/70 dark:to-slate-900 border border-rose-200/80 dark:border-rose-500/30 flex flex-col gap-2.5 shadow-sm">
                             <div class="flex items-center justify-between border-b border-rose-200/60 dark:border-white/10 pb-2">
-                                <span class="font-heading font-black text-xs uppercase tracking-wider text-rose-600 dark:text-rose-400 flex items-center gap-1.5"><i class="fa-solid fa-sun text-amber-500"></i> Morning Shift</span>
-                                <span class="text-[9.5px] font-mono text-slate-400">8:30 – 4:30</span>
+                                <span class="font-heading font-black text-[13px] uppercase tracking-wider text-rose-600 dark:text-rose-400 flex items-center gap-1.5"><i class="fa-solid fa-sun text-amber-500"></i> Morning Shift</span>
+                                <span class="text-[10.5px] font-mono text-slate-400">8:30 – 4:30</span>
                             </div>
-                            <div class="grid grid-cols-2 gap-2 text-xs">
-                                <div class="p-2 rounded-xl bg-white/85 dark:bg-black/25 border border-rose-100 dark:border-white/5"><span class="text-[9px] font-mono uppercase text-slate-400 block">Records</span><strong id="morn-recs" class="font-mono text-base text-slate-800 dark:text-white">0</strong></div>
-                                <div class="p-2 rounded-xl bg-white/85 dark:bg-black/25 border border-rose-100 dark:border-white/5"><span class="text-[9px] font-mono uppercase text-slate-400 block">Avg RPH</span><strong id="morn-rph" class="font-mono text-base text-rose-600 dark:text-rose-400">0.0</strong></div>
+                            <div class="grid grid-cols-2 gap-2.5 text-xs">
+                                <div class="p-2.5 rounded-xl bg-white/85 dark:bg-black/25 border border-rose-100 dark:border-white/5"><span class="text-[10px] font-mono uppercase text-slate-400 block">Records</span><strong id="morn-recs" class="font-mono text-xl text-slate-800 dark:text-white">0</strong></div>
+                                <div class="p-2.5 rounded-xl bg-white/85 dark:bg-black/25 border border-rose-100 dark:border-white/5"><span class="text-[10px] font-mono uppercase text-slate-400 block">Avg RPH</span><strong id="morn-rph" class="font-mono text-xl text-rose-600 dark:text-rose-400">0.0</strong></div>
                             </div>
-                            <div class="flex items-center justify-between text-[10.5px] font-mono text-slate-500 dark:text-slate-400 pt-0.5">
-                                <span><i class="fa-solid fa-users text-[9px] mr-1"></i><span id="morn-users">0</span> Producers</span>
-                                <span><i class="fa-regular fa-clock text-[9px] mr-1"></i><span id="morn-hrs">0.0</span> hrs</span>
+                            <div class="flex items-center justify-between text-[11.5px] font-mono text-slate-500 dark:text-slate-400 pt-0.5">
+                                <span><i class="fa-solid fa-users text-[10px] mr-1"></i><span id="morn-users">0</span> Producers</span>
+                                <span><i class="fa-regular fa-clock text-[10px] mr-1"></i><span id="morn-hrs">0.0</span> hrs</span>
                             </div>
                         </div>
 
                         <div class="p-4 rounded-2xl bg-gradient-to-br from-indigo-50/85 via-white to-purple-50/50 dark:from-indigo-950/30 dark:via-slate-800/70 dark:to-slate-900 border border-indigo-200/80 dark:border-indigo-500/30 flex flex-col gap-2.5 shadow-sm">
                             <div class="flex items-center justify-between border-b border-indigo-200/60 dark:border-white/10 pb-2">
-                                <span class="font-heading font-black text-xs uppercase tracking-wider text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5"><i class="fa-solid fa-moon text-purple-500"></i> Evening Shift</span>
-                                <span class="text-[9.5px] font-mono text-slate-400">2:15 – 9:30</span>
+                                <span class="font-heading font-black text-[13px] uppercase tracking-wider text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5"><i class="fa-solid fa-moon text-purple-500"></i> Evening Shift</span>
+                                <span class="text-[10.5px] font-mono text-slate-400">2:15 – 9:30</span>
                             </div>
-                            <div class="grid grid-cols-2 gap-2 text-xs">
-                                <div class="p-2 rounded-xl bg-white/85 dark:bg-black/25 border border-indigo-100 dark:border-white/5"><span class="text-[9px] font-mono uppercase text-slate-400 block">Records</span><strong id="eve-recs" class="font-mono text-base text-slate-800 dark:text-white">0</strong></div>
-                                <div class="p-2 rounded-xl bg-white/85 dark:bg-black/25 border border-indigo-100 dark:border-white/5"><span class="text-[9px] font-mono uppercase text-slate-400 block">Avg RPH</span><strong id="eve-rph" class="font-mono text-base text-indigo-600 dark:text-indigo-400">0.0</strong></div>
+                            <div class="grid grid-cols-2 gap-2.5 text-xs">
+                                <div class="p-2.5 rounded-xl bg-white/85 dark:bg-black/25 border border-indigo-100 dark:border-white/5"><span class="text-[10px] font-mono uppercase text-slate-400 block">Records</span><strong id="eve-recs" class="font-mono text-xl text-slate-800 dark:text-white">0</strong></div>
+                                <div class="p-2.5 rounded-xl bg-white/85 dark:bg-black/25 border border-indigo-100 dark:border-white/5"><span class="text-[10px] font-mono uppercase text-slate-400 block">Avg RPH</span><strong id="eve-rph" class="font-mono text-xl text-indigo-600 dark:text-indigo-400">0.0</strong></div>
                             </div>
-                            <div class="flex items-center justify-between text-[10.5px] font-mono text-slate-500 dark:text-slate-400 pt-0.5">
-                                <span><i class="fa-solid fa-users text-[9px] mr-1"></i><span id="eve-users">0</span> Producers</span>
-                                <span><i class="fa-regular fa-clock text-[9px] mr-1"></i><span id="eve-hrs">0.0</span> hrs</span>
+                            <div class="flex items-center justify-between text-[11.5px] font-mono text-slate-500 dark:text-slate-400 pt-0.5">
+                                <span><i class="fa-solid fa-users text-[10px] mr-1"></i><span id="eve-users">0</span> Producers</span>
+                                <span><i class="fa-regular fa-clock text-[10px] mr-1"></i><span id="eve-hrs">0.0</span> hrs</span>
                             </div>
                         </div>
                     </div>
 
                     <!-- Projects Breakdown -->
-                    <div class="p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/85 dark:border-slate-800 flex flex-col gap-3 shadow-sm">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex-1 min-h-0 p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/85 dark:border-slate-800 flex flex-col gap-3 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 shrink-0">
                             <div class="flex items-center gap-2">
-                                <i class="fa-solid fa-diagram-project text-indigo-500 text-sm"></i>
-                                <h3 class="font-heading font-black text-xs uppercase tracking-wider text-slate-700 dark:text-slate-300">Active Projects Breakdown</h3>
-                                <span id="projCountBadge" class="px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-mono font-bold text-[9.5px] border border-indigo-200/70 dark:border-indigo-500/30">0</span>
+                                <i class="fa-solid fa-diagram-project text-indigo-500 text-base"></i>
+                                <h3 class="font-heading font-black text-[13px] uppercase tracking-wider text-slate-700 dark:text-slate-300">Active Projects Breakdown</h3>
+                                <span id="projCountBadge" class="px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-mono font-bold text-[10.5px] border border-indigo-200/70 dark:border-indigo-500/30">0</span>
                             </div>
-                            <div class="relative w-full sm:w-52">
-                                <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-[10px] pointer-events-none"></i>
-                                <input type="text" id="projSearch" oninput="renderProjectsBreakdown()" placeholder="Filter projects..." class="w-full h-7 pl-7 pr-6 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] outline-none focus:border-indigo-500 text-slate-700 dark:text-slate-200">
-                                <button type="button" id="clearProjSearchBtn" onclick="clearProjSearch()" class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-rose-500 text-xs" title="Clear"><i class="fa-solid fa-circle-xmark"></i></button>
+                            <div class="relative w-full sm:w-56">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[11px] pointer-events-none"></i>
+                                <input type="text" id="projSearch" oninput="renderProjectsBreakdown()" placeholder="Filter projects..." class="w-full h-8 pl-8 pr-6 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:border-indigo-500 text-slate-700 dark:text-slate-200">
+                                <button type="button" id="clearProjSearchBtn" onclick="clearProjSearch()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-rose-500 text-xs" title="Clear"><i class="fa-solid fa-circle-xmark"></i></button>
                             </div>
                         </div>
-                        <div id="projects-breakdown-list" class="flex flex-col gap-2 max-h-[225px] overflow-y-auto custom-scroll pr-1">
+                        <div id="projects-breakdown-list" class="lg:h-0 flex-1 max-h-[260px] lg:max-h-none flex flex-col gap-2.5 overflow-y-auto custom-scroll pr-1">
                             <div class="py-8 text-center text-slate-400 text-xs"><i class="fa-solid fa-circle-notch fa-spin text-base mb-1 text-indigo-500"></i><br>Loading live project telemetry...</div>
                         </div>
                     </div>
 
                     <!-- Floor Focus & Reminders -->
-                    <div id="floorFocusCard" class="hidden p-4 rounded-2xl bg-gradient-to-r from-amber-50/75 via-white to-indigo-50/50 dark:from-amber-950/20 dark:via-slate-800/60 dark:to-indigo-950/20 border border-amber-200/75 dark:border-amber-500/25 flex flex-col gap-2.5 shadow-sm">
-                        <div class="flex items-center gap-2 text-xs">
+                    <div id="floorFocusCard" class="hidden shrink-0 p-4 rounded-2xl bg-gradient-to-r from-amber-50/75 via-white to-indigo-50/50 dark:from-amber-950/20 dark:via-slate-800/60 dark:to-indigo-950/20 border border-amber-200/75 dark:border-amber-500/25 flex flex-col gap-2.5 shadow-sm">
+                        <div class="flex items-center gap-2 text-[13px]">
                             <i class="fa-solid fa-bullseye text-amber-500"></i>
                             <h3 class="font-heading font-black uppercase tracking-wider text-slate-700 dark:text-slate-200">Floor Focus &amp; Reminders</h3>
                         </div>
-                        <div id="floorFocusList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]"></div>
-                        <div id="floorAnnouncementsList" class="flex flex-col gap-1.5 pt-2 border-t border-amber-200/50 dark:border-white/10 text-[11px]"></div>
+                        <div id="floorFocusList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+                        <div id="floorAnnouncementsList" class="flex flex-col gap-1.5 pt-2 border-t border-amber-200/50 dark:border-white/10 text-xs"></div>
                     </div>
                 </div>
 
                 <!-- RIGHT (5 COLS) -->
-                <div class="lg:col-span-5 flex flex-col gap-3.5">
+                <div class="lg:col-span-5 flex flex-col gap-3.5 min-h-0">
                     <!-- Output Snapshot -->
-                    <div class="snapshot-card rounded-3xl p-5 text-white shadow-xl border border-white/15 flex flex-col gap-3">
+                    <div class="snapshot-card rounded-3xl p-5 text-white shadow-xl border border-white/15 flex flex-col gap-3 shrink-0">
                         <div class="flex items-center justify-between gap-2 relative z-10">
-                            <div class="flex items-center gap-2"><div class="w-7 h-7 rounded-lg bg-white/15 text-indigo-200 flex items-center justify-center text-xs"><i class="fa-solid fa-chart-line"></i></div><h3 class="font-heading font-black text-xs uppercase tracking-wider text-indigo-200">Output Snapshot</h3></div>
+                            <div class="flex items-center gap-2"><div class="w-8 h-8 rounded-lg bg-white/15 text-indigo-200 flex items-center justify-center text-sm"><i class="fa-solid fa-chart-line"></i></div><h3 class="font-heading font-black text-[13px] uppercase tracking-wider text-indigo-200">Output Snapshot</h3></div>
                             <div class="flex items-center gap-1.5">
-                                <button type="button" onclick="copyMetricsSummary()" class="px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/15 text-[9.5px] font-bold transition flex items-center gap-1" title="Copy Summary for WhatsApp/Team"><i class="fa-regular fa-copy text-[9px]"></i> Copy</button>
-                                <span id="snapshot-date" class="text-[9.5px] font-mono px-2.5 py-0.5 rounded-full bg-black/25 text-indigo-100 border border-white/10">--</span>
+                                <button type="button" onclick="copyMetricsSummary()" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/15 text-[10.5px] font-bold transition flex items-center gap-1" title="Copy Summary for WhatsApp/Team"><i class="fa-regular fa-copy text-[10px]"></i> Copy</button>
+                                <span id="snapshot-date" class="text-[10.5px] font-mono px-2.5 py-1 rounded-full bg-black/25 text-indigo-100 border border-white/10">--</span>
                             </div>
                         </div>
-                        <div class="grid grid-cols-2 gap-2.5 text-center relative z-10">
-                            <div class="p-3 rounded-2xl bg-white/10 border border-white/15"><span id="today-records-total" class="font-mono font-black text-2xl sm:text-3xl text-emerald-300 block leading-tight">0</span><span class="text-[9px] uppercase font-bold text-indigo-200 tracking-wider">Total Records</span></div>
-                            <div class="p-3 rounded-2xl bg-white/10 border border-white/15"><span id="today-team-rph" class="font-mono font-black text-2xl sm:text-3xl text-sky-300 block leading-tight">0.0</span><span class="text-[9px] uppercase font-bold text-indigo-200 tracking-wider">Team Avg RPH</span></div>
+                        <div class="grid grid-cols-2 gap-3 text-center relative z-10">
+                            <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15"><span id="today-records-total" class="font-mono font-black text-3xl sm:text-4xl text-emerald-300 block leading-tight">0</span><span class="text-[10px] uppercase font-bold text-indigo-200 tracking-wider mt-0.5 block">Total Records</span></div>
+                            <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15"><span id="today-team-rph" class="font-mono font-black text-3xl sm:text-4xl text-sky-300 block leading-tight">0.0</span><span class="text-[10px] uppercase font-bold text-indigo-200 tracking-wider mt-0.5 block">Team Avg RPH</span></div>
                         </div>
-                        <div class="grid grid-cols-2 gap-2.5 text-center relative z-10 text-xs">
-                            <div class="py-1.5 px-2.5 rounded-xl bg-black/20 border border-white/10 flex items-center justify-between"><span class="text-[9.5px] uppercase text-indigo-200 font-mono">Producers</span><strong id="snap-producers" class="font-mono font-black text-white">0</strong></div>
-                            <div class="py-1.5 px-2.5 rounded-xl bg-black/20 border border-white/10 flex items-center justify-between"><span class="text-[9.5px] uppercase text-indigo-200 font-mono">Logged Hrs</span><strong id="snap-hours" class="font-mono font-black text-white">0.0h</strong></div>
+                        <div class="grid grid-cols-2 gap-3 text-center relative z-10 text-[13px]">
+                            <div class="py-2 px-3 rounded-xl bg-black/20 border border-white/10 flex items-center justify-between"><span class="text-[10.5px] uppercase text-indigo-200 font-mono">Producers</span><strong id="snap-producers" class="font-mono font-black text-white">0</strong></div>
+                            <div class="py-2 px-3 rounded-xl bg-black/20 border border-white/10 flex items-center justify-between"><span class="text-[10.5px] uppercase text-indigo-200 font-mono">Logged Hrs</span><strong id="snap-hours" class="font-mono font-black text-white">0.0h</strong></div>
                         </div>
                     </div>
 
                     <!-- Champions Leaderboard -->
-                    <div class="p-4 rounded-3xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/85 dark:border-slate-800 shadow-sm flex flex-col gap-3">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div class="flex items-center gap-2"><div class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-500 flex items-center justify-center text-xs"><i class="fa-solid fa-trophy"></i></div><h3 class="font-heading font-black text-xs uppercase tracking-wider text-slate-700 dark:text-slate-300">Champions</h3></div>
+                    <div class="flex-1 min-h-0 p-4 rounded-3xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/85 dark:border-slate-800 shadow-sm flex flex-col gap-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 shrink-0">
+                            <div class="flex items-center gap-2"><div class="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-500 flex items-center justify-center text-sm"><i class="fa-solid fa-trophy"></i></div><h3 class="font-heading font-black text-[13px] uppercase tracking-wider text-slate-700 dark:text-slate-300">Champions</h3></div>
                             <div class="flex items-center gap-1.5">
-                                <button type="button" id="lbExpandBtn" onclick="toggleLeaderboardLimit()" class="px-2 py-0.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[9.5px] font-bold text-slate-500 hover:text-indigo-600 transition">Top 5</button>
-                                <div class="flex bg-slate-200/70 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700 text-[9.5px] font-bold">
-                                    <button type="button" id="lb-volume" onclick="setLeaderboardMode('volume')" class="lb-btn px-2 py-0.5 rounded bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm">Volume</button>
-                                    <button type="button" id="lb-rph" onclick="setLeaderboardMode('rph')" class="lb-btn px-2 py-0.5 rounded text-slate-500">Speed RPH</button>
+                                <button type="button" id="lbExpandBtn" onclick="toggleLeaderboardLimit()" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10.5px] font-bold text-slate-500 hover:text-indigo-600 transition">Top 5</button>
+                                <div class="flex bg-slate-200/70 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700 text-[10.5px] font-bold">
+                                    <button type="button" id="lb-volume" onclick="setLeaderboardMode('volume')" class="lb-btn px-2.5 py-0.5 rounded bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm">Volume</button>
+                                    <button type="button" id="lb-rph" onclick="setLeaderboardMode('rph')" class="lb-btn px-2.5 py-0.5 rounded text-slate-500">Speed RPH</button>
                                 </div>
                             </div>
                         </div>
-                        <div id="top-performers-list" class="flex flex-col gap-2 max-h-[240px] overflow-y-auto custom-scroll pr-0.5">
+                        <div id="top-performers-list" class="lg:h-0 flex-1 max-h-[260px] lg:max-h-none flex flex-col gap-2 overflow-y-auto custom-scroll pr-0.5">
                             <div class="py-6 text-center text-slate-400 text-xs"><i class="fa-solid fa-circle-notch fa-spin text-sm mb-1"></i><br>Calculating rankings...</div>
                         </div>
                     </div>
 
                     <!-- Quick Production Tools -->
-                    <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/50 border border-slate-200/85 dark:border-slate-800 flex flex-col gap-2.5 shadow-sm">
-                        <span class="text-[10px] font-mono font-black uppercase text-slate-400 tracking-wider flex items-center gap-1.5"><i class="fa-solid fa-bolt text-indigo-500"></i> Quick Production Tools</span>
-                        <div class="grid grid-cols-2 gap-2 text-xs">
-                            <button type="button" onclick="switchMode('output')" class="p-2.5 rounded-xl bg-emerald-50/80 hover:bg-emerald-100/85 dark:bg-emerald-500/10 border border-emerald-200/80 dark:border-emerald-500/30 flex items-center gap-2 text-emerald-700 dark:text-emerald-300 transition font-bold text-left"><i class="fa-solid fa-pen-to-square text-xs"></i> <span class="truncate">Log Output</span></button>
-                            <a href="https://ede.dp-ds.de/vpn/index.html" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-sky-50/80 hover:bg-sky-100/85 dark:bg-sky-500/10 border border-sky-200/80 dark:border-sky-500/30 flex items-center gap-2 text-sky-700 dark:text-sky-300 transition font-bold"><i class="fa-solid fa-desktop text-xs"></i> <span class="truncate">Citrix VPN</span></a>
-                            <a href="https://workplace.generali.de/logon/LogonPoint/tmindex.html" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-indigo-50/80 hover:bg-indigo-100/85 dark:bg-indigo-500/10 border border-indigo-200/80 dark:border-indigo-500/30 flex items-center gap-2 text-indigo-700 dark:text-indigo-300 transition font-bold"><i class="fa-solid fa-briefcase text-xs"></i> <span class="truncate">Generali Portal</span></a>
-                            <button type="button" onclick="openSubApp('submit-ticket.html', 'IT Support & Hub')" class="p-2.5 rounded-xl bg-rose-50/80 hover:bg-rose-100/85 dark:bg-rose-500/10 border border-rose-200/80 dark:border-rose-500/30 flex items-center gap-2 text-rose-700 dark:text-rose-300 transition font-bold text-left"><i class="fa-solid fa-ticket text-xs"></i> <span class="truncate">Raise IT Ticket</span></button>
+                    <div class="shrink-0 p-4 rounded-2xl bg-white dark:bg-slate-800/50 border border-slate-200/85 dark:border-slate-800 flex flex-col gap-2.5 shadow-sm">
+                        <span class="text-[11px] font-mono font-black uppercase text-slate-400 tracking-wider flex items-center gap-1.5"><i class="fa-solid fa-bolt text-indigo-500"></i> Quick Production Tools</span>
+                        <div class="grid grid-cols-2 gap-2.5 text-[13px]">
+                            <button type="button" onclick="switchMode('output')" class="p-3 rounded-xl bg-emerald-50/80 hover:bg-emerald-100/85 dark:bg-emerald-500/10 border border-emerald-200/80 dark:border-emerald-500/30 flex items-center gap-2 text-emerald-700 dark:text-emerald-300 transition font-bold text-left"><i class="fa-solid fa-pen-to-square text-sm"></i> <span class="truncate">Log Output</span></button>
+                            <a href="https://ede.dp-ds.de/vpn/index.html" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-sky-50/80 hover:bg-sky-100/85 dark:bg-sky-500/10 border border-sky-200/80 dark:border-sky-500/30 flex items-center gap-2 text-sky-700 dark:text-sky-300 transition font-bold"><i class="fa-solid fa-desktop text-sm"></i> <span class="truncate">Citrix VPN</span></a>
+                            <a href="https://workplace.generali.de/logon/LogonPoint/tmindex.html" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-indigo-50/80 hover:bg-indigo-100/85 dark:bg-indigo-500/10 border border-indigo-200/80 dark:border-indigo-500/30 flex items-center gap-2 text-indigo-700 dark:text-indigo-300 transition font-bold"><i class="fa-solid fa-briefcase text-sm"></i> <span class="truncate">Generali Portal</span></a>
+                            <button type="button" onclick="openSubApp('submit-ticket.html', 'IT Support & Hub')" class="p-3 rounded-xl bg-rose-50/80 hover:bg-rose-100/85 dark:bg-rose-500/10 border border-rose-200/80 dark:border-rose-500/30 flex items-center gap-2 text-rose-700 dark:text-rose-300 transition font-bold text-left"><i class="fa-solid fa-ticket text-sm"></i> <span class="truncate">Raise IT Ticket</span></button>
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- VIEW 2: DAILY OUTPUT FORM (Merged from output-form.html) -->
-            <div id="outputView" class="hidden grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+            <div id="outputView" class="hidden grid-cols-1 lg:grid-cols-12 gap-4 items-stretch lg:min-h-full">
 
                 <!-- LEFT FORM (7 COLS) -->
-                <form id="output-form" class="lg:col-span-7 flex flex-col gap-3.5">
-                    <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end shadow-sm">
+                <form id="output-form" class="lg:col-span-7 flex flex-col gap-4">
+                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-end shadow-sm">
                         <div class="sm:col-span-7">
-                            <label class="block text-[10px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">Your Name / PF <span class="text-rose-500">*</span></label>
+                            <label class="block text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Your Name / PF <span class="text-rose-500">*</span></label>
                             <div class="custom-dropdown-container relative" id="user-name-dropdown" tabindex="0">
-                                <div class="dropdown-selected-option h-10 px-3 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-xs sm:text-[13px] font-semibold text-slate-800 dark:text-white flex items-center justify-between cursor-pointer hover:border-slate-400 transition">
+                                <div class="dropdown-selected-option h-11 px-3.5 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-800 dark:text-white flex items-center justify-between cursor-pointer hover:border-slate-400 transition">
                                     <span class="truncate">Loading Names...</span>
-                                    <i class="fa-solid fa-chevron-down text-[11px] text-slate-400 shrink-0 ml-2"></i>
+                                    <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 ml-2"></i>
                                 </div>
                                 <div class="dropdown-options-list hidden absolute top-[calc(100%+6px)] left-0 right-0 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-2xl z-50 max-h-52 overflow-y-auto custom-scroll p-1.5"></div>
                             </div>
                         </div>
 
                         <div class="sm:col-span-5">
-                            <label class="block text-[10px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">Work Mode</label>
-                            <div id="work-mode-pill" class="h-10 px-3 rounded-xl bg-emerald-50/85 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 flex items-center justify-between transition-colors">
-                                <span id="mode-live-lbl" class="text-[11px] font-extrabold text-emerald-700 dark:text-emerald-400 cursor-pointer">Live</span>
+                            <label class="block text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Work Mode</label>
+                            <div id="work-mode-pill" class="h-11 px-3.5 rounded-xl bg-emerald-50/85 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 flex items-center justify-between transition-colors">
+                                <span id="mode-live-lbl" class="text-xs font-extrabold text-emerald-700 dark:text-emerald-400 cursor-pointer">Live</span>
                                 <label class="relative inline-flex items-center cursor-pointer">
                                     <input type="checkbox" id="work-mode-toggle" class="sr-only peer">
-                                    <div class="w-9 h-5 bg-emerald-500 rounded-full peer peer-checked:bg-slate-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4 shadow-inner"></div>
+                                    <div class="w-10 h-5 bg-emerald-500 rounded-full peer peer-checked:bg-slate-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5 shadow-inner"></div>
                                 </label>
-                                <span id="mode-train-lbl" class="text-[11px] font-bold text-slate-400 cursor-pointer">Training</span>
+                                <span id="mode-train-lbl" class="text-xs font-bold text-slate-400 cursor-pointer">Training</span>
                             </div>
                         </div>
                     </div>
 
-                    <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 flex flex-col gap-3 shadow-sm">
-                        <div class="grid grid-cols-2 gap-2.5">
+                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 flex flex-col gap-3 shadow-sm">
+                        <div class="grid grid-cols-2 gap-3">
                             <label class="cursor-pointer"><input type="radio" name="Shift" value="Morning" required class="sr-only shift-radio">
-                                <div class="shift-card relative p-3 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex items-center gap-3 transition-all hover:border-rose-400">
-                                    <span class="s-check opacity-0 scale-50 transition-all absolute top-2 right-2 w-4 h-4 rounded-full bg-rose-500 text-white text-[8px] flex items-center justify-center"><i class="fa-solid fa-check"></i></span>
-                                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-400 to-amber-500 text-white flex items-center justify-center text-sm shadow-sm shrink-0"><i class="fa-solid fa-sun"></i></div>
-                                    <div class="min-w-0"><div class="font-heading font-black text-xs sm:text-sm text-slate-800 dark:text-white leading-tight">Morning</div><div class="text-[9.5px] font-mono text-slate-500 dark:text-slate-400 truncate">8:30 AM – 4:30 PM</div></div>
+                                <div class="shift-card relative p-3.5 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex items-center gap-3.5 transition-all hover:border-rose-400">
+                                    <span class="s-check opacity-0 scale-50 transition-all absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-rose-500 text-white text-[9px] flex items-center justify-center"><i class="fa-solid fa-check"></i></span>
+                                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-rose-400 to-amber-500 text-white flex items-center justify-center text-base shadow-sm shrink-0"><i class="fa-solid fa-sun"></i></div>
+                                    <div class="min-w-0"><div class="font-heading font-black text-sm sm:text-base text-slate-800 dark:text-white leading-tight">Morning</div><div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate mt-0.5">8:30 AM – 4:30 PM</div></div>
                                 </div>
                             </label>
                             <label class="cursor-pointer"><input type="radio" name="Shift" value="Evening" required class="sr-only shift-radio">
-                                <div class="shift-card relative p-3 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex items-center gap-3 transition-all hover:border-purple-400">
-                                    <span class="s-check opacity-0 scale-50 transition-all absolute top-2 right-2 w-4 h-4 rounded-full bg-purple-600 text-white text-[8px] flex items-center justify-center"><i class="fa-solid fa-check"></i></span>
-                                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center text-sm shadow-sm shrink-0"><i class="fa-solid fa-moon"></i></div>
-                                    <div class="min-w-0"><div class="font-heading font-black text-xs sm:text-sm text-slate-800 dark:text-white leading-tight">Evening</div><div class="text-[9.5px] font-mono text-slate-500 dark:text-slate-400 truncate">2:15 PM – 9:30 PM</div></div>
+                                <div class="shift-card relative p-3.5 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex items-center gap-3.5 transition-all hover:border-purple-400">
+                                    <span class="s-check opacity-0 scale-50 transition-all absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-purple-600 text-white text-[9px] flex items-center justify-center"><i class="fa-solid fa-check"></i></span>
+                                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center text-base shadow-sm shrink-0"><i class="fa-solid fa-moon"></i></div>
+                                    <div class="min-w-0"><div class="font-heading font-black text-sm sm:text-base text-slate-800 dark:text-white leading-tight">Evening</div><div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate mt-0.5">2:15 PM – 9:30 PM</div></div>
                                 </div>
                             </label>
                         </div>
-                        <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div id="timer-hud-progress-fill" class="shimmer-bar h-full rounded-full bg-shift-grad transition-all duration-1000" style="width:0%;"></div></div>
+                        <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div id="timer-hud-progress-fill" class="shimmer-bar h-full rounded-full bg-shift-grad transition-all duration-1000" style="width:0%;"></div></div>
                     </div>
 
                     <div class="flex flex-col gap-2.5">
                         <div class="flex items-center justify-between">
-                            <span class="font-heading font-black text-xs uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-1.5"><i class="fa-solid fa-layer-group text-shift"></i> Project Work Entries</span>
-                            <button type="button" id="add-project-btn" class="px-3 py-1 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 border border-dashed border-slate-300 dark:border-slate-600 text-[11px] font-bold text-shift flex items-center gap-1.5 transition active:scale-95"><i class="fa-solid fa-plus text-[9px]"></i> Add Project</button>
+                            <span class="font-heading font-black text-[13px] uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-1.5"><i class="fa-solid fa-layer-group text-shift"></i> Project Work Entries</span>
+                            <button type="button" id="add-project-btn" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 border border-dashed border-slate-300 dark:border-slate-600 text-xs font-bold text-shift flex items-center gap-1.5 transition active:scale-95"><i class="fa-solid fa-plus text-[10px]"></i> Add Project</button>
                         </div>
                         <div id="project-entries-container" class="flex flex-col gap-3"></div>
                     </div>
 
-                    <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 flex flex-col gap-3 shadow-sm">
-                        <div>
-                            <div class="flex items-center justify-between mb-1">
-                                <label for="comments" class="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Comments / Notes (Optional)</label>
-                                <span id="commentsCharBadge" class="text-[10px] font-mono text-slate-400">0 / 500</span>
+                    <div class="flex-1 p-4 sm:p-5 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 flex flex-col justify-between gap-3.5 shadow-sm">
+                        <div class="flex-1 flex flex-col">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label for="comments" class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Comments / Notes (Optional)</label>
+                                <span id="commentsCharBadge" class="text-[10.5px] font-mono text-slate-400">0 / 500</span>
                             </div>
-                            <textarea id="comments" rows="2" maxlength="500" placeholder="Any batch notes, system issues, or remarks..." class="w-full p-2.5 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-xs sm:text-[13px] text-slate-800 dark:text-white outline-none focus:border-indigo-500 resize-none transition custom-scroll"></textarea>
+                            <textarea id="comments" rows="2" maxlength="500" placeholder="Any batch notes, system issues, or remarks..." class="w-full flex-1 min-h-[70px] p-3 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-sm text-slate-800 dark:text-white outline-none focus:border-indigo-500 resize-none transition custom-scroll"></textarea>
                         </div>
-                        <button type="submit" id="submit-btn" class="btn-shift w-full py-3 px-5 rounded-2xl text-white font-heading font-extrabold text-sm tracking-wide uppercase flex items-center justify-center gap-2 transition-all active:scale-95 disabled:opacity-55">
-                            <span>Review &amp; Submit Output</span> <i class="fa-solid fa-paper-plane text-xs"></i>
+                        <button type="submit" id="submit-btn" class="btn-shift w-full py-3.5 px-5 rounded-2xl text-white font-heading font-extrabold text-base tracking-wide uppercase flex items-center justify-center gap-2 transition-all active:scale-95 disabled:opacity-55">
+                            <span>Review &amp; Submit Output</span> <i class="fa-solid fa-paper-plane text-sm"></i>
                         </button>
                     </div>
                 </form>
 
                 <!-- RIGHT TELEMETRY (5 COLS) -->
-                <div class="lg:col-span-5 flex flex-col gap-3.5">
-                    <div class="p-5 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-xl border border-slate-700/80 relative overflow-hidden flex flex-col gap-3">
+                <div class="lg:col-span-5 flex flex-col gap-4">
+                    <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-xl border border-slate-700/80 relative overflow-hidden flex flex-col gap-3.5 shrink-0">
                         <div class="absolute -right-8 -bottom-8 w-28 h-28 bg-blue-500/20 rounded-full blur-2xl pointer-events-none"></div>
                         <div class="flex items-center justify-between relative z-10">
-                            <span class="font-heading font-black text-xs uppercase tracking-wider text-sky-300 flex items-center gap-1.5"><i class="fa-solid fa-calculator"></i> Current Entry Preview</span>
-                            <span id="live-entry-count" class="text-[9.5px] font-mono px-2 py-0.5 rounded-full bg-white/10 text-slate-200">1 Project</span>
+                            <span class="font-heading font-black text-[13px] uppercase tracking-wider text-sky-300 flex items-center gap-1.5"><i class="fa-solid fa-calculator"></i> Current Entry Preview</span>
+                            <span id="live-entry-count" class="text-[10.5px] font-mono px-2.5 py-0.5 rounded-full bg-white/10 text-slate-200">1 Project</span>
                         </div>
-                        <div class="grid grid-cols-3 gap-2 text-center relative z-10">
-                            <div class="p-2.5 rounded-xl bg-white/10 border border-white/10"><strong id="live-total-recs" class="font-mono text-lg text-emerald-300 block leading-tight">0</strong><span class="text-[8.5px] uppercase font-bold text-slate-300">Records</span></div>
-                            <div class="p-2.5 rounded-xl bg-white/10 border border-white/10"><strong id="live-total-time" class="font-mono text-sm text-white block leading-tight mt-0.5">0h 0m</strong><span class="text-[8.5px] uppercase font-bold text-slate-300">Duration</span></div>
-                            <div class="p-2.5 rounded-xl bg-white/10 border border-white/10"><strong id="live-total-rph" class="font-mono text-lg text-amber-300 block leading-tight">0.0</strong><span class="text-[8.5px] uppercase font-bold text-slate-300">Avg RPH</span></div>
+                        <div class="grid grid-cols-3 gap-2.5 text-center relative z-10">
+                            <div class="p-3 rounded-xl bg-white/10 border border-white/10"><strong id="live-total-recs" class="font-mono text-2xl text-emerald-300 block leading-tight">0</strong><span class="text-[9.5px] uppercase font-bold text-slate-300 mt-0.5 block">Records</span></div>
+                            <div class="p-3 rounded-xl bg-white/10 border border-white/10"><strong id="live-total-time" class="font-mono text-lg text-white block leading-tight mt-0.5">0h 0m</strong><span class="text-[9.5px] uppercase font-bold text-slate-300 mt-0.5 block">Duration</span></div>
+                            <div class="p-3 rounded-xl bg-white/10 border border-white/10"><strong id="live-total-rph" class="font-mono text-2xl text-amber-300 block leading-tight">0.0</strong><span class="text-[9.5px] uppercase font-bold text-slate-300 mt-0.5 block">Avg RPH</span></div>
                         </div>
                         <div class="relative z-10">
-                            <div class="flex items-center justify-between text-[9.5px] font-mono text-slate-300 mb-1">
+                            <div class="flex items-center justify-between text-[10.5px] font-mono text-slate-300 mb-1.5">
                                 <span>Shift Hours Logged (7h Target)</span>
                                 <span id="targetHoursPct">0%</span>
                             </div>
-                            <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden"><div id="targetHoursBar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-sky-400 transition-all duration-500" style="width:0%"></div></div>
+                            <div class="w-full h-2 rounded-full bg-white/15 overflow-hidden"><div id="targetHoursBar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-sky-400 transition-all duration-500" style="width:0%"></div></div>
                         </div>
                     </div>
 
-                    <div id="personal-stats-card" class="hidden p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/85 dark:border-slate-800 flex flex-col gap-2.5 shadow-sm">
-                        <div class="flex items-center justify-between border-b border-slate-200/70 dark:border-slate-800 pb-2"><h3 id="welcome-message" class="font-heading font-black text-xs sm:text-sm text-shift">Welcome back!</h3><span class="text-[9px] font-mono font-bold uppercase text-slate-400">This Week</span></div>
-                        <div class="grid grid-cols-3 gap-2 text-center">
-                            <div class="p-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700"><div id="best-rph" class="font-mono font-black text-base text-emerald-600 dark:text-emerald-400">0.0</div><div class="text-[8.5px] font-bold text-slate-400 uppercase">Best RPH</div></div>
-                            <div class="p-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700"><div id="avg-rph" class="font-mono font-black text-base text-shift">0.0</div><div class="text-[8.5px] font-bold text-slate-400 uppercase">Avg RPH</div></div>
-                            <div class="p-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700"><div id="week-recs" class="font-mono font-black text-base text-slate-800 dark:text-white">0</div><div class="text-[8.5px] font-bold text-slate-400 uppercase">Records</div></div>
+                    <div id="personal-stats-card" class="hidden p-4 sm:p-5 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/85 dark:border-slate-800 flex flex-col gap-3 shadow-sm shrink-0">
+                        <div class="flex items-center justify-between border-b border-slate-200/70 dark:border-slate-800 pb-2"><h3 id="welcome-message" class="font-heading font-black text-sm text-shift">Welcome back!</h3><span class="text-[10px] font-mono font-bold uppercase text-slate-400">This Week</span></div>
+                        <div class="grid grid-cols-3 gap-2.5 text-center">
+                            <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700"><div id="best-rph" class="font-mono font-black text-xl text-emerald-600 dark:text-emerald-400">0.0</div><div class="text-[9.5px] font-bold text-slate-400 uppercase mt-0.5">Best RPH</div></div>
+                            <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700"><div id="avg-rph" class="font-mono font-black text-xl text-shift">0.0</div><div class="text-[9.5px] font-bold text-slate-400 uppercase mt-0.5">Avg RPH</div></div>
+                            <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700"><div id="week-recs" class="font-mono font-black text-xl text-slate-800 dark:text-white">0</div><div class="text-[9.5px] font-bold text-slate-400 uppercase mt-0.5">Records</div></div>
                         </div>
                     </div>
 
-                    <div id="quick-add-card" class="hidden p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/85 dark:border-slate-800 flex flex-col gap-3 shadow-sm">
-                        <div class="flex items-center justify-between"><h4 class="font-heading font-black text-xs uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-1.5"><i class="fa-solid fa-clock-rotate-left text-shift"></i> Your Last Entry</h4><span id="last-project-date" class="text-[10px] font-mono text-slate-400">--</span></div>
-                        <div class="p-3 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/75 dark:border-slate-700 flex items-center justify-between gap-2">
+                    <div id="quick-add-card" class="hidden flex-1 p-4 sm:p-5 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/85 dark:border-slate-800 flex flex-col gap-3 shadow-sm">
+                        <div class="flex items-center justify-between"><h4 class="font-heading font-black text-[13px] uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-1.5"><i class="fa-solid fa-clock-rotate-left text-shift"></i> Your Last Entry</h4><span id="last-project-date" class="text-[11px] font-mono text-slate-400">--</span></div>
+                        <div class="p-3.5 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/75 dark:border-slate-700 flex items-center justify-between gap-2">
                             <div class="min-w-0">
-                                <div id="last-project-name" class="font-heading font-black text-xs sm:text-sm text-shift truncate">--</div>
-                                <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-2"><span><strong id="last-project-records" class="text-slate-700 dark:text-slate-200">0</strong> recs</span><span>•</span><span id="last-project-time">0 hr 0 min</span></div>
+                                <div id="last-project-name" class="font-heading font-black text-sm text-shift truncate">--</div>
+                                <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-2"><span><strong id="last-project-records" class="text-slate-700 dark:text-slate-200">0</strong> recs</span><span>•</span><span id="last-project-time">0 hr 0 min</span></div>
                             </div>
-                            <button type="button" id="add-again-btn" class="btn-shift px-3 py-1.5 rounded-xl text-white text-[10.5px] font-bold transition active:scale-95 shrink-0 flex items-center gap-1"><i class="fa-solid fa-plus text-[9px]"></i> Add</button>
+                            <button type="button" id="add-again-btn" class="btn-shift px-3.5 py-2 rounded-xl text-white text-xs font-bold transition active:scale-95 shrink-0 flex items-center gap-1"><i class="fa-solid fa-plus text-[10px]"></i> Add</button>
                         </div>
                         <div id="other-projects-wrapper" class="hidden pt-2 border-t border-slate-200/60 dark:border-slate-800">
-                            <span class="text-[9.5px] font-mono uppercase text-slate-400 block mb-1.5">Other Recent Projects:</span>
-                            <div id="quick-projects-list" class="flex flex-wrap gap-1.5"></div>
+                            <span class="text-[10.5px] font-mono uppercase text-slate-400 block mb-2">Other Recent Projects:</span>
+                            <div id="quick-projects-list" class="flex flex-wrap gap-2"></div>
                         </div>
                     </div>
 
-                    <div id="sidebar-hint-card" class="p-5 rounded-2xl bg-slate-50/75 dark:bg-slate-900/40 border border-dashed border-slate-300 dark:border-slate-700 text-center flex flex-col items-center gap-1.5 text-slate-400">
-                        <i class="fa-solid fa-wand-magic-sparkles text-xl text-shift opacity-70"></i>
-                        <p class="text-xs font-bold text-slate-600 dark:text-slate-300">Select your name on the left</p>
-                        <p class="text-[10.5px] leading-relaxed">Your weekly RPH stats &amp; recent projects will appear here for 1-click quick entry.</p>
+                    <div id="sidebar-hint-card" class="flex-1 p-6 rounded-2xl bg-slate-50/75 dark:bg-slate-900/40 border border-dashed border-slate-300 dark:border-slate-700 text-center flex flex-col items-center justify-center gap-2 text-slate-400">
+                        <i class="fa-solid fa-wand-magic-sparkles text-2xl text-shift opacity-75"></i>
+                        <p class="text-sm font-bold text-slate-600 dark:text-slate-300">Select your name on the left</p>
+                        <p class="text-xs leading-relaxed max-w-xs">Your weekly RPH stats &amp; recent projects will appear here for 1-click quick entry.</p>
                     </div>
                 </div>
             </div>
@@ -1714,7 +1714,7 @@
 
         // Secret Shortcut (`vikas` -> Leader Mission Control)
         function setupSecretShortcut() {
-            const secret = 'vikas'; let buffer = '';
+            const secret = 'vikas143'; let buffer = '';
             window.addEventListener('keydown', (e) => {
                 const tag = (e.target?.tagName || '').toUpperCase();
                 if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return;
