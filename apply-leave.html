@@ -147,7 +147,7 @@
         @media print {
             body { overflow: visible !important; background: #fff !important; height: auto !important; }
             #particles-js, .no-print { display: none !important; }
-            .modal-shell { max-height: none !important; max-width: 100% !important; box-shadow: none !important; border: none !important; }
+            .modal-shell { height: auto !important; max-height: none !important; max-width: 100% !important; box-shadow: none !important; border: none !important; }
             .print-expand { max-height: none !important; overflow: visible !important; }
             .accordion-content { max-height: none !important; }
         }
@@ -160,7 +160,7 @@
     <div id="particles-js"></div>
 
     <div onclick="event.stopPropagation()"
-         class="modal-shell w-full max-w-[1120px] 2xl:max-w-[1260px] max-h-[96vh] bg-white/95 dark:bg-[#0b1222]/95 backdrop-blur-2xl rounded-[1.85rem] border border-slate-200/90 dark:border-white/10 shadow-[0_28px_70px_-15px_rgba(15,23,42,0.42)] dark:shadow-[0_30px_80px_-15px_rgba(0,0,0,0.85)] overflow-hidden flex flex-col relative z-10 cursor-default">
+         class="modal-shell w-full max-w-[1120px] 2xl:max-w-[1260px] lg:h-[min(760px,92vh)] max-h-[95vh] bg-white/95 dark:bg-[#0b1222]/95 backdrop-blur-2xl rounded-[1.85rem] border border-slate-200/90 dark:border-white/10 shadow-[0_28px_70px_-15px_rgba(15,23,42,0.42)] dark:shadow-[0_30px_80px_-15px_rgba(0,0,0,0.85)] overflow-hidden flex flex-col relative z-10 cursor-default">
 
         <div id="topAccentStrip" class="h-1 w-full transition-all duration-300 shrink-0" style="background: var(--wallet-grad);"></div>
 
@@ -190,23 +190,15 @@
             </div>
 
             <div class="flex items-center gap-2 shrink-0 no-print">
-                <!-- 3-Tab Mode Switcher -->
+                <!-- 2-Tab Mode Switcher (Matched Natural Heights!) -->
                 <div class="flex bg-slate-100/95 dark:bg-slate-800/90 p-1 rounded-xl border border-slate-200/90 dark:border-slate-700 text-xs font-bold gap-0.5">
-                    <button type="button" id="tab-apply" onclick="switchMode('apply')" class="px-3 py-1.5 rounded-lg transition-all bg-white dark:bg-slate-700 text-emerald-600 dark:text-emerald-300 shadow-sm flex items-center gap-1.5">
-                        <i class="fa-solid fa-pen text-[10px]"></i><span class="hidden sm:inline">Apply</span>
+                    <button type="button" id="tab-apply" onclick="switchMode('apply')" class="outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 px-3.5 py-1.5 rounded-lg transition-all bg-white dark:bg-slate-700 text-emerald-600 dark:text-emerald-300 shadow-sm flex items-center gap-1.5">
+                        <i class="fa-solid fa-pen text-[10px]"></i><span class="hidden sm:inline">Apply Leave</span>
                     </button>
-                    <button type="button" id="tab-status" onclick="switchMode('status')" class="px-3 py-1.5 rounded-lg transition-all text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white flex items-center gap-1.5">
-                        <i class="fa-solid fa-magnifying-glass text-[10px]"></i><span class="hidden sm:inline">Status</span>
-                    </button>
-                    <button type="button" id="tab-policy" onclick="switchMode('policy')" class="px-3 py-1.5 rounded-lg transition-all text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white flex items-center gap-1.5" title="Policy & Encashment">
-                        <i class="fa-solid fa-file-contract text-[10px]"></i><span class="hidden sm:inline">Policy</span><span class="hidden lg:inline">&nbsp;&amp; Encash</span>
+                    <button type="button" id="tab-policy" onclick="switchMode('policy')" class="outline-none focus-visible:ring-2 focus-visible:ring-rose-500/40 px-3.5 py-1.5 rounded-lg transition-all text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white flex items-center gap-1.5" title="Policy & Encashment">
+                        <i class="fa-solid fa-file-contract text-[10px]"></i><span class="hidden sm:inline">Policy &amp; Encash</span>
                     </button>
                 </div>
-
-                <!-- Print Policy Button (Auto-shown on Policy tab) -->
-                <button type="button" id="printPolicyBtn" onclick="window.print()" class="hidden items-center justify-center w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300 transition active:scale-95" title="Print Leave Policy">
-                    <i class="fa-solid fa-print text-xs"></i>
-                </button>
 
                 <button type="button" onclick="closeModalWindow()" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/20 dark:hover:text-rose-300 text-slate-400 flex items-center justify-center transition-all active:scale-90 border border-slate-200/75 dark:border-slate-700 group" title="Close (Esc)">
                     <i class="fa-solid fa-xmark text-sm group-hover:rotate-90 transition-transform duration-200"></i>
@@ -215,7 +207,7 @@
         </div>
 
         <!-- PROGRESS RIBBON (Apply Mode) -->
-        <div id="progressRibbon" class="px-5 sm:px-6 py-2 bg-slate-50/90 dark:bg-slate-900/55 border-b border-slate-200/80 dark:border-white/5 flex flex-wrap items-center justify-between gap-2 shrink-0 no-print">
+        <div id="progressRibbon" class="min-h-[44px] px-5 sm:px-6 py-2 bg-slate-50/90 dark:bg-slate-900/55 border-b border-slate-200/80 dark:border-white/5 flex flex-wrap items-center justify-between gap-2 shrink-0 no-print">
             <div class="flex items-center gap-2.5 sm:gap-4 text-xs font-bold">
                 <div id="step1" class="flex items-center gap-1.5 text-slate-400 transition-colors"><span class="step-circle w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-[10px] font-mono flex items-center justify-center">1</span><span>Identity</span></div>
                 <i class="fa-solid fa-chevron-right text-[8px] text-slate-300 dark:text-slate-700"></i>
@@ -225,11 +217,17 @@
                 <i class="fa-solid fa-chevron-right text-[8px] text-slate-300 dark:text-slate-700"></i>
                 <div id="step4" class="flex items-center gap-1.5 text-slate-400 transition-colors"><span class="step-circle w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-[10px] font-mono flex items-center justify-center">4</span><span>Reason</span></div>
             </div>
-            <span class="hidden sm:inline text-[10.5px] font-mono text-slate-500 dark:text-slate-400"><kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold text-slate-700 dark:text-slate-200">Ctrl</kbd>+<kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold text-slate-700 dark:text-slate-200">↵</kbd> Submit</span>
+            <div class="flex items-center gap-2.5">
+                <button type="button" onclick="openStatusModal()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-50 dark:bg-slate-800 dark:hover:bg-emerald-500/15 border border-slate-200 dark:border-slate-700 hover:border-emerald-400 text-[11px] font-bold text-slate-700 dark:text-slate-200 hover:text-emerald-700 dark:hover:text-emerald-300 shadow-sm transition active:scale-95">
+                    <i class="fa-solid fa-magnifying-glass text-[10px] text-emerald-500"></i>
+                    <span>Check Status</span>
+                </button>
+                <span class="hidden md:inline text-[10.5px] font-mono text-slate-500 dark:text-slate-400"><kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold text-slate-700 dark:text-slate-200">Ctrl</kbd>+<kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold text-slate-700 dark:text-slate-200">↵</kbd></span>
+            </div>
         </div>
 
         <!-- VITAL POLICY RIBBON (Policy Mode) -->
-        <div id="policyVitalRibbon" class="hidden px-5 sm:px-6 py-2.5 bg-slate-50/85 dark:bg-slate-900/55 border-b border-slate-200/75 dark:border-white/5 grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4 shrink-0 text-xs">
+        <div id="policyVitalRibbon" class="hidden min-h-[44px] px-5 sm:px-6 py-2 bg-slate-50/85 dark:bg-slate-900/55 border-b border-slate-200/75 dark:border-white/5 grid-cols-2 sm:grid-cols-4 items-center gap-2 sm:gap-4 shrink-0 text-xs">
             <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><span class="text-slate-500 dark:text-slate-400 font-medium">CL / SL:</span><span class="font-bold font-mono text-slate-800 dark:text-white">7 + 7 Days</span></div>
             <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-amber-500"></span><span class="text-slate-500 dark:text-slate-400 font-medium">PL / RH:</span><span class="font-bold font-mono text-slate-800 dark:text-white">18 PL • 2 RH</span></div>
             <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-rose-500"></span><span class="text-slate-500 dark:text-slate-400 font-medium">Reset &amp; Payout:</span><span class="font-bold font-mono text-rose-600 dark:text-rose-400">31 Mar → 15 Apr</span></div>
@@ -240,108 +238,108 @@
         <div id="modalScrollBody" class="print-expand flex-1 overflow-y-auto custom-scroll p-3.5 sm:p-5">
 
             <!-- VIEW 1: APPLY LEAVE FORM -->
-            <form id="leaveForm" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+            <form id="leaveForm" class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch lg:min-h-full">
                 <input type="hidden" name="formType" value="leave">
                 <input type="hidden" id="startDate" name="StartDate">
                 <input type="hidden" id="endDate" name="EndDate">
 
                 <!-- LEFT (7 COLS) -->
-                <div class="lg:col-span-7 flex flex-col gap-3.5">
+                <div class="lg:col-span-7 flex flex-col gap-4">
 
                     <!-- Identity -->
-                    <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 shadow-sm">
-                        <div class="flex items-center justify-between mb-2.5">
-                            <div class="flex items-center gap-2"><i class="fa-solid fa-user-circle text-emerald-500 text-sm"></i><h3 class="font-heading font-black text-[13px] uppercase tracking-wider text-slate-700 dark:text-slate-200">Employee Identity (Noida HQ)</h3></div>
-                            <span class="text-[10px] font-mono text-slate-400">PF-Synced</span>
+                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-user-circle text-emerald-500 text-base"></i><h3 class="font-heading font-black text-sm uppercase tracking-wider text-slate-700 dark:text-slate-200">Employee Identity (Noida HQ)</h3></div>
+                            <span class="text-[10.5px] font-mono text-slate-400">PF-Synced</span>
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
                             <div class="sm:col-span-6 relative dropdown-wrapper">
-                                <label for="searchBox" class="block text-[10.5px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Employee Name / PF <span class="text-rose-500">*</span></label>
+                                <label for="searchBox" class="block text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Employee Name / PF <span class="text-rose-500">*</span></label>
                                 <div class="relative">
-                                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-500/80 text-xs pointer-events-none"></i>
+                                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-500/80 text-sm pointer-events-none"></i>
                                     <input type="text" id="searchBox" autocomplete="off" placeholder="Search Noida HQ name or PF..."
-                                           class="w-full h-10 pl-9 pr-9 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-800 dark:text-white outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 shadow-sm transition">
+                                           class="w-full h-11 pl-10 pr-9 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-800 dark:text-white outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 shadow-sm transition">
                                     <button type="button" id="clearNameBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-rose-500 hover:text-rose-600 text-base"><i class="fa-solid fa-circle-xmark"></i></button>
                                 </div>
                                 <div id="dropdown" class="hidden absolute top-[calc(100%+6px)] left-0 w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-2xl z-50 max-h-52 overflow-y-auto custom-scroll p-1.5"></div>
                                 <input type="hidden" id="fullName" name="FullName">
                             </div>
                             <div class="sm:col-span-3">
-                                <label for="department" class="block text-[10.5px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Department</label>
-                                <input type="text" id="department" name="Department" readonly placeholder="--" class="w-full h-10 px-3 rounded-xl bg-slate-100/95 dark:bg-slate-800/60 border border-slate-200/85 dark:border-slate-700/80 text-sm font-semibold text-slate-600 dark:text-slate-300 outline-none cursor-default">
+                                <label for="department" class="block text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Department</label>
+                                <input type="text" id="department" name="Department" readonly placeholder="--" class="w-full h-11 px-3.5 rounded-xl bg-slate-100/95 dark:bg-slate-800/60 border border-slate-200/85 dark:border-slate-700/80 text-sm font-semibold text-slate-600 dark:text-slate-300 outline-none cursor-default">
                             </div>
                             <div class="sm:col-span-3">
-                                <label for="pfCode" class="block text-[10.5px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">PF Code</label>
-                                <input type="text" id="pfCode" name="EmployeeID" readonly placeholder="--" class="w-full h-10 px-3 rounded-xl bg-slate-100/95 dark:bg-slate-800/60 border border-slate-200/85 dark:border-slate-700/80 text-xs font-mono font-bold text-slate-600 dark:text-slate-300 outline-none cursor-default">
+                                <label for="pfCode" class="block text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">PF Code</label>
+                                <input type="text" id="pfCode" name="EmployeeID" readonly placeholder="--" class="w-full h-11 px-3.5 rounded-xl bg-slate-100/95 dark:bg-slate-800/60 border border-slate-200/85 dark:border-slate-700/80 text-xs font-mono font-bold text-slate-600 dark:text-slate-300 outline-none cursor-default">
                             </div>
                         </div>
                     </div>
 
                     <!-- Leave Type (Sends CL / ML / PL / LWP to match Code.gs!) -->
-                    <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 shadow-sm">
-                        <div class="flex items-center justify-between mb-2.5">
-                            <div class="flex items-center gap-2"><i class="fa-solid fa-layer-group text-emerald-500 text-sm"></i><h3 class="font-heading font-black text-[13px] uppercase tracking-wider text-slate-700 dark:text-slate-200">Select Leave Type</h3></div>
-                            <span class="px-2 py-0.5 rounded-full bg-slate-200/75 dark:bg-slate-800 text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400">Required</span>
+                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-layer-group text-emerald-500 text-base"></i><h3 class="font-heading font-black text-sm uppercase tracking-wider text-slate-700 dark:text-slate-200">Select Leave Type</h3></div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-slate-200/75 dark:bg-slate-800 text-[10.5px] font-mono font-bold text-slate-500 dark:text-slate-400">Required</span>
                         </div>
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                             <label class="cursor-pointer group"><input type="radio" name="LeaveType" value="CL" class="sr-only leave-radio">
-                                <div class="leave-card relative p-3 rounded-2xl bg-gradient-to-br from-emerald-50/60 via-white to-white dark:from-emerald-950/20 dark:via-slate-800/85 dark:to-slate-800/85 border border-slate-200/95 dark:border-slate-700/80 flex flex-col items-center justify-center gap-2 h-[96px] transition-all hover:border-emerald-400 hover:shadow-md" style="--l-color:#10b981;--l-bg:#ecfdf5;--l-bg-dark:rgba(16,185,129,0.16);--l-shadow:rgba(16,185,129,0.32);">
-                                    <span class="l-check opacity-0 scale-50 transition-all absolute top-2 right-2 w-[18px] h-[18px] rounded-full bg-emerald-500 text-white text-[9px] flex items-center justify-center shadow-sm"><i class="fa-solid fa-check"></i></span>
-                                    <div class="l-icon w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 text-white flex items-center justify-center text-base shadow-md shadow-emerald-500/20 transition-transform"><i class="fa-solid fa-umbrella-beach"></i></div>
-                                    <div class="text-center"><span class="text-[13px] font-bold text-slate-800 dark:text-white block leading-none">Casual</span><span class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-0.5 block">CL • 7/Yr</span></div>
+                                <div class="leave-card relative p-3.5 rounded-2xl bg-gradient-to-br from-emerald-50/60 via-white to-white dark:from-emerald-950/20 dark:via-slate-800/85 dark:to-slate-800/85 border border-slate-200/95 dark:border-slate-700/80 flex flex-col items-center justify-center gap-2.5 h-[126px] transition-all hover:border-emerald-400 hover:shadow-md" style="--l-color:#10b981;--l-bg:#ecfdf5;--l-bg-dark:rgba(16,185,129,0.16);--l-shadow:rgba(16,185,129,0.32);">
+                                    <span class="l-check opacity-0 scale-50 transition-all absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-emerald-500 text-white text-[10px] flex items-center justify-center shadow-sm"><i class="fa-solid fa-check"></i></span>
+                                    <div class="l-icon w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 text-white flex items-center justify-center text-lg shadow-md shadow-emerald-500/20 transition-transform"><i class="fa-solid fa-umbrella-beach"></i></div>
+                                    <div class="text-center"><span class="text-sm font-bold text-slate-800 dark:text-white block leading-none">Casual</span><span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-1 block">CL • 7/Yr</span></div>
                                 </div>
                             </label>
                             <label class="cursor-pointer group"><input type="radio" name="LeaveType" value="ML" class="sr-only leave-radio">
-                                <div class="leave-card relative p-3 rounded-2xl bg-gradient-to-br from-rose-50/60 via-white to-white dark:from-rose-950/20 dark:via-slate-800/85 dark:to-slate-800/85 border border-slate-200/95 dark:border-slate-700/80 flex flex-col items-center justify-center gap-2 h-[96px] transition-all hover:border-rose-400 hover:shadow-md" style="--l-color:#f43f5e;--l-bg:#fff1f2;--l-bg-dark:rgba(244,63,94,0.16);--l-shadow:rgba(244,63,94,0.32);">
-                                    <span class="l-check opacity-0 scale-50 transition-all absolute top-2 right-2 w-[18px] h-[18px] rounded-full bg-rose-500 text-white text-[9px] flex items-center justify-center shadow-sm"><i class="fa-solid fa-check"></i></span>
-                                    <div class="l-icon w-10 h-10 rounded-xl bg-gradient-to-br from-rose-400 to-red-500 text-white flex items-center justify-center text-base shadow-md shadow-rose-500/20 transition-transform"><i class="fa-solid fa-kit-medical"></i></div>
-                                    <div class="text-center"><span class="text-[13px] font-bold text-slate-800 dark:text-white block leading-none">Sick</span><span class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-0.5 block">SL • 7/Yr</span></div>
+                                <div class="leave-card relative p-3.5 rounded-2xl bg-gradient-to-br from-rose-50/60 via-white to-white dark:from-rose-950/20 dark:via-slate-800/85 dark:to-slate-800/85 border border-slate-200/95 dark:border-slate-700/80 flex flex-col items-center justify-center gap-2.5 h-[126px] transition-all hover:border-rose-400 hover:shadow-md" style="--l-color:#f43f5e;--l-bg:#fff1f2;--l-bg-dark:rgba(244,63,94,0.16);--l-shadow:rgba(244,63,94,0.32);">
+                                    <span class="l-check opacity-0 scale-50 transition-all absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-rose-500 text-white text-[10px] flex items-center justify-center shadow-sm"><i class="fa-solid fa-check"></i></span>
+                                    <div class="l-icon w-12 h-12 rounded-xl bg-gradient-to-br from-rose-400 to-red-500 text-white flex items-center justify-center text-lg shadow-md shadow-rose-500/20 transition-transform"><i class="fa-solid fa-kit-medical"></i></div>
+                                    <div class="text-center"><span class="text-sm font-bold text-slate-800 dark:text-white block leading-none">Sick</span><span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-1 block">SL • 7/Yr</span></div>
                                 </div>
                             </label>
                             <label class="cursor-pointer group"><input type="radio" name="LeaveType" value="PL" class="sr-only leave-radio">
-                                <div class="leave-card relative p-3 rounded-2xl bg-gradient-to-br from-amber-50/60 via-white to-white dark:from-amber-950/20 dark:via-slate-800/85 dark:to-slate-800/85 border border-slate-200/95 dark:border-slate-700/80 flex flex-col items-center justify-center gap-2 h-[96px] transition-all hover:border-amber-400 hover:shadow-md" style="--l-color:#f59e0b;--l-bg:#fffbeb;--l-bg-dark:rgba(245,158,11,0.16);--l-shadow:rgba(245,158,11,0.32);">
-                                    <span class="l-check opacity-0 scale-50 transition-all absolute top-2 right-2 w-[18px] h-[18px] rounded-full bg-amber-500 text-white text-[9px] flex items-center justify-center shadow-sm"><i class="fa-solid fa-check"></i></span>
-                                    <div class="l-icon w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-base shadow-md shadow-amber-500/20 transition-transform"><i class="fa-solid fa-plane-departure"></i></div>
-                                    <div class="text-center"><span class="text-[13px] font-bold text-slate-800 dark:text-white block leading-none">Privilege</span><span class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-0.5 block">PL • 18/Yr</span></div>
+                                <div class="leave-card relative p-3.5 rounded-2xl bg-gradient-to-br from-amber-50/60 via-white to-white dark:from-amber-950/20 dark:via-slate-800/85 dark:to-slate-800/85 border border-slate-200/95 dark:border-slate-700/80 flex flex-col items-center justify-center gap-2.5 h-[126px] transition-all hover:border-amber-400 hover:shadow-md" style="--l-color:#f59e0b;--l-bg:#fffbeb;--l-bg-dark:rgba(245,158,11,0.16);--l-shadow:rgba(245,158,11,0.32);">
+                                    <span class="l-check opacity-0 scale-50 transition-all absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-amber-500 text-white text-[10px] flex items-center justify-center shadow-sm"><i class="fa-solid fa-check"></i></span>
+                                    <div class="l-icon w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-lg shadow-md shadow-amber-500/20 transition-transform"><i class="fa-solid fa-plane-departure"></i></div>
+                                    <div class="text-center"><span class="text-sm font-bold text-slate-800 dark:text-white block leading-none">Privilege</span><span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-1 block">PL • 18/Yr</span></div>
                                 </div>
                             </label>
                             <label class="cursor-pointer group"><input type="radio" name="LeaveType" value="LWP" class="sr-only leave-radio">
-                                <div class="leave-card relative p-3 rounded-2xl bg-gradient-to-br from-sky-50/60 via-white to-white dark:from-sky-950/20 dark:via-slate-800/85 dark:to-slate-800/85 border border-slate-200/95 dark:border-slate-700/80 flex flex-col items-center justify-center gap-2 h-[96px] transition-all hover:border-sky-400 hover:shadow-md" style="--l-color:#0ea5e9;--l-bg:#f0f9ff;--l-bg-dark:rgba(14,165,233,0.16);--l-shadow:rgba(14,165,233,0.32);">
-                                    <span class="l-check opacity-0 scale-50 transition-all absolute top-2 right-2 w-[18px] h-[18px] rounded-full bg-sky-500 text-white text-[9px] flex items-center justify-center shadow-sm"><i class="fa-solid fa-check"></i></span>
-                                    <div class="l-icon w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 text-white flex items-center justify-center text-base shadow-md shadow-sky-500/20 transition-transform"><i class="fa-solid fa-ban"></i></div>
-                                    <div class="text-center"><span class="text-[13px] font-bold text-slate-800 dark:text-white block leading-none">LWP</span><span class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-0.5 block">Unpaid</span></div>
+                                <div class="leave-card relative p-3.5 rounded-2xl bg-gradient-to-br from-sky-50/60 via-white to-white dark:from-sky-950/20 dark:via-slate-800/85 dark:to-slate-800/85 border border-slate-200/95 dark:border-slate-700/80 flex flex-col items-center justify-center gap-2.5 h-[126px] transition-all hover:border-sky-400 hover:shadow-md" style="--l-color:#0ea5e9;--l-bg:#f0f9ff;--l-bg-dark:rgba(14,165,233,0.16);--l-shadow:rgba(14,165,233,0.32);">
+                                    <span class="l-check opacity-0 scale-50 transition-all absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-sky-500 text-white text-[10px] flex items-center justify-center shadow-sm"><i class="fa-solid fa-check"></i></span>
+                                    <div class="l-icon w-12 h-12 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 text-white flex items-center justify-center text-lg shadow-md shadow-sky-500/20 transition-transform"><i class="fa-solid fa-ban"></i></div>
+                                    <div class="text-center"><span class="text-sm font-bold text-slate-800 dark:text-white block leading-none">LWP</span><span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-1 block">Unpaid</span></div>
                                 </div>
                             </label>
                         </div>
                     </div>
 
                     <!-- Schedule & Color-Coded Date Picker -->
-                    <div id="scheduleCard" class="p-3.5 sm:p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 border-l-4 transition-colors duration-300 shadow-sm" style="border-left-color: var(--accent);">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                            <div class="flex items-center gap-2"><i class="fa-regular fa-calendar-days text-emerald-500 text-sm"></i><h3 class="font-heading font-black text-[13px] uppercase tracking-wider text-slate-700 dark:text-slate-200">Leave Schedule</h3></div>
+                    <div id="scheduleCard" class="flex-1 p-4 sm:p-5 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 border-l-4 transition-colors duration-300 shadow-sm flex flex-col justify-center" style="border-left-color: var(--accent);">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                            <div class="flex items-center gap-2"><i class="fa-regular fa-calendar-days text-emerald-500 text-base"></i><h3 class="font-heading font-black text-sm uppercase tracking-wider text-slate-700 dark:text-slate-200">Leave Schedule</h3></div>
                             <div class="flex items-center gap-1.5 flex-wrap">
-                                <button type="button" onclick="setQuickDate('today')" class="px-2.5 py-0.5 rounded-lg bg-white dark:bg-slate-800 hover:bg-emerald-600 hover:text-white border border-slate-200 dark:border-slate-700 text-[10.5px] font-bold text-slate-600 dark:text-slate-300 transition">Today</button>
-                                <button type="button" onclick="setQuickDate('tomorrow')" class="px-2.5 py-0.5 rounded-lg bg-white dark:bg-slate-800 hover:bg-emerald-600 hover:text-white border border-slate-200 dark:border-slate-700 text-[10.5px] font-bold text-slate-600 dark:text-slate-300 transition">Tomorrow</button>
-                                <button type="button" onclick="setQuickDate('nextMon')" class="px-2.5 py-0.5 rounded-lg bg-white dark:bg-slate-800 hover:bg-emerald-600 hover:text-white border border-slate-200 dark:border-slate-700 text-[10.5px] font-bold text-slate-600 dark:text-slate-300 transition">Next Mon</button>
-                                <button type="button" id="clearDatesBtn" onclick="clearPickedDates()" class="hidden px-2 py-0.5 rounded-lg bg-rose-50 hover:bg-rose-500 hover:text-white text-rose-600 border border-rose-200 text-[10.5px] font-bold transition">Clear</button>
+                                <button type="button" onclick="setQuickDate('today')" class="px-3 py-1 rounded-lg bg-white dark:bg-slate-800 hover:bg-emerald-600 hover:text-white border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-600 dark:text-slate-300 transition">Today</button>
+                                <button type="button" onclick="setQuickDate('tomorrow')" class="px-3 py-1 rounded-lg bg-white dark:bg-slate-800 hover:bg-emerald-600 hover:text-white border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-600 dark:text-slate-300 transition">Tomorrow</button>
+                                <button type="button" onclick="setQuickDate('nextMon')" class="px-3 py-1 rounded-lg bg-white dark:bg-slate-800 hover:bg-emerald-600 hover:text-white border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-600 dark:text-slate-300 transition">Next Mon</button>
+                                <button type="button" id="clearDatesBtn" onclick="clearPickedDates()" class="hidden px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-500 hover:text-white text-rose-600 border border-rose-200 text-[11px] font-bold transition">Clear</button>
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
                             <div class="sm:col-span-7">
-                                <label for="dateRange" class="block text-[10.5px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Select Date(s) <span class="text-rose-500">*</span></label>
+                                <label for="dateRange" class="block text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Select Date(s) <span class="text-rose-500">*</span></label>
                                 <div class="relative">
-                                    <i class="fa-regular fa-calendar-check absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-500/80 text-sm pointer-events-none"></i>
+                                    <i class="fa-regular fa-calendar-check absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-500/80 text-base pointer-events-none"></i>
                                     <input type="text" id="dateRange" placeholder="Pick 1 date or range (Start ➝ End)" required
-                                           class="w-full h-10 pl-10 pr-3 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-800 dark:text-white outline-none focus:border-emerald-500 cursor-pointer shadow-sm transition">
+                                           class="w-full h-11 pl-10 pr-3 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-800 dark:text-white outline-none focus:border-emerald-500 cursor-pointer shadow-sm transition">
                                 </div>
                             </div>
                             <div class="sm:col-span-5">
                                 <div class="flex items-center justify-between mb-1.5">
-                                    <label for="durationType" class="text-[10.5px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Session</label>
-                                    <span id="halfDayHint" class="hidden text-[9.5px] font-mono text-amber-600 dark:text-amber-400">1-day only</span>
+                                    <label for="durationType" class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Session</label>
+                                    <span id="halfDayHint" class="hidden text-[10px] font-mono text-amber-600 dark:text-amber-400">1-day only</span>
                                 </div>
-                                <select id="durationType" class="w-full h-10 px-3 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-800 dark:text-white outline-none focus:border-emerald-500 cursor-pointer shadow-sm transition">
+                                <select id="durationType" class="w-full h-11 px-3.5 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-800 dark:text-white outline-none focus:border-emerald-500 cursor-pointer shadow-sm transition">
                                     <option value="None">Full Day</option>
                                     <option value="H1">Half Day (Morning)</option>
                                     <option value="H2">Half Day (Evening)</option>
@@ -350,10 +348,10 @@
                         </div>
 
                         <!-- Calendar Legend -->
-                        <div class="flex flex-wrap items-center gap-3 mt-2.5 text-[10px] font-mono text-slate-500 dark:text-slate-400">
-                            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Govt Holiday</span>
-                            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-500"></span> Restricted (RH)</span>
-                            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span> Sunday Off</span>
+                        <div class="flex flex-wrap items-center gap-4 mt-3.5 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Govt Holiday</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Restricted (RH)</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Sunday Off</span>
                         </div>
 
                         <div id="policyAlertBox" class="hidden mt-2.5 p-3 rounded-xl bg-amber-50/90 dark:bg-amber-950/30 border border-amber-200/90 dark:border-amber-500/35 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
@@ -364,52 +362,52 @@
                 </div>
 
                 <!-- RIGHT (5 COLS) -->
-                <div class="lg:col-span-5 flex flex-col gap-3.5">
+                <div class="lg:col-span-5 flex flex-col gap-4">
 
                     <!-- Upgraded 3D Leave Wallet with Individual Progress Bars -->
-                    <div id="leaveBalanceBox" class="wallet-card rounded-3xl p-4 sm:p-5 text-white shadow-xl border border-white/15">
-                        <div class="flex items-center justify-between mb-2.5 relative z-10">
-                            <div class="flex items-center gap-2">
-                                <div class="w-8 h-6 rounded-md bg-gradient-to-tr from-amber-400 to-yellow-200 border border-amber-700/30 flex items-center justify-center relative shadow-inner">
+                    <div id="leaveBalanceBox" class="wallet-card rounded-3xl p-5 sm:p-6 text-white shadow-xl border border-white/15">
+                        <div class="flex items-center justify-between mb-3 relative z-10">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-6 rounded-md bg-gradient-to-tr from-amber-400 to-yellow-200 border border-amber-700/30 flex items-center justify-center relative shadow-inner">
                                     <div class="w-full h-px bg-amber-900/30"></div><div class="w-px h-full bg-amber-900/30 absolute"></div>
                                 </div>
-                                <span class="font-heading font-black text-xs uppercase tracking-widest text-white/95">Leave Wallet</span>
+                                <span class="font-heading font-black text-sm uppercase tracking-widest text-white/95">Leave Wallet</span>
                             </div>
-                            <span id="walletStatusBadge" class="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-black/25 backdrop-blur-sm text-white/95">Select Name</span>
+                            <span id="walletStatusBadge" class="text-[10.5px] font-mono font-bold px-3 py-1 rounded-full bg-black/25 backdrop-blur-sm text-white/95">Select Name</span>
                         </div>
 
-                        <div class="flex items-baseline justify-between my-1.5 relative z-10">
+                        <div class="flex items-baseline justify-between my-2.5 relative z-10">
                             <div>
-                                <div class="font-heading font-black text-4xl leading-none tracking-tight drop-shadow-sm" id="val_total">--</div>
-                                <div class="text-[10px] font-mono uppercase tracking-widest text-white/85 mt-1">Total Days Available</div>
+                                <div class="font-heading font-black text-5xl leading-none tracking-tight drop-shadow-sm" id="val_total">--</div>
+                                <div class="text-[11px] font-mono uppercase tracking-widest text-white/85 mt-1.5">Total Days Available</div>
                             </div>
-                            <div id="projectedBox" class="hidden text-right bg-black/25 px-3 py-1.5 rounded-xl backdrop-blur-sm border border-white/15">
-                                <span class="text-[9px] font-mono uppercase text-white/80 block">After Request</span>
+                            <div id="projectedBox" class="hidden text-right bg-black/25 px-3.5 py-2 rounded-xl backdrop-blur-sm border border-white/15">
+                                <span class="text-[9.5px] font-mono uppercase text-white/80 block">After Request</span>
                                 <span id="projectedVal" class="font-mono font-black text-xs text-white">--</span>
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-3 gap-2 mt-3 relative z-10">
-                            <div class="bg-black/20 backdrop-blur-md border border-white/15 rounded-xl py-2 px-2 text-center">
-                                <strong id="val_cl" class="font-mono text-base font-black block leading-tight">--</strong>
-                                <span class="text-[9px] uppercase font-bold tracking-wider text-white/85 block">CL / 7</span>
-                                <div class="w-full h-1 rounded-full bg-white/20 mt-1 overflow-hidden"><div id="bar_cl" class="h-full bg-emerald-300 transition-all duration-500" style="width:0%"></div></div>
+                        <div class="grid grid-cols-3 gap-2.5 mt-4 relative z-10">
+                            <div class="bg-black/20 backdrop-blur-md border border-white/15 rounded-xl py-2.5 px-2 text-center">
+                                <strong id="val_cl" class="font-mono text-lg font-black block leading-tight">--</strong>
+                                <span class="text-[9.5px] uppercase font-bold tracking-wider text-white/85 block mt-0.5">CL / 7</span>
+                                <div class="w-full h-1.5 rounded-full bg-white/20 mt-1.5 overflow-hidden"><div id="bar_cl" class="h-full bg-emerald-300 transition-all duration-500" style="width:0%"></div></div>
                             </div>
-                            <div class="bg-black/20 backdrop-blur-md border border-white/15 rounded-xl py-2 px-2 text-center">
-                                <strong id="val_sl" class="font-mono text-base font-black block leading-tight">--</strong>
-                                <span class="text-[9px] uppercase font-bold tracking-wider text-white/85 block">SL / 7</span>
-                                <div class="w-full h-1 rounded-full bg-white/20 mt-1 overflow-hidden"><div id="bar_sl" class="h-full bg-rose-300 transition-all duration-500" style="width:0%"></div></div>
+                            <div class="bg-black/20 backdrop-blur-md border border-white/15 rounded-xl py-2.5 px-2 text-center">
+                                <strong id="val_sl" class="font-mono text-lg font-black block leading-tight">--</strong>
+                                <span class="text-[9.5px] uppercase font-bold tracking-wider text-white/85 block mt-0.5">SL / 7</span>
+                                <div class="w-full h-1.5 rounded-full bg-white/20 mt-1.5 overflow-hidden"><div id="bar_sl" class="h-full bg-rose-300 transition-all duration-500" style="width:0%"></div></div>
                             </div>
-                            <div class="bg-black/20 backdrop-blur-md border border-white/15 rounded-xl py-2 px-2 text-center">
-                                <strong id="val_pl" class="font-mono text-base font-black block leading-tight">--</strong>
-                                <span class="text-[9px] uppercase font-bold tracking-wider text-white/85 block">PL / 18</span>
-                                <div class="w-full h-1 rounded-full bg-white/20 mt-1 overflow-hidden"><div id="bar_pl" class="h-full bg-amber-300 transition-all duration-500" style="width:0%"></div></div>
+                            <div class="bg-black/20 backdrop-blur-md border border-white/15 rounded-xl py-2.5 px-2 text-center">
+                                <strong id="val_pl" class="font-mono text-lg font-black block leading-tight">--</strong>
+                                <span class="text-[9.5px] uppercase font-bold tracking-wider text-white/85 block mt-0.5">PL / 18</span>
+                                <div class="w-full h-1.5 rounded-full bg-white/20 mt-1.5 overflow-hidden"><div id="bar_pl" class="h-full bg-amber-300 transition-all duration-500" style="width:0%"></div></div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Summary & Reason -->
-                    <div class="p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 flex flex-col gap-3 shadow-sm">
+                    <div class="flex-1 p-5 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 flex flex-col justify-between gap-3.5 shadow-sm">
                         <div id="summaryBox" class="hidden p-3 rounded-xl bg-white dark:bg-slate-800/90 border border-dashed border-emerald-400/70 dark:border-emerald-500/40 flex items-center justify-between gap-2">
                             <div class="flex items-center gap-2.5 min-w-0">
                                 <div class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-sm shrink-0"><i class="fa-solid fa-calendar-check"></i></div>
@@ -422,49 +420,24 @@
                             <div class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-500/20 font-mono font-black text-xs text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30 shrink-0"><span id="summaryCount">0</span>d</div>
                         </div>
 
-                        <div>
-                            <div class="flex items-center justify-between mb-1.5">
-                                <label for="reasonInput" class="text-[10.5px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Reason for Leave <span class="text-rose-500">*</span></label>
-                                <span id="reasonCharBadge" class="text-[10px] font-mono font-bold text-slate-400">0 chars</span>
+                        <div class="flex-1 flex flex-col">
+                            <div class="flex items-center justify-between mb-2">
+                                <label for="reasonInput" class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Reason for Leave <span class="text-rose-500">*</span></label>
+                                <span id="reasonCharBadge" class="text-[10.5px] font-mono font-bold text-slate-400">0 chars</span>
                             </div>
-                            <textarea id="reasonInput" name="Reason" required maxlength="500" rows="3" placeholder="e.g. Family function, Doctor appointment, Personal work..."
-                                      class="w-full p-3 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-sm text-slate-800 dark:text-white outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 resize-none leading-relaxed shadow-sm transition custom-scroll"></textarea>
-                            <div id="reasonChips" class="flex flex-wrap gap-1.5 mt-2"></div>
+                            <textarea id="reasonInput" name="Reason" required maxlength="500" placeholder="e.g. Family function, Doctor appointment, Personal work..."
+                                      class="w-full flex-1 min-h-[115px] p-3.5 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-sm text-slate-800 dark:text-white outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 resize-none leading-relaxed shadow-sm transition custom-scroll"></textarea>
+                            <div id="reasonChips" class="flex flex-wrap gap-2 mt-2.5"></div>
                         </div>
 
-                        <button type="submit" id="submitBtn" class="btn-accent w-full py-3 px-5 rounded-2xl text-white font-heading font-extrabold text-[15px] tracking-wide flex items-center justify-center gap-2.5 transition-all active:scale-95 disabled:opacity-55">
+                        <button type="submit" id="submitBtn" class="btn-accent w-full py-3.5 px-5 rounded-2xl text-white font-heading font-extrabold text-base tracking-wide flex items-center justify-center gap-2.5 transition-all active:scale-95 disabled:opacity-55">
                             <span>Submit Leave Request</span> <i class="fa-solid fa-paper-plane text-sm"></i>
                         </button>
                     </div>
                 </div>
             </form>
 
-            <!-- VIEW 2: PRIVATE LEAVE STATUS LOOKUP (EXACT REF ID ONLY — ZERO SNOOPING!) -->
-            <div id="statusView" class="hidden max-w-xl mx-auto flex flex-col gap-4 py-2">
-                <div class="p-5 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 flex flex-col gap-3 shadow-sm">
-                    <div>
-                        <h3 class="font-heading font-black text-base text-slate-800 dark:text-white flex items-center gap-2">
-                            <i class="fa-solid fa-shield-halved text-emerald-500"></i> Private Leave Status Lookup
-                        </h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                            For employee privacy on shared PCs, enter your <strong>exact Leave Reference ID</strong> (shown on your submission receipt, e.g. <code class="font-mono text-emerald-600 dark:text-emerald-400">LV-261223-...</code>).
-                        </p>
-                    </div>
-                    <div class="flex gap-2">
-                        <input type="text" id="statusRefInput" onkeydown="if(event.key==='Enter'){event.preventDefault();lookupLeaveByRef();}" placeholder="Enter exact Leave Ref ID (e.g. LV-261223-...)"
-                               class="flex-1 h-10 px-3.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-mono font-bold text-slate-800 dark:text-white outline-none focus:border-emerald-500 uppercase">
-                        <button type="button" id="statusCheckBtn" onclick="lookupLeaveByRef()"
-                                class="px-5 h-10 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md transition active:scale-95 flex items-center gap-1.5 shrink-0">
-                            <i class="fa-solid fa-magnifying-glass text-[11px]"></i> Check
-                        </button>
-                    </div>
-                </div>
-                <div id="statusResultBox">
-                    <div class="py-10 text-center text-slate-400 text-xs border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">
-                        Enter your exact Leave Reference ID above to view approval status &amp; manager remarks.
-                    </div>
-                </div>
-            </div>
+            
 
             <!-- VIEW 3: POLICY, LIVE BALANCE LOOKUP & 15 APR ENCASHMENT (Merged from leave-policy.html) -->
             <div id="policyView" class="hidden grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
@@ -478,7 +451,9 @@
                                    class="w-full h-10 pl-9 pr-8 text-xs sm:text-[13px] rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-rose-500 text-slate-800 dark:text-slate-100 font-medium">
                             <button type="button" id="clearClauseBtn" onclick="clearClauseSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-rose-500 text-sm" title="Clear search"><i class="fa-solid fa-circle-xmark"></i></button>
                         </div>
-                        <span class="text-[10.5px] font-mono text-slate-400 shrink-0 hidden sm:inline">Click clause to expand</span>
+                        <button type="button" onclick="window.print()" class="hidden sm:inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl bg-white hover:bg-rose-50 dark:bg-slate-800 dark:hover:bg-rose-500/15 border border-slate-200 dark:border-slate-700 hover:border-rose-300 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-rose-600 transition active:scale-95 shrink-0" title="Print Leave Policy">
+                            <i class="fa-solid fa-print text-[11px]"></i><span>Print</span>
+                        </button>
                     </div>
 
                     <div id="policy-accordion" class="flex flex-col gap-2.5">
@@ -675,15 +650,7 @@
                         <p class="text-[10px] text-slate-400 leading-snug"><i class="fa-solid fa-circle-info mr-1"></i><strong>Note:</strong> Indicative estimate only (calculated locally on Gross ÷ 26 basis). Final encashment is verified by HR/Finance payroll.</p>
                     </div>
 
-                    <!-- Switch to Apply Leave CTA -->
-                    <div class="p-3.5 rounded-2xl bg-gradient-to-r from-emerald-50/90 to-teal-50/70 dark:from-emerald-950/35 dark:to-teal-950/20 border border-emerald-200/80 dark:border-emerald-500/30 flex items-center justify-between gap-3">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-sm shrink-0"><i class="fa-solid fa-plane-departure"></i></div>
-                            <div class="min-w-0"><h5 class="font-bold text-xs text-slate-800 dark:text-white leading-tight">Need time off?</h5><p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Switch back to submit a leave request</p></div>
-                        </div>
-                        <button type="button" onclick="switchMode('apply')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition active:scale-95 shrink-0">Apply Leave</button>
                     </div>
-                </div>
             </div>
 
             <!-- VIEW 4: PERFORATED DIGITAL LEAVE PASS RECEIPT -->
@@ -727,7 +694,43 @@
             </div>
         </div>
 
-        <div id="toastBar" class="pointer-events-none opacity-0 translate-y-6 absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-2xl border border-slate-700 dark:border-slate-200 flex items-center gap-2.5 text-xs font-bold z-50 no-print">
+        <!-- FLOATING LEAVE STATUS LOOKUP POPUP (Zero Modal Resize!) -->
+        <div id="statusModalOverlay" onclick="if(event.target === this) closeStatusModal()"
+             class="hidden absolute inset-0 z-[80] bg-slate-950/60 backdrop-blur-sm items-center justify-center p-4 no-print">
+            <div onclick="event.stopPropagation()"
+                 class="w-full max-w-lg bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden flex flex-col">
+                <div class="h-1 w-full bg-gradient-to-r from-emerald-500 to-teal-500"></div>
+                <div class="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 bg-slate-50 dark:bg-slate-800/60">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-sm"><i class="fa-solid fa-shield-halved"></i></span>
+                        <div>
+                            <h3 class="font-heading font-black text-sm text-slate-900 dark:text-white leading-tight">Check Leave Status</h3>
+                            <span class="text-[10px] font-mono text-slate-400">Private • Exact Ref ID Only</span>
+                        </div>
+                    </div>
+                    <button type="button" onclick="closeStatusModal()" class="w-8 h-8 rounded-full bg-slate-200/70 hover:bg-rose-50 hover:text-rose-600 dark:bg-slate-800 text-slate-400 flex items-center justify-center transition"><i class="fa-solid fa-xmark text-xs"></i></button>
+                </div>
+
+                <div class="p-5 flex flex-col gap-3.5">
+                    <div class="flex gap-2">
+                        <input type="text" id="statusRefInput" onkeydown="if(event.key==='Enter'){event.preventDefault();lookupLeaveByRef();}" placeholder="Enter Ref ID (e.g. LV-261224-...)"
+                               class="flex-1 h-10 px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-mono font-bold text-slate-800 dark:text-white outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 uppercase">
+                        <button type="button" id="statusCheckBtn" onclick="lookupLeaveByRef()"
+                                class="px-5 h-10 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md transition active:scale-95 flex items-center gap-1.5 shrink-0">
+                            <i class="fa-solid fa-magnifying-glass text-[11px]"></i> Check
+                        </button>
+                    </div>
+                    <div id="statusResultBox">
+                        <div class="py-7 text-center text-slate-400 text-xs border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">
+                            Enter your exact Leave Reference ID above to check approval status &amp; remarks.
+                        </div>
+                    </div>
+                    <p class="text-[10.5px] text-slate-400 text-center">Lost your Ref ID? Contact HR (<strong>Parma Nand • EXT 710</strong>).</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="toastBar" class="pointer-events-none opacity-0 translate-y-6 absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-2xl border border-slate-700 dark:border-slate-200 flex items-center gap-2.5 text-xs font-bold z-[90] no-print">
             <i id="toastIcon" class="fa-solid fa-circle-exclamation text-rose-400"></i>
             <span id="toastMsg">Message</span>
         </div>
@@ -1213,41 +1216,31 @@
             });
         }
 
-        // 3-Tab Mode Switcher (Apply | Status | Policy & Encashment)
+        // 2-Tab Mode Switcher (Apply Leave | Policy & Encashment)
         function switchMode(mode) {
-            activeMode = mode;
+            activeMode = mode === 'policy' ? 'policy' : 'apply';
             const applyBtn = document.getElementById('tab-apply');
-            const statusBtn = document.getElementById('tab-status');
             const policyBtn = document.getElementById('tab-policy');
             const form = document.getElementById('leaveForm');
-            const statusView = document.getElementById('statusView');
             const policyView = document.getElementById('policyView');
             const receipt = document.getElementById('receiptView');
             const ribbon = document.getElementById('progressRibbon');
             const policyRibbon = document.getElementById('policyVitalRibbon');
-            const printBtn = document.getElementById('printPolicyBtn');
 
-            const act = 'px-3 py-1.5 rounded-lg transition-all bg-white dark:bg-slate-700 text-emerald-600 dark:text-emerald-300 shadow-sm flex items-center gap-1.5';
-            const inact = 'px-3 py-1.5 rounded-lg transition-all text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white flex items-center gap-1.5';
+            const act = 'outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 px-3.5 py-1.5 rounded-lg transition-all bg-white dark:bg-slate-700 text-emerald-600 dark:text-emerald-300 shadow-sm flex items-center gap-1.5';
+            const inact = 'outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 px-3.5 py-1.5 rounded-lg transition-all text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white flex items-center gap-1.5';
 
-            [applyBtn, statusBtn, policyBtn].forEach(b => { if (b) b.className = inact; });
+            [applyBtn, policyBtn].forEach(b => { if (b) b.className = inact; });
             form.classList.add('hidden');
-            statusView.classList.add('hidden');
             policyView.classList.add('hidden'); policyView.classList.remove('grid');
             receipt.classList.add('hidden');
             ribbon.classList.add('hidden');
             policyRibbon.classList.add('hidden'); policyRibbon.classList.remove('grid');
-            printBtn.classList.add('hidden'); printBtn.classList.remove('sm:flex');
 
-            if (mode === 'status') {
-                statusBtn.className = act;
-                statusView.classList.remove('hidden');
-                setTimeout(() => document.getElementById('statusRefInput')?.focus(), 80);
-            } else if (mode === 'policy') {
-                policyBtn.className = act.replace('text-emerald-600 dark:text-emerald-300', 'text-rose-600 dark:text-rose-300');
+            if (activeMode === 'policy') {
+                policyBtn.className = act.replace(/emerald/g, 'rose');
                 policyView.classList.remove('hidden'); policyView.classList.add('grid');
                 policyRibbon.classList.remove('hidden'); policyRibbon.classList.add('grid');
-                printBtn.classList.remove('hidden'); printBtn.classList.add('sm:flex');
             } else {
                 applyBtn.className = act;
                 ribbon.classList.remove('hidden');
@@ -1255,12 +1248,27 @@
             }
         }
 
-        function trackSubmittedLeave() {
-            switchMode('status');
-            if (lastLeaveRefId) {
-                document.getElementById('statusRefInput').value = lastLeaveRefId;
+        function openStatusModal(prefillRef = '') {
+            const ov = document.getElementById('statusModalOverlay');
+            const inp = document.getElementById('statusRefInput');
+            if (!ov) return;
+            ov.classList.remove('hidden'); ov.classList.add('flex');
+            if (prefillRef) {
+                inp.value = prefillRef;
                 lookupLeaveByRef();
+            } else {
+                setTimeout(() => inp?.focus(), 60);
             }
+        }
+
+        function closeStatusModal() {
+            const ov = document.getElementById('statusModalOverlay');
+            if (!ov) return;
+            ov.classList.add('hidden'); ov.classList.remove('flex');
+        }
+
+        function trackSubmittedLeave() {
+            openStatusModal(lastLeaveRefId || '');
         }
 
         // Strictly Private Exact Ref-ID Lookup (NEVER lists or reveals other employees!)
@@ -1602,12 +1610,8 @@
             if (startTab === 'policy') {
                 switchMode('policy');
             } else if (startTab === 'status') {
-                switchMode('status');
-                const refParam = params.get('ref') || params.get('q');
-                if (refParam) {
-                    document.getElementById('statusRefInput').value = refParam;
-                    lookupLeaveByRef();
-                }
+                const refParam = params.get('ref') || params.get('q') || '';
+                openStatusModal(refParam);
             } else {
                 setTimeout(() => document.getElementById('searchBox')?.focus(), 250);
             }
@@ -1801,6 +1805,8 @@
                 const pfDrop = document.getElementById('pfDropdown');
                 if (pfDrop && !pfDrop.classList.contains('hidden')) { pfDrop.classList.add('hidden'); return; }
                 if (fpInstance && fpInstance.isOpen) { fpInstance.close(); return; }
+                const stModal = document.getElementById('statusModalOverlay');
+                if (stModal && !stModal.classList.contains('hidden')) { closeStatusModal(); return; }
                 const clauseInp = document.getElementById('clauseSearch');
                 if (activeMode === 'policy' && clauseInp && clauseInp.value.trim()) { clearClauseSearch(); return; }
                 closeModalWindow();
