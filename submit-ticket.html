@@ -110,7 +110,7 @@
     <div id="particles-js"></div>
 
     <div onclick="event.stopPropagation()"
-         class="modal-shell w-full max-w-[1120px] 2xl:max-w-[1260px] max-h-[96vh] bg-white/95 dark:bg-[#0b1222]/95 backdrop-blur-2xl rounded-[1.85rem] border border-slate-200/90 dark:border-white/10 shadow-[0_28px_70px_-15px_rgba(15,23,42,0.42)] dark:shadow-[0_30px_80px_-15px_rgba(0,0,0,0.85)] overflow-hidden flex flex-col relative z-10 cursor-default">
+         class="modal-shell w-full max-w-[1180px] 2xl:max-w-[1320px] lg:h-[min(800px,94vh)] max-h-[96vh] bg-white/95 dark:bg-[#0b1222]/95 backdrop-blur-2xl rounded-[1.85rem] border border-slate-200/90 dark:border-white/10 shadow-[0_28px_70px_-15px_rgba(15,23,42,0.42)] dark:shadow-[0_30px_80px_-15px_rgba(0,0,0,0.85)] overflow-hidden flex flex-col relative z-10 cursor-default">
 
         <div id="topAccentStrip" class="h-1 w-full transition-colors duration-300 shrink-0" style="background: var(--strip-grad);"></div>
 
@@ -140,15 +140,12 @@
             </div>
 
             <div class="flex items-center gap-2 shrink-0">
-                <!-- 3-Tab Mode Switcher -->
+                <!-- 2-Tab Mode Switcher -->
                 <div class="flex bg-slate-100/95 dark:bg-slate-800/90 p-1 rounded-xl border border-slate-200/90 dark:border-slate-700 text-xs font-bold gap-0.5">
-                    <button type="button" id="tab-raise" onclick="switchMode('raise')" class="px-3 py-1.5 rounded-lg transition-all bg-white dark:bg-slate-700 text-amber-600 dark:text-amber-300 shadow-sm flex items-center gap-1.5">
-                        <i class="fa-solid fa-plus text-[10px]"></i><span class="hidden sm:inline">Raise</span>
+                    <button type="button" id="tab-raise" onclick="switchMode('raise')" class="px-3.5 py-1.5 rounded-lg transition-all bg-white dark:bg-slate-700 text-amber-600 dark:text-amber-300 shadow-sm flex items-center gap-1.5">
+                        <i class="fa-solid fa-plus text-[10px]"></i><span class="hidden sm:inline">Raise Ticket</span>
                     </button>
-                    <button type="button" id="tab-track" onclick="switchMode('track')" class="px-3 py-1.5 rounded-lg transition-all text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white flex items-center gap-1.5">
-                        <i class="fa-solid fa-magnifying-glass text-[10px]"></i><span class="hidden sm:inline">Track</span>
-                    </button>
-                    <button type="button" id="tab-roster" onclick="switchMode('roster')" class="px-3 py-1.5 rounded-lg transition-all text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white flex items-center gap-1.5">
+                    <button type="button" id="tab-roster" onclick="switchMode('roster')" class="px-3.5 py-1.5 rounded-lg transition-all text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white flex items-center gap-1.5">
                         <i class="fa-solid fa-server text-[10px]"></i><span class="hidden sm:inline">Roster &amp; Health</span>
                     </button>
                 </div>
@@ -180,7 +177,7 @@
         </div>
 
         <!-- PROGRESS BAR -->
-        <div id="progressRibbon" class="px-5 sm:px-6 py-2 bg-slate-50/90 dark:bg-slate-900/55 border-b border-slate-200/80 dark:border-white/5 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div id="progressRibbon" class="min-h-[44px] px-5 sm:px-6 py-2 bg-slate-50/90 dark:bg-slate-900/55 border-b border-slate-200/80 dark:border-white/5 flex flex-wrap items-center justify-between gap-2 shrink-0">
             <div class="flex items-center gap-2.5 sm:gap-4 text-xs font-bold">
                 <div id="step1" class="flex items-center gap-1.5 text-slate-400 transition-colors"><span class="step-circle w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-[10px] font-mono flex items-center justify-center">1</span><span>Identity &amp; Asset</span></div>
                 <i class="fa-solid fa-chevron-right text-[8px] text-slate-300 dark:text-slate-700"></i>
@@ -190,7 +187,13 @@
                 <i class="fa-solid fa-chevron-right text-[8px] text-slate-300 dark:text-slate-700"></i>
                 <div id="step4" class="flex items-center gap-1.5 text-slate-400 transition-colors"><span class="step-circle w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-[10px] font-mono flex items-center justify-center">4</span><span>Priority</span></div>
             </div>
-            <span class="hidden sm:inline text-[10.5px] font-mono text-slate-500 dark:text-slate-400"><kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold text-slate-700 dark:text-slate-200">Ctrl</kbd>+<kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold text-slate-700 dark:text-slate-200">↵</kbd> Submit</span>
+            <div class="flex items-center gap-2.5">
+                <button type="button" onclick="openTrackModal()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 dark:bg-slate-800 dark:hover:bg-amber-500/15 border border-slate-200 dark:border-slate-700 hover:border-amber-400 text-[11px] font-bold text-slate-700 dark:text-slate-200 hover:text-amber-700 dark:hover:text-amber-300 shadow-sm transition active:scale-95">
+                    <i class="fa-solid fa-magnifying-glass text-[10px] text-amber-500"></i>
+                    <span>Track Ticket</span>
+                </button>
+                <span class="hidden md:inline text-[10.5px] font-mono text-slate-500 dark:text-slate-400"><kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold text-slate-700 dark:text-slate-200">Ctrl</kbd>+<kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold text-slate-700 dark:text-slate-200">↵</kbd></span>
+            </div>
         </div>
 
         <!-- LIVE SYSTEM OUTAGE ALERT BANNER -->
@@ -206,18 +209,18 @@
         <div id="modalScrollBody" class="flex-1 overflow-y-auto custom-scroll p-3.5 sm:p-5">
 
             <!-- VIEW 1: RAISE TICKET FORM -->
-            <form id="ticketForm" class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
+            <form id="ticketForm" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch lg:min-h-full">
                 <input type="hidden" name="formType" value="it_ticket">
 
                 <!-- ROW 1: IDENTITY & ASSET -->
-                <div class="lg:col-span-12 p-3.5 sm:p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 flex flex-col gap-2.5 shadow-sm">
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+                <div class="lg:col-span-12 p-4 sm:p-5 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 flex flex-col gap-2.5 shadow-sm">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-end">
                         <div class="md:col-span-5 relative dropdown-wrapper">
-                            <label for="searchBox" class="block text-[10.5px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Employee Name / PF <span class="text-rose-500">*</span></label>
+                            <label for="searchBox" class="block text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Employee Name / PF <span class="text-rose-500">*</span></label>
                             <div class="relative">
-                                <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-500/85 text-sm pointer-events-none"></i>
+                                <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-500/85 text-base pointer-events-none"></i>
                                 <input type="text" id="searchBox" autocomplete="off" placeholder="Search Noida HQ name or PF code..."
-                                       class="w-full h-10 pl-10 pr-10 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-800 dark:text-white outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 shadow-sm transition">
+                                       class="w-full h-11 pl-10 pr-10 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-[15px] font-semibold text-slate-800 dark:text-white outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 shadow-sm transition">
                                 <button type="button" id="clearNameBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-rose-500 hover:text-rose-600 text-base" title="Clear Employee"><i class="fa-solid fa-circle-xmark"></i></button>
                             </div>
                             <div id="dropdown" class="hidden absolute top-[calc(100%+6px)] left-0 w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-2xl z-50 max-h-52 overflow-y-auto custom-scroll p-1.5"></div>
@@ -226,26 +229,26 @@
                         </div>
 
                         <div class="md:col-span-2">
-                            <label for="department" class="block text-[10.5px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Department</label>
+                            <label for="department" class="block text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Department</label>
                             <input type="text" id="department" name="Department" readonly placeholder="Auto-filled"
-                                   class="w-full h-10 px-3 rounded-xl bg-slate-100/95 dark:bg-slate-800/60 border border-slate-200/90 dark:border-slate-700/80 text-sm font-semibold text-slate-600 dark:text-slate-300 outline-none cursor-default">
+                                   class="w-full h-11 px-3.5 rounded-xl bg-slate-100/95 dark:bg-slate-800/60 border border-slate-200/90 dark:border-slate-700/80 text-[15px] font-semibold text-slate-600 dark:text-slate-300 outline-none cursor-default">
                         </div>
 
                         <div class="md:col-span-5 relative dropdown-wrapper">
                             <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
-                                <label for="assetSearch" class="text-[10.5px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Asset ID (Noida HQ) <span class="text-rose-500">*</span></label>
+                                <label for="assetSearch" class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Asset ID (Noida HQ) <span class="text-rose-500">*</span></label>
                                 <div class="flex items-center gap-1">
-                                    <button type="button" data-prefix="NOD-PRD-" onclick="quickAssetPrefix('NOD-PRD-')" class="asset-prefix-btn px-2 py-0.5 rounded-md bg-slate-200/85 hover:bg-amber-600 hover:text-white dark:bg-slate-800 text-[9.5px] font-mono font-bold text-slate-700 dark:text-slate-300 transition active:scale-95">PRD</button>
-                                    <button type="button" data-prefix="NOD-DEV-" onclick="quickAssetPrefix('NOD-DEV-')" class="asset-prefix-btn px-2 py-0.5 rounded-md bg-slate-200/85 hover:bg-amber-600 hover:text-white dark:bg-slate-800 text-[9.5px] font-mono font-bold text-slate-700 dark:text-slate-300 transition active:scale-95">DEV</button>
-                                    <button type="button" data-prefix="NOD-IT-" onclick="quickAssetPrefix('NOD-IT-')" class="asset-prefix-btn px-2 py-0.5 rounded-md bg-slate-200/85 hover:bg-amber-600 hover:text-white dark:bg-slate-800 text-[9.5px] font-mono font-bold text-slate-700 dark:text-slate-300 transition active:scale-95">IT</button>
-                                    <button type="button" data-prefix="NOD-ADM-" onclick="quickAssetPrefix('NOD-ADM-')" class="asset-prefix-btn px-2 py-0.5 rounded-md bg-slate-200/85 hover:bg-amber-600 hover:text-white dark:bg-slate-800 text-[9.5px] font-mono font-bold text-slate-700 dark:text-slate-300 transition active:scale-95">ADM</button>
-                                    <button type="button" id="notListedBtn" onclick="toggleCustomAsset()" class="px-2 py-0.5 rounded-md bg-amber-100 hover:bg-orange-600 hover:text-white dark:bg-amber-500/20 text-[9.5px] font-mono font-bold text-amber-800 dark:text-amber-300 transition active:scale-95" title="For Printer, Laptop, Scanner, or unlisted PC">Not Listed</button>
+                                    <button type="button" data-prefix="NOD-PRD-" onclick="quickAssetPrefix('NOD-PRD-')" class="asset-prefix-btn px-2.5 py-0.5 rounded-md bg-slate-200/85 hover:bg-amber-600 hover:text-white dark:bg-slate-800 text-[10px] font-mono font-bold text-slate-700 dark:text-slate-300 transition active:scale-95">PRD</button>
+                                    <button type="button" data-prefix="NOD-DEV-" onclick="quickAssetPrefix('NOD-DEV-')" class="asset-prefix-btn px-2.5 py-0.5 rounded-md bg-slate-200/85 hover:bg-amber-600 hover:text-white dark:bg-slate-800 text-[10px] font-mono font-bold text-slate-700 dark:text-slate-300 transition active:scale-95">DEV</button>
+                                    <button type="button" data-prefix="NOD-IT-" onclick="quickAssetPrefix('NOD-IT-')" class="asset-prefix-btn px-2.5 py-0.5 rounded-md bg-slate-200/85 hover:bg-amber-600 hover:text-white dark:bg-slate-800 text-[10px] font-mono font-bold text-slate-700 dark:text-slate-300 transition active:scale-95">IT</button>
+                                    <button type="button" data-prefix="NOD-ADM-" onclick="quickAssetPrefix('NOD-ADM-')" class="asset-prefix-btn px-2.5 py-0.5 rounded-md bg-slate-200/85 hover:bg-amber-600 hover:text-white dark:bg-slate-800 text-[10px] font-mono font-bold text-slate-700 dark:text-slate-300 transition active:scale-95">ADM</button>
+                                    <button type="button" id="notListedBtn" onclick="toggleCustomAsset()" class="px-2.5 py-0.5 rounded-md bg-amber-100 hover:bg-orange-600 hover:text-white dark:bg-amber-500/20 text-[10px] font-mono font-bold text-amber-800 dark:text-amber-300 transition active:scale-95" title="For Printer, Laptop, Scanner, or unlisted PC">Not Listed</button>
                                 </div>
                             </div>
                             <div class="relative">
-                                <i id="assetIcon" class="fa-solid fa-computer absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-500/85 text-sm pointer-events-none"></i>
+                                <i id="assetIcon" class="fa-solid fa-computer absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-500/85 text-base pointer-events-none"></i>
                                 <input type="text" id="assetSearch" name="Asset ID" autocomplete="off" placeholder="e.g. NOD-PRD-012 or click Not Listed"
-                                       class="w-full h-10 pl-10 pr-10 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-sm font-mono font-bold text-slate-800 dark:text-white outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 shadow-sm transition uppercase">
+                                       class="w-full h-11 pl-10 pr-10 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-[15px] font-mono font-bold text-slate-800 dark:text-white outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 shadow-sm transition uppercase">
                                 <button type="button" id="clearAssetBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-rose-500 hover:text-rose-600 text-base" title="Clear Asset"><i class="fa-solid fa-circle-xmark"></i></button>
                             </div>
                             <div id="assetDropdown" class="hidden absolute top-[calc(100%+6px)] left-0 w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-2xl z-50 max-h-52 overflow-y-auto custom-scroll p-1.5"></div>
@@ -253,123 +256,123 @@
                     </div>
 
                     <div id="customAssetRow" class="hidden flex flex-wrap items-center gap-2.5 pt-2 border-t border-slate-200/70 dark:border-slate-800">
-                        <span class="px-2.5 py-0.5 rounded-md bg-amber-500/15 text-amber-800 dark:text-amber-300 text-[10px] font-mono font-bold shrink-0">CUSTOM / SHARED ASSET</span>
+                        <span class="px-2.5 py-0.5 rounded-md bg-amber-500/15 text-amber-800 dark:text-amber-300 text-[10.5px] font-mono font-bold shrink-0">CUSTOM / SHARED ASSET</span>
                         <input type="text" id="customAssetLocation" placeholder="Where is it located? (e.g. 2nd Floor Printer, Conference Room, New Laptop...)"
-                               class="flex-1 min-w-[200px] h-9 px-3 rounded-lg bg-white dark:bg-slate-800 border border-amber-200 dark:border-amber-500/40 text-xs sm:text-[13px] text-slate-800 dark:text-white outline-none focus:border-amber-500">
+                               class="flex-1 min-w-[200px] h-10 px-3.5 rounded-lg bg-white dark:bg-slate-800 border border-amber-200 dark:border-amber-500/40 text-sm text-slate-800 dark:text-white outline-none focus:border-amber-500">
                     </div>
                 </div>
 
                 <!-- ROW 2 LEFT: ISSUE DIAGNOSTICS -->
-                <div class="lg:col-span-7 p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 flex flex-col gap-3 shadow-sm">
-                    <div class="flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800 pb-2">
-                        <div class="flex items-center gap-2">
-                            <div class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xs"><i class="fa-solid fa-stethoscope"></i></div>
-                            <h3 class="font-heading font-black text-[15px] text-slate-800 dark:text-white">Select Issue Category</h3>
+                <div class="lg:col-span-7 p-4 sm:p-5 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 flex flex-col gap-3.5 shadow-sm">
+                    <div class="flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800 pb-2.5">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center text-sm"><i class="fa-solid fa-stethoscope"></i></div>
+                            <h3 class="font-heading font-black text-base text-slate-800 dark:text-white">Select Issue Category</h3>
                         </div>
-                        <span class="px-2.5 py-0.5 rounded-full bg-slate-200/75 dark:bg-slate-800 text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400">Required</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-slate-200/75 dark:bg-slate-800 text-[10.5px] font-mono font-bold text-slate-500 dark:text-slate-400">Required</span>
                     </div>
 
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
                         <label class="cursor-pointer group"><input type="radio" name="Issue Type" value="Hardware Issue" class="sr-only issue-radio">
-                            <div class="issue-card relative p-2.5 rounded-2xl bg-gradient-to-br from-emerald-50/65 via-white to-white dark:from-emerald-950/20 dark:via-slate-800/85 dark:to-slate-800/85 border border-slate-200/95 dark:border-slate-700/80 flex flex-col items-center justify-center gap-2 h-[86px] transition-all hover:border-emerald-400 hover:shadow-md hover:-translate-y-0.5" style="--cat-color:#10b981;--cat-bg:#ecfdf5;--cat-bg-dark:rgba(16,185,129,0.16);--cat-shadow:rgba(16,185,129,0.32);">
-                                <span class="cat-check opacity-0 scale-50 transition-all absolute top-2 right-2 w-[18px] h-[18px] rounded-full bg-emerald-500 text-white text-[9px] flex items-center justify-center shadow-sm"><i class="fa-solid fa-check"></i></span>
-                                <div class="cat-icon-wrap w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-green-600 text-white flex items-center justify-center text-base shadow-md shadow-emerald-500/25 transition-transform group-hover:scale-105"><i class="fa-solid fa-microchip"></i></div>
-                                <span class="text-[12.5px] font-bold text-slate-800 dark:text-slate-100 leading-none">Hardware</span>
+                            <div class="issue-card relative p-3 rounded-2xl bg-gradient-to-br from-emerald-50/65 via-white to-white dark:from-emerald-950/20 dark:via-slate-800/85 dark:to-slate-800/85 border border-slate-200/95 dark:border-slate-700/80 flex flex-col items-center justify-center gap-2.5 h-[106px] transition-all hover:border-emerald-400 hover:shadow-md hover:-translate-y-0.5" style="--cat-color:#10b981;--cat-bg:#ecfdf5;--cat-bg-dark:rgba(16,185,129,0.16);--cat-shadow:rgba(16,185,129,0.32);">
+                                <span class="cat-check opacity-0 scale-50 transition-all absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-emerald-500 text-white text-[10px] flex items-center justify-center shadow-sm"><i class="fa-solid fa-check"></i></span>
+                                <div class="cat-icon-wrap w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-400 to-green-600 text-white flex items-center justify-center text-lg shadow-md shadow-emerald-500/25 transition-transform group-hover:scale-105"><i class="fa-solid fa-microchip"></i></div>
+                                <span class="text-sm font-bold text-slate-800 dark:text-slate-100 leading-none">Hardware</span>
                             </div>
                         </label>
                         <label class="cursor-pointer group"><input type="radio" name="Issue Type" value="Software Issue" class="sr-only issue-radio">
-                            <div class="issue-card relative p-2.5 rounded-2xl bg-gradient-to-br from-purple-50/65 via-white to-white dark:from-purple-950/20 dark:via-slate-800/85 dark:to-slate-800/85 border border-slate-200/95 dark:border-slate-700/80 flex flex-col items-center justify-center gap-2 h-[86px] transition-all hover:border-purple-400 hover:shadow-md hover:-translate-y-0.5" style="--cat-color:#8b5cf6;--cat-bg:#f5f3ff;--cat-bg-dark:rgba(139,92,246,0.16);--cat-shadow:rgba(139,92,246,0.32);">
-                                <span class="cat-check opacity-0 scale-50 transition-all absolute top-2 right-2 w-[18px] h-[18px] rounded-full bg-purple-500 text-white text-[9px] flex items-center justify-center shadow-sm"><i class="fa-solid fa-check"></i></span>
-                                <div class="cat-icon-wrap w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center text-base shadow-md shadow-purple-500/25 transition-transform group-hover:scale-105"><i class="fa-brands fa-windows"></i></div>
-                                <span class="text-[12.5px] font-bold text-slate-800 dark:text-slate-100 leading-none">Software / OS</span>
+                            <div class="issue-card relative p-3 rounded-2xl bg-gradient-to-br from-purple-50/65 via-white to-white dark:from-purple-950/20 dark:via-slate-800/85 dark:to-slate-800/85 border border-slate-200/95 dark:border-slate-700/80 flex flex-col items-center justify-center gap-2.5 h-[106px] transition-all hover:border-purple-400 hover:shadow-md hover:-translate-y-0.5" style="--cat-color:#8b5cf6;--cat-bg:#f5f3ff;--cat-bg-dark:rgba(139,92,246,0.16);--cat-shadow:rgba(139,92,246,0.32);">
+                                <span class="cat-check opacity-0 scale-50 transition-all absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-purple-500 text-white text-[10px] flex items-center justify-center shadow-sm"><i class="fa-solid fa-check"></i></span>
+                                <div class="cat-icon-wrap w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center text-lg shadow-md shadow-purple-500/25 transition-transform group-hover:scale-105"><i class="fa-brands fa-windows"></i></div>
+                                <span class="text-sm font-bold text-slate-800 dark:text-slate-100 leading-none">Software / OS</span>
                             </div>
                         </label>
                         <label class="cursor-pointer group"><input type="radio" name="Issue Type" value="Internet / Network" class="sr-only issue-radio">
-                            <div class="issue-card relative p-2.5 rounded-2xl bg-gradient-to-br from-sky-50/65 via-white to-white dark:from-sky-950/20 dark:via-slate-800/85 dark:to-slate-800/85 border border-slate-200/95 dark:border-slate-700/80 flex flex-col items-center justify-center gap-2 h-[86px] transition-all hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5" style="--cat-color:#0ea5e9;--cat-bg:#f0f9ff;--cat-bg-dark:rgba(14,165,233,0.16);--cat-shadow:rgba(14,165,233,0.32);">
-                                <span class="cat-check opacity-0 scale-50 transition-all absolute top-2 right-2 w-[18px] h-[18px] rounded-full bg-sky-500 text-white text-[9px] flex items-center justify-center shadow-sm"><i class="fa-solid fa-check"></i></span>
-                                <div class="cat-icon-wrap w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 text-white flex items-center justify-center text-base shadow-md shadow-sky-500/25 transition-transform group-hover:scale-105"><i class="fa-solid fa-wifi"></i></div>
-                                <span class="text-[12.5px] font-bold text-slate-800 dark:text-slate-100 leading-none">Network / VPN</span>
+                            <div class="issue-card relative p-3 rounded-2xl bg-gradient-to-br from-sky-50/65 via-white to-white dark:from-sky-950/20 dark:via-slate-800/85 dark:to-slate-800/85 border border-slate-200/95 dark:border-slate-700/80 flex flex-col items-center justify-center gap-2.5 h-[106px] transition-all hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5" style="--cat-color:#0ea5e9;--cat-bg:#f0f9ff;--cat-bg-dark:rgba(14,165,233,0.16);--cat-shadow:rgba(14,165,233,0.32);">
+                                <span class="cat-check opacity-0 scale-50 transition-all absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-sky-500 text-white text-[10px] flex items-center justify-center shadow-sm"><i class="fa-solid fa-check"></i></span>
+                                <div class="cat-icon-wrap w-12 h-12 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 text-white flex items-center justify-center text-lg shadow-md shadow-sky-500/25 transition-transform group-hover:scale-105"><i class="fa-solid fa-wifi"></i></div>
+                                <span class="text-sm font-bold text-slate-800 dark:text-slate-100 leading-none">Network / VPN</span>
                             </div>
                         </label>
                         <label class="cursor-pointer group"><input type="radio" name="Issue Type" value="Email / Password" class="sr-only issue-radio">
-                            <div class="issue-card relative p-2.5 rounded-2xl bg-gradient-to-br from-orange-50/65 via-white to-white dark:from-orange-950/20 dark:via-slate-800/85 dark:to-slate-800/85 border border-slate-200/95 dark:border-slate-700/80 flex flex-col items-center justify-center gap-2 h-[86px] transition-all hover:border-orange-400 hover:shadow-md hover:-translate-y-0.5" style="--cat-color:#f97316;--cat-bg:#fff7ed;--cat-bg-dark:rgba(249,115,22,0.16);--cat-shadow:rgba(249,115,22,0.32);">
-                                <span class="cat-check opacity-0 scale-50 transition-all absolute top-2 right-2 w-[18px] h-[18px] rounded-full bg-orange-500 text-white text-[9px] flex items-center justify-center shadow-sm"><i class="fa-solid fa-check"></i></span>
-                                <div class="cat-icon-wrap w-10 h-10 rounded-xl bg-gradient-to-br from-orange-400 to-rose-500 text-white flex items-center justify-center text-base shadow-md shadow-orange-500/25 transition-transform group-hover:scale-105"><i class="fa-solid fa-key"></i></div>
-                                <span class="text-[12.5px] font-bold text-slate-800 dark:text-slate-100 leading-none">Access / Email</span>
+                            <div class="issue-card relative p-3 rounded-2xl bg-gradient-to-br from-orange-50/65 via-white to-white dark:from-orange-950/20 dark:via-slate-800/85 dark:to-slate-800/85 border border-slate-200/95 dark:border-slate-700/80 flex flex-col items-center justify-center gap-2.5 h-[106px] transition-all hover:border-orange-400 hover:shadow-md hover:-translate-y-0.5" style="--cat-color:#f97316;--cat-bg:#fff7ed;--cat-bg-dark:rgba(249,115,22,0.16);--cat-shadow:rgba(249,115,22,0.32);">
+                                <span class="cat-check opacity-0 scale-50 transition-all absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-orange-500 text-white text-[10px] flex items-center justify-center shadow-sm"><i class="fa-solid fa-check"></i></span>
+                                <div class="cat-icon-wrap w-12 h-12 rounded-xl bg-gradient-to-br from-orange-400 to-rose-500 text-white flex items-center justify-center text-lg shadow-md shadow-orange-500/25 transition-transform group-hover:scale-105"><i class="fa-solid fa-key"></i></div>
+                                <span class="text-sm font-bold text-slate-800 dark:text-slate-100 leading-none">Access / Email</span>
                             </div>
                         </label>
                         <label class="cursor-pointer group"><input type="radio" name="Issue Type" value="Printer Issue" class="sr-only issue-radio">
-                            <div class="issue-card relative p-2.5 rounded-2xl bg-gradient-to-br from-fuchsia-50/65 via-white to-white dark:from-fuchsia-950/20 dark:via-slate-800/85 dark:to-slate-800/85 border border-slate-200/95 dark:border-slate-700/80 flex flex-col items-center justify-center gap-2 h-[86px] transition-all hover:border-fuchsia-400 hover:shadow-md hover:-translate-y-0.5" style="--cat-color:#d946ef;--cat-bg:#fdf4ff;--cat-bg-dark:rgba(217,70,239,0.16);--cat-shadow:rgba(217,70,239,0.32);">
-                                <span class="cat-check opacity-0 scale-50 transition-all absolute top-2 right-2 w-[18px] h-[18px] rounded-full bg-fuchsia-500 text-white text-[9px] flex items-center justify-center shadow-sm"><i class="fa-solid fa-check"></i></span>
-                                <div class="cat-icon-wrap w-10 h-10 rounded-xl bg-gradient-to-br from-fuchsia-400 to-pink-600 text-white flex items-center justify-center text-base shadow-md shadow-fuchsia-500/25 transition-transform group-hover:scale-105"><i class="fa-solid fa-print"></i></div>
-                                <span class="text-[12.5px] font-bold text-slate-800 dark:text-slate-100 leading-none">Printer</span>
+                            <div class="issue-card relative p-3 rounded-2xl bg-gradient-to-br from-fuchsia-50/65 via-white to-white dark:from-fuchsia-950/20 dark:via-slate-800/85 dark:to-slate-800/85 border border-slate-200/95 dark:border-slate-700/80 flex flex-col items-center justify-center gap-2.5 h-[106px] transition-all hover:border-fuchsia-400 hover:shadow-md hover:-translate-y-0.5" style="--cat-color:#d946ef;--cat-bg:#fdf4ff;--cat-bg-dark:rgba(217,70,239,0.16);--cat-shadow:rgba(217,70,239,0.32);">
+                                <span class="cat-check opacity-0 scale-50 transition-all absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-fuchsia-500 text-white text-[10px] flex items-center justify-center shadow-sm"><i class="fa-solid fa-check"></i></span>
+                                <div class="cat-icon-wrap w-12 h-12 rounded-xl bg-gradient-to-br from-fuchsia-400 to-pink-600 text-white flex items-center justify-center text-lg shadow-md shadow-fuchsia-500/25 transition-transform group-hover:scale-105"><i class="fa-solid fa-print"></i></div>
+                                <span class="text-sm font-bold text-slate-800 dark:text-slate-100 leading-none">Printer</span>
                             </div>
                         </label>
                         <label class="cursor-pointer group"><input type="radio" name="Issue Type" value="Other" class="sr-only issue-radio">
-                            <div class="issue-card relative p-2.5 rounded-2xl bg-gradient-to-br from-slate-100/75 via-white to-white dark:from-slate-800/60 dark:via-slate-800/85 dark:to-slate-800/85 border border-slate-200/95 dark:border-slate-700/80 flex flex-col items-center justify-center gap-2 h-[86px] transition-all hover:border-slate-400 hover:shadow-md hover:-translate-y-0.5" style="--cat-color:#64748b;--cat-bg:#f8fafc;--cat-bg-dark:rgba(100,116,139,0.2);--cat-shadow:rgba(100,116,139,0.3);">
-                                <span class="cat-check opacity-0 scale-50 transition-all absolute top-2 right-2 w-[18px] h-[18px] rounded-full bg-slate-500 text-white text-[9px] flex items-center justify-center shadow-sm"><i class="fa-solid fa-check"></i></span>
-                                <div class="cat-icon-wrap w-10 h-10 rounded-xl bg-gradient-to-br from-slate-500 to-slate-700 text-white flex items-center justify-center text-base shadow-md shadow-slate-500/25 transition-transform group-hover:scale-105"><i class="fa-solid fa-screwdriver-wrench"></i></div>
-                                <span class="text-[12.5px] font-bold text-slate-800 dark:text-slate-100 leading-none">Other</span>
+                            <div class="issue-card relative p-3 rounded-2xl bg-gradient-to-br from-slate-100/75 via-white to-white dark:from-slate-800/60 dark:via-slate-800/85 dark:to-slate-800/85 border border-slate-200/95 dark:border-slate-700/80 flex flex-col items-center justify-center gap-2.5 h-[106px] transition-all hover:border-slate-400 hover:shadow-md hover:-translate-y-0.5" style="--cat-color:#64748b;--cat-bg:#f8fafc;--cat-bg-dark:rgba(100,116,139,0.2);--cat-shadow:rgba(100,116,139,0.3);">
+                                <span class="cat-check opacity-0 scale-50 transition-all absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-slate-500 text-white text-[10px] flex items-center justify-center shadow-sm"><i class="fa-solid fa-check"></i></span>
+                                <div class="cat-icon-wrap w-12 h-12 rounded-xl bg-gradient-to-br from-slate-500 to-slate-700 text-white flex items-center justify-center text-lg shadow-md shadow-slate-500/25 transition-transform group-hover:scale-105"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                                <span class="text-sm font-bold text-slate-800 dark:text-slate-100 leading-none">Other</span>
                             </div>
                         </label>
                     </div>
 
-                    <div id="categoryEmptyHint" class="flex-1 min-h-[118px] p-4 rounded-2xl bg-white/75 dark:bg-slate-800/35 border border-dashed border-slate-300/90 dark:border-slate-700/80 flex flex-col items-center justify-center text-center gap-2.5">
-                        <div class="flex items-center gap-2 text-slate-600 dark:text-slate-300">
-                            <i class="fa-solid fa-wand-magic-sparkles text-amber-500 text-sm"></i>
-                            <span class="font-heading font-bold text-[13px]">Select an issue category above</span>
+                    <div id="categoryEmptyHint" class="flex-1 min-h-[120px] p-4 rounded-2xl bg-white/75 dark:bg-slate-800/35 border border-dashed border-slate-300/90 dark:border-slate-700/80 flex flex-col items-center justify-center text-center gap-2.5">
+                        <div class="flex items-center gap-2 text-slate-700 dark:text-slate-200">
+                            <i class="fa-solid fa-wand-magic-sparkles text-amber-500 text-base"></i>
+                            <span class="font-heading font-bold text-sm">Select an issue category above</span>
                         </div>
-                        <p class="text-[11.5px] text-slate-500 dark:text-slate-400 max-w-md leading-snug">
+                        <p class="text-xs text-slate-500 dark:text-slate-400 max-w-md leading-relaxed">
                             Specific problem options &amp; instant self-check tips will appear here to help resolve common issues faster.
                         </p>
                         <div class="flex flex-wrap items-center justify-center gap-2 pt-0.5">
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-[10.5px] font-semibold text-slate-600 dark:text-slate-300"><i class="fa-solid fa-lock text-amber-500 text-[10px]"></i> Win + L Lock Desk</span>
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-[10.5px] font-semibold text-slate-600 dark:text-slate-300"><i class="fa-solid fa-server text-indigo-500 text-[10px]"></i> Save on P: Drive</span>
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-[10.5px] font-semibold text-slate-600 dark:text-slate-300"><i class="fa-solid fa-plug-circle-xmark text-rose-500 text-[10px]"></i> Malware? Unplug LAN</span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-[11.5px] font-semibold text-slate-600 dark:text-slate-300"><i class="fa-solid fa-lock text-amber-500 text-[11px]"></i> Win + L Lock Desk</span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-[11.5px] font-semibold text-slate-600 dark:text-slate-300"><i class="fa-solid fa-server text-indigo-500 text-[11px]"></i> Save on P: Drive</span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-[11.5px] font-semibold text-slate-600 dark:text-slate-300"><i class="fa-solid fa-plug-circle-xmark text-rose-500 text-[11px]"></i> Malware? Unplug LAN</span>
                         </div>
                     </div>
 
                     <div id="subIssueContainer" class="hidden pt-0.5">
-                        <label id="subIssueLabel" class="block text-[10.5px] font-mono font-black uppercase tracking-wider mb-1.5">Specific Problem (Optional)</label>
-                        <div id="subIssueOptions" class="grid grid-cols-2 gap-2"></div>
+                        <label id="subIssueLabel" class="block text-[11px] font-mono font-black uppercase tracking-wider mb-1.5">Specific Problem (Optional)</label>
+                        <div id="subIssueOptions" class="grid grid-cols-2 gap-2.5"></div>
                     </div>
 
-                    <div id="selfFixBox" class="hidden p-3 rounded-xl bg-gradient-to-r from-amber-50 to-orange-50/45 dark:from-amber-950/35 dark:to-slate-900 border border-amber-300/85 dark:border-amber-500/35 flex items-start justify-between gap-2.5 text-xs shadow-sm">
+                    <div id="selfFixBox" class="hidden p-3.5 rounded-xl bg-gradient-to-r from-amber-50 to-orange-50/45 dark:from-amber-950/35 dark:to-slate-900 border border-amber-300/85 dark:border-amber-500/35 flex items-start justify-between gap-2.5 text-xs shadow-sm">
                         <div class="flex items-start gap-2.5 min-w-0">
-                            <div id="selfFixIconWrap" class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 mt-0.5 text-xs"><i class="fa-solid fa-bolt"></i></div>
+                            <div id="selfFixIconWrap" class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 mt-0.5 text-sm"><i class="fa-solid fa-bolt"></i></div>
                             <div class="leading-snug min-w-0">
-                                <span id="selfFixTitle" class="font-bold text-amber-900 dark:text-amber-300 text-xs block">Quick Self-Check Before Raising:</span>
-                                <span id="selfFixText" class="text-[11.5px] text-amber-800/90 dark:text-amber-200/85"></span>
+                                <span id="selfFixTitle" class="font-bold text-amber-900 dark:text-amber-300 text-[13px] block">Quick Self-Check Before Raising:</span>
+                                <span id="selfFixText" class="text-xs text-amber-800/90 dark:text-amber-200/85"></span>
                             </div>
                         </div>
-                        <button type="button" onclick="switchMode('roster')" class="text-[10.5px] font-bold text-amber-700 dark:text-amber-400 hover:underline shrink-0 mt-0.5">IT Guides →</button>
+                        <button type="button" onclick="switchMode('roster')" class="text-[11px] font-bold text-amber-700 dark:text-amber-400 hover:underline shrink-0 mt-0.5">IT Guides →</button>
                     </div>
                 </div>
 
                 <!-- ROW 2 RIGHT: TICKET DETAILS & PRIORITY -->
-                <div class="lg:col-span-5 p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 flex flex-col justify-between gap-3 shadow-sm">
-                    <div class="flex flex-col gap-3">
-                        <div class="flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800 pb-2">
-                            <div class="flex items-center gap-2">
-                                <div class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xs"><i class="fa-solid fa-file-pen"></i></div>
-                                <h3 class="font-heading font-black text-[15px] text-slate-800 dark:text-white">Ticket Details</h3>
+                <div class="lg:col-span-5 p-4 sm:p-5 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 flex flex-col justify-between gap-3.5 shadow-sm">
+                    <div class="flex-1 flex flex-col gap-3.5">
+                        <div class="flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800 pb-2.5">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center text-sm"><i class="fa-solid fa-file-pen"></i></div>
+                                <h3 class="font-heading font-black text-base text-slate-800 dark:text-white">Ticket Details</h3>
                             </div>
-                            <span id="charStatusBadge" class="px-2.5 py-0.5 rounded-full bg-slate-200/75 dark:bg-slate-800 text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400">0 / 10 min</span>
+                            <span id="charStatusBadge" class="px-2.5 py-0.5 rounded-full bg-slate-200/75 dark:bg-slate-800 text-[10.5px] font-mono font-bold text-slate-500 dark:text-slate-400">0 / 10 min</span>
                         </div>
 
-                        <div>
-                            <label for="description" class="block text-[10.5px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Problem Description <span class="text-rose-500">*</span></label>
-                            <textarea id="description" name="Description" required maxlength="1000" rows="3" placeholder="Explain what happened, error code, or when it started..."
-                                      class="w-full p-3 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-sm text-slate-800 dark:text-white outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 resize-none leading-relaxed shadow-sm transition custom-scroll"></textarea>
+                        <div class="flex-1 flex flex-col">
+                            <label for="description" class="block text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Problem Description <span class="text-rose-500">*</span></label>
+                            <textarea id="description" name="Description" required maxlength="1000" placeholder="Explain what happened, error code, or when it started..."
+                                      class="w-full flex-1 min-h-[110px] p-3.5 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-[14.5px] text-slate-800 dark:text-white outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 resize-none leading-relaxed shadow-sm transition custom-scroll"></textarea>
                             <div id="snippetChips" class="flex flex-wrap gap-1.5 mt-2"></div>
                         </div>
 
                         <div>
-                            <label class="block text-[10.5px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Priority Level <span class="text-rose-500">*</span></label>
-                            <div class="grid grid-cols-3 gap-2">
-                                <label class="cursor-pointer"><input type="radio" name="Urgency" value="Low - Normal" class="sr-only prio-radio"><div class="prio-card py-2.5 px-2 rounded-2xl bg-white dark:bg-slate-800/85 border border-slate-200 dark:border-slate-700 text-center transition-all hover:border-emerald-400 hover:shadow-md"><i class="fa-solid fa-leaf text-base text-emerald-500 block mb-0.5"></i><span class="text-[12.5px] font-bold block leading-tight">Low</span><span class="text-[10px] opacity-80 font-mono block">24–48h</span></div></label>
-                                <label class="cursor-pointer"><input type="radio" name="Urgency" value="Medium - Important" class="sr-only prio-radio"><div class="prio-card py-2.5 px-2 rounded-2xl bg-white dark:bg-slate-800/85 border border-slate-200 dark:border-slate-700 text-center transition-all hover:border-amber-400 hover:shadow-md"><i class="fa-solid fa-bolt text-base text-amber-500 block mb-0.5"></i><span class="text-[12.5px] font-bold block leading-tight">Medium</span><span class="text-[10px] opacity-80 font-mono block">Same Day</span></div></label>
-                                <label class="cursor-pointer"><input type="radio" name="Urgency" value="High - Critical" class="sr-only prio-radio"><div class="prio-card py-2.5 px-2 rounded-2xl bg-white dark:bg-slate-800/85 border border-slate-200 dark:border-slate-700 text-center transition-all hover:border-rose-400 hover:shadow-md"><i class="fa-solid fa-fire text-base text-rose-500 block mb-0.5"></i><span class="text-[12.5px] font-bold block leading-tight">Critical</span><span class="text-[10px] opacity-80 font-mono block">&lt; 15m</span></div></label>
+                            <label class="block text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Priority Level <span class="text-rose-500">*</span></label>
+                            <div class="grid grid-cols-3 gap-2.5">
+                                <label class="cursor-pointer"><input type="radio" name="Urgency" value="Low - Normal" class="sr-only prio-radio"><div class="prio-card py-3 px-2 rounded-2xl bg-white dark:bg-slate-800/85 border border-slate-200 dark:border-slate-700 text-center transition-all hover:border-emerald-400 hover:shadow-md"><i class="fa-solid fa-leaf text-lg text-emerald-500 block mb-1"></i><span class="text-sm font-bold block leading-tight">Low</span><span class="text-[11px] opacity-80 font-mono block mt-0.5">24–48h</span></div></label>
+                                <label class="cursor-pointer"><input type="radio" name="Urgency" value="Medium - Important" class="sr-only prio-radio"><div class="prio-card py-3 px-2 rounded-2xl bg-white dark:bg-slate-800/85 border border-slate-200 dark:border-slate-700 text-center transition-all hover:border-amber-400 hover:shadow-md"><i class="fa-solid fa-bolt text-lg text-amber-500 block mb-1"></i><span class="text-sm font-bold block leading-tight">Medium</span><span class="text-[11px] opacity-80 font-mono block mt-0.5">Same Day</span></div></label>
+                                <label class="cursor-pointer"><input type="radio" name="Urgency" value="High - Critical" class="sr-only prio-radio"><div class="prio-card py-3 px-2 rounded-2xl bg-white dark:bg-slate-800/85 border border-slate-200 dark:border-slate-700 text-center transition-all hover:border-rose-400 hover:shadow-md"><i class="fa-solid fa-fire text-lg text-rose-500 block mb-1"></i><span class="text-sm font-bold block leading-tight">Critical</span><span class="text-[11px] opacity-80 font-mono block mt-0.5">&lt; 15m</span></div></label>
                             </div>
                             <div id="slaBanner" class="hidden mt-2.5 p-2.5 rounded-xl border text-xs flex flex-col gap-2 shadow-sm">
                                 <div class="flex items-start gap-2">
@@ -384,176 +387,130 @@
                         </div>
                     </div>
 
-                    <div class="pt-0.5">
-                        <button type="submit" id="submitBtn" class="btn-accent w-full py-3 px-6 rounded-2xl text-white font-heading font-extrabold text-[15px] tracking-wide flex items-center justify-center gap-2.5 transition-all active:scale-95 disabled:opacity-55">
+                    <div class="pt-1">
+                        <button type="submit" id="submitBtn" class="btn-accent w-full py-3.5 px-6 rounded-2xl text-white font-heading font-extrabold text-base tracking-wide flex items-center justify-center gap-2.5 transition-all active:scale-95 disabled:opacity-55">
                             <span>Dispatch IT Ticket</span> <i class="fa-solid fa-paper-plane text-sm"></i>
                         </button>
                     </div>
                 </div>
             </form>
 
-            <!-- VIEW 2: TRACK MY TICKET -->
-            <div id="trackView" class="hidden max-w-3xl mx-auto flex flex-col gap-4 py-1">
-                <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 flex flex-col gap-3">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <h3 class="font-heading font-black text-sm sm:text-base text-slate-800 dark:text-white flex items-center gap-2">
-                                <i class="fa-solid fa-satellite-dish text-amber-500"></i> Live Ticket Status Lookup
-                            </h3>
-                            <p class="text-[11.5px] text-slate-500 dark:text-slate-400 mt-0.5">Search by Ticket ID, Name, Asset ID, or PF Code (sorted newest first).</p>
-                        </div>
-                        <button type="button" onclick="refreshTrackCache()" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 hover:border-amber-400 transition flex items-center gap-1.5">
-                            <i id="trackRefreshIcon" class="fa-solid fa-rotate-right text-[10px]"></i> Refresh Queue
-                        </button>
-                    </div>
-
-                    <div class="flex gap-2">
-                        <input type="text" id="trackQuery" onkeydown="if(event.key==='Enter'){event.preventDefault();runTicketTrack();}" placeholder="e.g. NOD-PRD-012, Vikas Rawat, or P-261221-..."
-                               class="flex-1 h-10 px-3.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-800 dark:text-white outline-none focus:border-amber-500">
-                        <button type="button" id="trackBtn" onclick="runTicketTrack()"
-                                class="px-5 h-10 rounded-xl bg-amber-600 hover:bg-orange-600 text-white text-xs font-bold shadow-md transition active:scale-95 flex items-center gap-1.5 shrink-0">
-                            <i class="fa-solid fa-magnifying-glass text-[11px]"></i> Check
-                        </button>
-                    </div>
-
-                    <div id="trackStatsRow" class="hidden flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/70 dark:border-slate-800">
-                        <div class="flex items-center gap-2 text-[11px] font-mono font-bold">
-                            <span class="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-500/30">Open: <strong id="tc-open">0</strong></span>
-                            <span class="px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30">Progress: <strong id="tc-prog">0</strong></span>
-                            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30">Resolved: <strong id="tc-res">0</strong></span>
-                        </div>
-                        <div class="flex items-center gap-1 bg-slate-200/70 dark:bg-slate-800 p-1 rounded-xl text-[11px] font-bold">
-                            <button type="button" id="tf-all" onclick="setTrackFilter('all')" class="tf-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 text-slate-800 dark:text-white shadow-sm">All</button>
-                            <button type="button" id="tf-open" onclick="setTrackFilter('open')" class="tf-btn px-2.5 py-1 rounded-lg text-slate-500">Open</button>
-                            <button type="button" id="tf-progress" onclick="setTrackFilter('progress')" class="tf-btn px-2.5 py-1 rounded-lg text-slate-500">In Progress</button>
-                            <button type="button" id="tf-resolved" onclick="setTrackFilter('resolved')" class="tf-btn px-2.5 py-1 rounded-lg text-slate-500">Resolved</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="trackResults" class="flex flex-col gap-2.5">
-                    <div class="py-10 text-center text-slate-400 text-xs border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">
-                        Enter a Name, Asset ID, PF Code, or Ticket ID above to check live status.
-                    </div>
-                </div>
-            </div>
-
             <!-- VIEW 3: ROSTER, INFRA HEALTH, BULLETINS & SELF-FIX -->
-            <div id="rosterView" class="hidden grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-                <div class="lg:col-span-7 flex flex-col justify-between gap-3">
-                    <div class="p-3.5 rounded-2xl bg-gradient-to-r from-blue-50/90 via-white to-indigo-50/60 dark:from-blue-950/35 dark:via-slate-800/70 dark:to-slate-900 border border-blue-200/90 dark:border-blue-500/35 shadow-sm flex flex-col gap-2">
+            <div id="rosterView" class="hidden grid-cols-1 lg:grid-cols-12 gap-4 items-stretch lg:h-full">
+                <div class="lg:col-span-7 flex flex-col gap-3.5 min-h-0">
+                    <div class="p-4 rounded-2xl bg-gradient-to-r from-blue-50/90 via-white to-indigo-50/60 dark:from-blue-950/35 dark:via-slate-800/70 dark:to-slate-900 border border-blue-200/90 dark:border-blue-500/35 shadow-sm flex flex-col gap-2.5 shrink-0">
                         <div class="flex items-center justify-between gap-3">
-                            <div class="flex items-center gap-3 min-w-0">
-                                <div class="w-11 h-11 rounded-2xl border-2 border-blue-500 shadow-md overflow-hidden bg-slate-200 dark:bg-slate-800 shrink-0">
+                            <div class="flex items-center gap-3.5 min-w-0">
+                                <div class="w-13 h-13 rounded-2xl border-2 border-blue-500 shadow-md overflow-hidden bg-slate-200 dark:bg-slate-800 shrink-0" style="width:52px;height:52px;">
                                     <img src="assets/images/vikas-rawat.jpg" alt="Vikas Rawat" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23dbeafe%22/><text x=%2250%%22 y=%2255%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2246%22>👨‍💻</text></svg>';">
                                 </div>
                                 <div class="min-w-0">
-                                    <div class="flex items-center gap-2"><h4 class="font-heading font-black text-sm sm:text-[15px] text-slate-900 dark:text-white leading-tight truncate">Vikas Rawat</h4><span class="px-2 py-0.5 rounded-md text-[9px] font-mono font-black bg-blue-600 text-white uppercase">IT HEAD</span></div>
-                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">Head of IT • Noida HQ • 9:30 AM – 5:30 PM (Mon–Fri)</p>
+                                    <div class="flex items-center gap-2"><h4 class="font-heading font-black text-base sm:text-lg text-slate-900 dark:text-white leading-tight truncate">Vikas Rawat</h4><span class="px-2.5 py-0.5 rounded-md text-[10px] font-mono font-black bg-blue-600 text-white uppercase">IT HEAD</span></div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">Head of IT • Noida HQ • 9:30 AM – 5:30 PM (Mon–Fri)</p>
                                 </div>
                             </div>
-                            <span class="roster-badge px-2.5 py-1 rounded-full text-[9.5px] font-mono font-black uppercase shrink-0" data-roster-id="vikas">Checking...</span>
+                            <span class="roster-badge px-3 py-1 rounded-full text-[10px] font-mono font-black uppercase shrink-0" data-roster-id="vikas">Checking...</span>
                         </div>
                         <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-blue-200/50 dark:border-white/10">
-                            <div class="flex items-center gap-1.5">
-                                <button type="button" onclick="copyText('+91 9911958778', 'Vikas Rawat Phone')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 hover:bg-blue-600 hover:text-white border border-slate-200 dark:border-slate-700 text-[10.5px] font-mono font-bold text-slate-700 dark:text-slate-300 transition flex items-center gap-1.5"><i class="fa-solid fa-phone text-[9px] text-emerald-500"></i> +91 9911958778</button>
-                                <button type="button" onclick="copyText('vik24x7@gmail.com', 'Vikas Rawat Email')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 hover:bg-blue-600 hover:text-white border border-slate-200 dark:border-slate-700 text-[10.5px] font-mono font-bold text-slate-700 dark:text-slate-300 transition flex items-center gap-1.5" title="vik24x7@gmail.com"><i class="fa-solid fa-envelope text-[9px] text-sky-500"></i> Email</button>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="copyText('+91 9911958778', 'Vikas Rawat Phone')" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 hover:bg-blue-600 hover:text-white border border-slate-200 dark:border-slate-700 text-xs font-mono font-bold text-slate-700 dark:text-slate-300 transition flex items-center gap-1.5"><i class="fa-solid fa-phone text-[10px] text-emerald-500"></i> +91 9911958778</button>
+                                <button type="button" onclick="copyText('vik24x7@gmail.com', 'Vikas Rawat Email')" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 hover:bg-blue-600 hover:text-white border border-slate-200 dark:border-slate-700 text-xs font-mono font-bold text-slate-700 dark:text-slate-300 transition flex items-center gap-1.5" title="vik24x7@gmail.com"><i class="fa-solid fa-envelope text-[10px] text-sky-500"></i> Email</button>
                             </div>
-                            <span class="roster-meta text-[10.5px] font-mono text-slate-500 dark:text-slate-400" data-rmeta-id="vikas"></span>
+                            <span class="roster-meta text-xs font-mono text-slate-500 dark:text-slate-400" data-rmeta-id="vikas"></span>
                         </div>
                         <div class="roster-bar-wrap hidden w-full h-1.5 rounded-full bg-blue-200/60 dark:bg-slate-800 overflow-hidden" data-rbarwrap-id="vikas"><div class="h-full rounded-full bg-gradient-to-r from-blue-500 to-emerald-400 transition-all duration-700" data-rbar-id="vikas" style="width:0%"></div></div>
                     </div>
 
-                    <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 flex flex-col gap-2.5">
-                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs pb-1.5 border-b border-slate-200/75 dark:border-slate-800">
-                            <span class="font-heading font-black text-slate-700 dark:text-slate-200 flex items-center gap-1.5"><i class="fa-solid fa-building-columns text-blue-500"></i> Noida HQ Floor Support <span id="rosterActiveCount" class="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-500/30 font-mono text-[9px] font-black">-- / 3</span></span>
-                            <span id="rosterIstClock" class="text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 tabular-nums">08:00 AM – 09:30 PM IST</span>
+                    <div class="p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 flex flex-col gap-3 shrink-0">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-[13px] pb-2 border-b border-slate-200/75 dark:border-slate-800">
+                            <span class="font-heading font-black text-slate-700 dark:text-slate-200 flex items-center gap-2"><i class="fa-solid fa-building-columns text-blue-500"></i> Noida HQ Floor Support <span id="rosterActiveCount" class="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-500/30 font-mono text-[10px] font-black">-- / 3</span></span>
+                            <span id="rosterIstClock" class="text-[11px] font-mono font-bold text-slate-500 dark:text-slate-400 tabular-nums">08:00 AM – 09:30 PM IST</span>
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            <div class="p-3 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/70 flex flex-col gap-2 shadow-sm">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="p-3.5 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/70 flex flex-col gap-2.5 shadow-sm">
                                 <div class="flex items-center justify-between gap-2">
                                     <div class="flex items-center gap-2.5 min-w-0">
-                                        <div class="w-9 h-9 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0 bg-slate-100"><img src="assets/images/anil-singh.jpg" alt="Anil Singh" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23e0f2fe%22/><text x=%2250%%22 y=%2255%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2246%22>👨‍💻</text></svg>';"></div>
-                                        <div class="min-w-0"><h5 class="font-bold text-[13px] text-slate-800 dark:text-white truncate">Anil Singh</h5><span class="text-[10px] text-slate-400 block truncate">Network • 8:00–3:45 (M–F)</span></div>
+                                        <div class="w-11 h-11 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0 bg-slate-100"><img src="assets/images/anil-singh.jpg" alt="Anil Singh" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23e0f2fe%22/><text x=%2250%%22 y=%2255%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2246%22>👨‍💻</text></svg>';"></div>
+                                        <div class="min-w-0"><h5 class="font-bold text-sm text-slate-800 dark:text-white truncate">Anil Singh</h5><span class="text-[11px] text-slate-400 block truncate">Network • 8:00–3:45 (M–F)</span></div>
                                     </div>
-                                    <span class="roster-badge px-2 py-0.5 rounded-full text-[8.5px] font-mono font-black uppercase shrink-0" data-roster-id="anil">...</span>
+                                    <span class="roster-badge px-2 py-0.5 rounded-full text-[9px] font-mono font-black uppercase shrink-0" data-roster-id="anil">...</span>
                                 </div>
-                                <div class="flex items-center justify-between gap-1.5 pt-1.5 border-t border-slate-100 dark:border-slate-700/60">
-                                    <div class="flex items-center gap-1">
-                                        <button type="button" onclick="copyText('+91 9871118774', 'Anil Singh Phone')" class="px-2 py-0.5 rounded-md bg-slate-50 dark:bg-slate-900 hover:bg-blue-600 hover:text-white border border-slate-200 dark:border-slate-700 text-[10px] font-mono font-semibold text-slate-600 dark:text-slate-300 transition"><i class="fa-solid fa-phone text-[8.5px] text-emerald-500 mr-1"></i>9871118774</button>
-                                        <button type="button" onclick="copyText('kaintura.singh22@gmail.com', 'Anil Singh Email')" class="px-1.5 py-0.5 rounded-md bg-slate-50 dark:bg-slate-900 hover:bg-blue-600 hover:text-white border border-slate-200 dark:border-slate-700 text-[10px] text-sky-500 transition" title="kaintura.singh22@gmail.com"><i class="fa-solid fa-envelope text-[9.5px]"></i></button>
+                                <div class="flex items-center justify-between gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-700/60">
+                                    <div class="flex items-center gap-1.5">
+                                        <button type="button" onclick="copyText('+91 9871118774', 'Anil Singh Phone')" class="px-2.5 py-1 rounded-md bg-slate-50 dark:bg-slate-900 hover:bg-blue-600 hover:text-white border border-slate-200 dark:border-slate-700 text-[11px] font-mono font-semibold text-slate-600 dark:text-slate-300 transition"><i class="fa-solid fa-phone text-[9px] text-emerald-500 mr-1"></i>9871118774</button>
+                                        <button type="button" onclick="copyText('kaintura.singh22@gmail.com', 'Anil Singh Email')" class="px-2 py-1 rounded-md bg-slate-50 dark:bg-slate-900 hover:bg-blue-600 hover:text-white border border-slate-200 dark:border-slate-700 text-[11px] text-sky-500 transition" title="kaintura.singh22@gmail.com"><i class="fa-solid fa-envelope text-[10px]"></i></button>
                                     </div>
-                                    <span class="roster-meta text-[9.5px] font-mono text-slate-400 truncate" data-rmeta-id="anil"></span>
+                                    <span class="roster-meta text-[10.5px] font-mono text-slate-400 truncate" data-rmeta-id="anil"></span>
                                 </div>
-                                <div class="roster-bar-wrap hidden w-full h-1 rounded-full bg-slate-100 dark:bg-slate-900 overflow-hidden" data-rbarwrap-id="anil"><div class="h-full rounded-full bg-emerald-500 transition-all duration-700" data-rbar-id="anil" style="width:0%"></div></div>
+                                <div class="roster-bar-wrap hidden w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-900 overflow-hidden" data-rbarwrap-id="anil"><div class="h-full rounded-full bg-emerald-500 transition-all duration-700" data-rbar-id="anil" style="width:0%"></div></div>
                             </div>
 
-                            <div class="p-3 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/70 flex flex-col gap-2 shadow-sm">
+                            <div class="p-3.5 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/70 flex flex-col gap-2.5 shadow-sm">
                                 <div class="flex items-center justify-between gap-2">
                                     <div class="flex items-center gap-2.5 min-w-0">
-                                        <div class="w-9 h-9 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0 bg-slate-100"><img src="assets/images/ashok-singh.jpg" alt="Ashok Singh" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23ede9fe%22/><text x=%2250%%22 y=%2255%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2246%22>👨‍💻</text></svg>';"></div>
-                                        <div class="min-w-0"><h5 class="font-bold text-[13px] text-slate-800 dark:text-white truncate">Ashok Singh</h5><span class="text-[10px] text-slate-400 block truncate">Hardware • 2:30–9:30 (M–S)</span></div>
+                                        <div class="w-11 h-11 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0 bg-slate-100"><img src="assets/images/ashok-singh.jpg" alt="Ashok Singh" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23ede9fe%22/><text x=%2250%%22 y=%2255%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2246%22>👨‍💻</text></svg>';"></div>
+                                        <div class="min-w-0"><h5 class="font-bold text-sm text-slate-800 dark:text-white truncate">Ashok Singh</h5><span class="text-[11px] text-slate-400 block truncate" title="Mon–Fri: 2:15 PM – 9:30 PM | Sat: 8:30 AM – 4:30 PM">M–F 2:15–9:30 • Sat 8:30–4:30</span></div>
                                     </div>
-                                    <span class="roster-badge px-2 py-0.5 rounded-full text-[8.5px] font-mono font-black uppercase shrink-0" data-roster-id="ashok">...</span>
+                                    <span class="roster-badge px-2 py-0.5 rounded-full text-[9px] font-mono font-black uppercase shrink-0" data-roster-id="ashok">...</span>
                                 </div>
-                                <div class="flex items-center justify-between gap-1.5 pt-1.5 border-t border-slate-100 dark:border-slate-700/60">
-                                    <div class="flex items-center gap-1">
-                                        <button type="button" onclick="copyText('+91 7210903753', 'Ashok Singh Phone')" class="px-2 py-0.5 rounded-md bg-slate-50 dark:bg-slate-900 hover:bg-blue-600 hover:text-white border border-slate-200 dark:border-slate-700 text-[10px] font-mono font-semibold text-slate-600 dark:text-slate-300 transition"><i class="fa-solid fa-phone text-[8.5px] text-emerald-500 mr-1"></i>7210903753</button>
-                                        <button type="button" onclick="copyText('as1704510@gmail.com', 'Ashok Singh Email')" class="px-1.5 py-0.5 rounded-md bg-slate-50 dark:bg-slate-900 hover:bg-blue-600 hover:text-white border border-slate-200 dark:border-slate-700 text-[10px] text-sky-500 transition" title="as1704510@gmail.com"><i class="fa-solid fa-envelope text-[9.5px]"></i></button>
+                                <div class="flex items-center justify-between gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-700/60">
+                                    <div class="flex items-center gap-1.5">
+                                        <button type="button" onclick="copyText('+91 7210903753', 'Ashok Singh Phone')" class="px-2.5 py-1 rounded-md bg-slate-50 dark:bg-slate-900 hover:bg-blue-600 hover:text-white border border-slate-200 dark:border-slate-700 text-[11px] font-mono font-semibold text-slate-600 dark:text-slate-300 transition"><i class="fa-solid fa-phone text-[9px] text-emerald-500 mr-1"></i>7210903753</button>
+                                        <button type="button" onclick="copyText('as1704510@gmail.com', 'Ashok Singh Email')" class="px-2 py-1 rounded-md bg-slate-50 dark:bg-slate-900 hover:bg-blue-600 hover:text-white border border-slate-200 dark:border-slate-700 text-[11px] text-sky-500 transition" title="as1704510@gmail.com"><i class="fa-solid fa-envelope text-[10px]"></i></button>
                                     </div>
-                                    <span class="roster-meta text-[9.5px] font-mono text-slate-400 truncate" data-rmeta-id="ashok"></span>
+                                    <span class="roster-meta text-[10.5px] font-mono text-slate-400 truncate" data-rmeta-id="ashok"></span>
                                 </div>
-                                <div class="roster-bar-wrap hidden w-full h-1 rounded-full bg-slate-100 dark:bg-slate-900 overflow-hidden" data-rbarwrap-id="ashok"><div class="h-full rounded-full bg-emerald-500 transition-all duration-700" data-rbar-id="ashok" style="width:0%"></div></div>
+                                <div class="roster-bar-wrap hidden w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-900 overflow-hidden" data-rbarwrap-id="ashok"><div class="h-full rounded-full bg-emerald-500 transition-all duration-700" data-rbar-id="ashok" style="width:0%"></div></div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="flex-1 p-3.5 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 flex flex-col justify-between gap-2.5 shadow-sm">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <span class="font-heading font-black text-xs uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-1.5"><i class="fa-solid fa-screwdriver-wrench text-amber-500"></i> Quick Self-Fix Guides</span>
-                            <div id="rosterSelfFixTabs" class="flex flex-wrap items-center gap-1"></div>
+                    <div class="flex-1 min-h-0 p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 flex flex-col justify-between gap-3 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 shrink-0">
+                            <span class="font-heading font-black text-[13px] uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-2"><i class="fa-solid fa-screwdriver-wrench text-amber-500"></i> Quick Self-Fix Guides</span>
+                            <div id="rosterSelfFixTabs" class="flex flex-wrap items-center gap-1.5"></div>
                         </div>
-                        <div id="rosterSelfFixViewer" class="flex-1 p-3 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 flex flex-col justify-between gap-2 text-xs"></div>
+                        <div id="rosterSelfFixViewer" class="flex-1 min-h-0 p-4 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 flex flex-col justify-between gap-2.5 text-sm overflow-y-auto custom-scroll"></div>
                     </div>
                 </div>
 
-                <div class="lg:col-span-5 flex flex-col justify-between gap-3">
-                    <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 shadow-sm flex flex-col gap-2.5">
+                <div class="lg:col-span-5 flex flex-col gap-3.5 min-h-0">
+                    <div class="p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 shadow-sm flex flex-col gap-3 shrink-0">
                         <div class="flex items-center justify-between gap-2">
-                            <div class="flex items-center gap-2"><div class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xs"><i class="fa-solid fa-satellite-dish"></i></div><h3 class="font-heading font-black text-xs uppercase tracking-wider text-slate-700 dark:text-slate-200">Infrastructure Status</h3></div>
+                            <div class="flex items-center gap-2"><div class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-sm"><i class="fa-solid fa-satellite-dish"></i></div><h3 class="font-heading font-black text-[13px] uppercase tracking-wider text-slate-700 dark:text-slate-200">Infrastructure Status</h3></div>
                             <div class="flex items-center gap-1.5">
-                                <button type="button" onclick="refreshRosterTab()" class="px-2 py-0.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[9.5px] font-bold text-slate-500 hover:text-amber-600 transition" title="Refresh Status & Bulletins"><i id="rosterSyncIcon" class="fa-solid fa-rotate-right"></i></button>
-                                <button type="button" onclick="copyRosterSystemHealth()" class="px-2 py-0.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[9.5px] font-bold text-slate-500 hover:text-amber-600 transition" title="Copy Health Summary"><i class="fa-regular fa-copy"></i></button>
-                                <span id="rosterHealthBadge" class="text-[9.5px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">Live</span>
+                                <button type="button" onclick="refreshRosterTab()" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10.5px] font-bold text-slate-500 hover:text-amber-600 transition" title="Refresh Status & Bulletins"><i id="rosterSyncIcon" class="fa-solid fa-rotate-right"></i></button>
+                                <button type="button" onclick="copyRosterSystemHealth()" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10.5px] font-bold text-slate-500 hover:text-amber-600 transition" title="Copy Health Summary"><i class="fa-regular fa-copy"></i></button>
+                                <span id="rosterHealthBadge" class="text-[10.5px] font-mono font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">Live</span>
                             </div>
                         </div>
-                        <div id="rosterSystemGrid" class="grid grid-cols-2 gap-2 text-xs">
+                        <div id="rosterSystemGrid" class="grid grid-cols-2 gap-2.5 text-[13px]">
                             <div class="col-span-2 p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-slate-400 flex items-center gap-2"><i class="fa-solid fa-circle-notch fa-spin"></i> Checking systems...</div>
                         </div>
                     </div>
 
-                    <div class="flex-1 p-3.5 rounded-2xl bg-white dark:bg-slate-800/45 border border-slate-200/90 dark:border-slate-800 shadow-sm flex flex-col gap-2.5">
-                        <div class="flex items-center justify-between gap-2">
-                            <div class="flex items-center gap-2"><div class="w-7 h-7 rounded-lg bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xs"><i class="fa-solid fa-bullhorn"></i></div><h3 class="font-heading font-black text-xs uppercase tracking-wider text-slate-700 dark:text-slate-200">IT Bulletins</h3></div>
-                            <div class="flex bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200/70 dark:border-slate-700 text-[10px] font-bold">
-                                <button type="button" onclick="filterRosterBulletins('all')" id="rbf-all" class="rbf-btn px-2 py-0.5 rounded bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-sm">All</button>
-                                <button type="button" onclick="filterRosterBulletins('alert')" id="rbf-alert" class="rbf-btn px-2 py-0.5 rounded text-slate-500">Alerts</button>
-                                <button type="button" onclick="filterRosterBulletins('maintenance')" id="rbf-maint" class="rbf-btn px-2 py-0.5 rounded text-slate-500">Maint</button>
+                    <div class="flex-1 min-h-0 p-4 rounded-2xl bg-white dark:bg-slate-800/45 border border-slate-200/90 dark:border-slate-800 shadow-sm flex flex-col gap-3">
+                        <div class="flex items-center justify-between gap-2 shrink-0">
+                            <div class="flex items-center gap-2"><div class="w-8 h-8 rounded-lg bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center text-sm"><i class="fa-solid fa-bullhorn"></i></div><h3 class="font-heading font-black text-[13px] uppercase tracking-wider text-slate-700 dark:text-slate-200">IT Bulletins</h3></div>
+                            <div class="flex bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200/70 dark:border-slate-700 text-[11px] font-bold">
+                                <button type="button" onclick="filterRosterBulletins('all')" id="rbf-all" class="rbf-btn px-2.5 py-0.5 rounded bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-sm">All</button>
+                                <button type="button" onclick="filterRosterBulletins('alert')" id="rbf-alert" class="rbf-btn px-2.5 py-0.5 rounded text-slate-500">Alerts</button>
+                                <button type="button" onclick="filterRosterBulletins('maintenance')" id="rbf-maint" class="rbf-btn px-2.5 py-0.5 rounded text-slate-500">Maint</button>
                             </div>
                         </div>
-                        <div id="rosterBulletinsList" class="max-h-[195px] 2xl:max-h-[225px] overflow-y-auto custom-scroll pr-1 flex flex-col gap-2 text-xs">
-                            <p class="text-slate-400 text-[11px]">Loading bulletins...</p>
+                        <div id="rosterBulletinsList" class="lg:h-0 flex-1 max-h-[260px] lg:max-h-none overflow-y-auto custom-scroll pr-1 flex flex-col gap-2.5 text-[13px]">
+                            <p class="text-slate-400 text-xs">Loading bulletins...</p>
                         </div>
                     </div>
 
-                    <div class="p-3.5 rounded-2xl bg-gradient-to-br from-amber-500 via-orange-500 to-amber-600 text-white shadow-md flex items-center justify-between gap-3">
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-500 via-orange-500 to-amber-600 text-white shadow-md flex items-center justify-between gap-3 shrink-0">
                         <div class="min-w-0">
-                            <span class="text-[9px] font-mono uppercase tracking-widest text-amber-100 block">Still Need Assistance?</span>
-                            <h5 class="font-heading font-black text-sm leading-tight truncate">Raise a Ticket or Read IT SOPs</h5>
+                            <span class="text-[10px] font-mono uppercase tracking-widest text-amber-100 block">Still Need Assistance?</span>
+                            <h5 class="font-heading font-black text-[15px] leading-tight truncate">Raise a Ticket or Read IT SOPs</h5>
                         </div>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            <button type="button" onclick="switchMode('raise')" class="px-3 py-2 rounded-xl bg-white text-amber-700 hover:bg-amber-50 font-extrabold text-xs shadow-sm transition active:scale-95">Raise Ticket</button>
-                            <button type="button" onclick="openSubApp('training-and-policies-center.html', 'Training Center')" class="px-3 py-2 rounded-xl bg-black/20 hover:bg-black/30 text-white font-bold text-xs transition active:scale-95">SOPs</button>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" onclick="switchMode('raise')" class="px-3.5 py-2 rounded-xl bg-white text-amber-700 hover:bg-amber-50 font-extrabold text-xs shadow-sm transition active:scale-95">Raise Ticket</button>
+                            <button type="button" onclick="openSubApp('training-and-policies-center.html', 'Training Center')" class="px-3.5 py-2 rounded-xl bg-black/20 hover:bg-black/30 text-white font-bold text-xs transition active:scale-95">SOPs</button>
                         </div>
                     </div>
                 </div>
@@ -602,7 +559,62 @@
             </div>
         </div>
 
-        <div id="toastBar" class="pointer-events-none opacity-0 translate-y-6 absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-2xl border border-slate-700 dark:border-slate-200 flex items-center gap-2.5 text-xs font-bold z-50">
+        <!-- FLOATING TICKET TRACKER POPUP (Zero Modal Resize!) -->
+        <div id="trackModalOverlay" onclick="if(event.target === this) closeTrackModal()"
+             class="hidden absolute inset-0 z-[80] bg-slate-950/60 backdrop-blur-sm items-center justify-center p-4">
+            <div onclick="event.stopPropagation()"
+                 class="w-full max-w-2xl max-h-[84%] bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden flex flex-col">
+                <div class="h-1 w-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-400 shrink-0"></div>
+                <div class="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 bg-slate-50 dark:bg-slate-800/60 shrink-0">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center text-sm"><i class="fa-solid fa-satellite-dish"></i></span>
+                        <div>
+                            <h3 class="font-heading font-black text-sm text-slate-900 dark:text-white leading-tight">Live Ticket Status Lookup</h3>
+                            <span class="text-[10px] font-mono text-slate-400">Search by Ticket ID, Name, Asset ID, or PF Code</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="refreshTrackCache()" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:border-amber-400 transition flex items-center gap-1.5">
+                            <i id="trackRefreshIcon" class="fa-solid fa-rotate-right text-[10px]"></i> Refresh
+                        </button>
+                        <button type="button" onclick="closeTrackModal()" class="w-8 h-8 rounded-full bg-slate-200/70 hover:bg-rose-50 hover:text-rose-600 dark:bg-slate-800 text-slate-400 flex items-center justify-center transition"><i class="fa-solid fa-xmark text-xs"></i></button>
+                    </div>
+                </div>
+
+                <div class="p-4 sm:p-5 flex-1 min-h-0 flex flex-col gap-3.5 overflow-hidden">
+                    <div class="flex gap-2 shrink-0">
+                        <input type="text" id="trackQuery" onkeydown="if(event.key==='Enter'){event.preventDefault();runTicketTrack();}" placeholder="e.g. NOD-PRD-012, Vikas Rawat, or P-261221-..."
+                               class="flex-1 h-10 px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-800 dark:text-white outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20">
+                        <button type="button" id="trackBtn" onclick="runTicketTrack()"
+                                class="px-5 h-10 rounded-xl bg-amber-600 hover:bg-orange-600 text-white text-xs font-bold shadow-md transition active:scale-95 flex items-center gap-1.5 shrink-0">
+                            <i class="fa-solid fa-magnifying-glass text-[11px]"></i> Check
+                        </button>
+                    </div>
+
+                    <div id="trackStatsRow" class="hidden flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200/70 dark:border-slate-800 shrink-0">
+                        <div class="flex items-center gap-1.5 text-[11px] font-mono font-bold">
+                            <span class="px-2 py-0.5 rounded-lg bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-500/30">Open: <strong id="tc-open">0</strong></span>
+                            <span class="px-2 py-0.5 rounded-lg bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30">Progress: <strong id="tc-prog">0</strong></span>
+                            <span class="px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30">Resolved: <strong id="tc-res">0</strong></span>
+                        </div>
+                        <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-[11px] font-bold">
+                            <button type="button" id="tf-all" onclick="setTrackFilter('all')" class="tf-btn px-2.5 py-0.5 rounded-lg bg-white dark:bg-slate-700 text-slate-800 dark:text-white shadow-sm">All</button>
+                            <button type="button" id="tf-open" onclick="setTrackFilter('open')" class="tf-btn px-2.5 py-0.5 rounded-lg text-slate-500">Open</button>
+                            <button type="button" id="tf-progress" onclick="setTrackFilter('progress')" class="tf-btn px-2.5 py-0.5 rounded-lg text-slate-500">In Progress</button>
+                            <button type="button" id="tf-resolved" onclick="setTrackFilter('resolved')" class="tf-btn px-2.5 py-0.5 rounded-lg text-slate-500">Resolved</button>
+                        </div>
+                    </div>
+
+                    <div id="trackResults" class="flex-1 min-h-0 overflow-y-auto custom-scroll pr-1 flex flex-col gap-2.5">
+                        <div class="py-10 text-center text-slate-400 text-xs border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">
+                            Enter a Name, Asset ID, PF Code, or Ticket ID above to check live status.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="toastBar" class="pointer-events-none opacity-0 translate-y-6 absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-2xl border border-slate-700 dark:border-slate-200 flex items-center gap-2.5 text-xs font-bold z-[90]">
             <i id="toastIcon" class="fa-solid fa-circle-exclamation text-rose-400"></i>
             <span id="toastMsg">Message</span>
         </div>
@@ -641,7 +653,7 @@
             const raw = window.PBL_IT_SHIFTS || {
                 vikas: { name: "Vikas Rawat", location: "All",   role: "IT Head",                start: 9.5,  end: 17.5,  days: [1, 2, 3, 4, 5],    startLbl: "9:30 AM", endLbl: "5:30 PM", phone: "+91 9911958778", email: "vik24x7@gmail.com" },
                 anil:  { name: "Anil Singh",  location: "Noida", role: "Networking & Security",  start: 8.0,  end: 15.75, days: [1, 2, 3, 4, 5],    startLbl: "8:00 AM", endLbl: "3:45 PM", phone: "+91 9871118774", email: "kaintura.singh22@gmail.com" },
-                ashok: { name: "Ashok Singh", location: "Noida", role: "Hardware & Peripherals", start: 14.5, end: 21.5,  days: [1, 2, 3, 4, 5, 6], startLbl: "2:30 PM", endLbl: "9:30 PM", phone: "+91 7210903753", email: "as1704510@gmail.com" }
+                ashok: { name: "Ashok Singh", location: "Noida", role: "Hardware & Peripherals", start: 14.25, end: 21.5, satStart: 8.5, satEnd: 16.5, days: [1, 2, 3, 4, 5, 6], startLbl: "2:15 PM", endLbl: "9:30 PM", satStartLbl: "8:30 AM", satEndLbl: "4:30 PM", phone: "+91 7210903753", email: "as1704510@gmail.com" }
             };
             return Object.values(raw).filter(e => {
                 const loc = String(e.location || '').toLowerCase();
@@ -1025,7 +1037,12 @@
             } else if (dow === 0) {
                 mode = 'off'; text = 'Sunday Off Queue';
             } else {
-                const currentlyActive = allShifts.filter(s => s.days.includes(dow) && cur >= s.start && cur <= s.end);
+                const currentlyActive = allShifts.filter(s => {
+                    if (!s.days.includes(dow)) return false;
+                    const st = (dow === 6 && s.satStart !== undefined) ? s.satStart : s.start;
+                    const en = (dow === 6 && s.satEnd !== undefined) ? s.satEnd : s.end;
+                    return cur >= st && cur <= en;
+                });
                 const floorActive = currentlyActive.filter(s => !isHead(s));
                 const headObj = currentlyActive.find(s => isHead(s));
                 headAvailable = !!headObj;
@@ -1178,32 +1195,25 @@
             }
         }
 
-        // Mode Switcher (Raise | Track | Roster & Health)
+        // Mode Switcher (Raise Ticket | Roster & Health)
         function switchMode(mode) {
             const raiseBtn = document.getElementById('tab-raise');
-            const trackBtn = document.getElementById('tab-track');
             const rosterBtn = document.getElementById('tab-roster');
             const form = document.getElementById('ticketForm');
             const receipt = document.getElementById('receiptView');
-            const track = document.getElementById('trackView');
             const roster = document.getElementById('rosterView');
             const ribbon = document.getElementById('progressRibbon');
 
-            const act = 'px-3 py-1.5 rounded-lg transition-all bg-white dark:bg-slate-700 text-amber-600 dark:text-amber-300 shadow-sm flex items-center gap-1.5';
-            const inact = 'px-3 py-1.5 rounded-lg transition-all text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white flex items-center gap-1.5';
+            const act = 'px-3.5 py-1.5 rounded-lg transition-all bg-white dark:bg-slate-700 text-amber-600 dark:text-amber-300 shadow-sm flex items-center gap-1.5';
+            const inact = 'px-3.5 py-1.5 rounded-lg transition-all text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white flex items-center gap-1.5';
 
-            [raiseBtn, trackBtn, rosterBtn].forEach(b => { if (b) b.className = inact; });
+            [raiseBtn, rosterBtn].forEach(b => { if (b) b.className = inact; });
             if (form) form.classList.add('hidden');
             if (receipt) receipt.classList.add('hidden');
-            if (track) track.classList.add('hidden');
             if (roster) { roster.classList.add('hidden'); roster.classList.remove('grid'); }
             if (ribbon) ribbon.classList.add('hidden');
 
-            if (mode === 'track') {
-                if (trackBtn) trackBtn.className = act;
-                if (track) track.classList.remove('hidden');
-                setTimeout(() => document.getElementById('trackQuery')?.focus(), 80);
-            } else if (mode === 'roster') {
+            if (mode === 'roster') {
                 if (rosterBtn) rosterBtn.className = act;
                 if (roster) { roster.classList.remove('hidden'); roster.classList.add('grid'); }
                 updateRosterDutyCards();
@@ -1211,7 +1221,26 @@
                 if (raiseBtn) raiseBtn.className = act;
                 if (ribbon) ribbon.classList.remove('hidden');
                 if (form) form.classList.remove('hidden');
+                if (mode === 'track') openTrackModal();
             }
+        }
+
+        function openTrackModal(prefillQuery = '') {
+            const ov = document.getElementById('trackModalOverlay');
+            const inp = document.getElementById('trackQuery');
+            if (!ov) return;
+            ov.classList.remove('hidden'); ov.classList.add('flex');
+            if (prefillQuery) {
+                runTicketTrack(prefillQuery, false);
+            } else {
+                setTimeout(() => inp?.focus(), 60);
+            }
+        }
+
+        function closeTrackModal() {
+            const ov = document.getElementById('trackModalOverlay');
+            if (!ov) return;
+            ov.classList.add('hidden'); ov.classList.remove('flex');
         }
 
         async function refreshTrackCache() {
@@ -1332,8 +1361,7 @@
         }
 
         function trackJustSubmitted() {
-            switchMode('track');
-            if (lastSubmittedRefId) runTicketTrack(lastSubmittedRefId, false);
+            openTrackModal(lastSubmittedRefId || '');
         }
 
         function setActivePrefixBtn(activePrefix = '') {
@@ -1612,8 +1640,8 @@
             if (!tabsEl) return;
             tabsEl.innerHTML = ROSTER_SELF_FIXES.map((fix, idx) => `
                 <button type="button" onclick="selectRosterFix(${idx})"
-                        class="px-2 py-1 rounded-lg text-[10.5px] font-bold transition flex items-center gap-1.5 ${idx === activeRosterFixIdx ? 'bg-amber-600 text-white shadow-sm' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-amber-400'}">
-                    <i class="${idx === activeRosterFixIdx ? fix.icon.replace(/text-\S+/, 'text-white') : fix.icon} text-[10px]"></i>
+                        class="px-2.5 py-1 rounded-lg text-[11.5px] font-bold transition flex items-center gap-1.5 ${idx === activeRosterFixIdx ? 'bg-amber-600 text-white shadow-sm' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-amber-400'}">
+                    <i class="${idx === activeRosterFixIdx ? fix.icon.replace(/text-\S+/, 'text-white') : fix.icon} text-[11px]"></i>
                     <span>${escHtml(fix.key)}</span>
                 </button>`).join('');
             renderRosterSelfFixViewer();
@@ -1630,14 +1658,14 @@
             if (!viewer || !fix) return;
             viewer.innerHTML = `
                 <div>
-                    <div class="flex items-center gap-2 mb-1.5"><i class="${fix.icon} text-sm"></i><h4 class="font-heading font-bold text-[13px] text-slate-800 dark:text-white">${escHtml(fix.title)}</h4></div>
-                    <ul class="space-y-1 text-[11.5px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                        ${fix.steps.map(s => `<li class="flex items-start gap-2"><i class="fa-solid fa-angle-right text-amber-500 mt-1 text-[10px] shrink-0"></i><span>${escHtml(s)}</span></li>`).join('')}
+                    <div class="flex items-center gap-2 mb-2"><i class="${fix.icon} text-base"></i><h4 class="font-heading font-bold text-[15px] text-slate-800 dark:text-white">${escHtml(fix.title)}</h4></div>
+                    <ul class="space-y-1.5 text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                        ${fix.steps.map(s => `<li class="flex items-start gap-2"><i class="fa-solid fa-angle-right text-amber-500 mt-1 text-[11px] shrink-0"></i><span>${escHtml(s)}</span></li>`).join('')}
                     </ul>
                 </div>
-                <div class="pt-1.5 border-t border-slate-100 dark:border-slate-700/60 flex items-center justify-between">
-                    <span class="text-[10px] font-mono text-slate-400">Try these steps before logging a ticket</span>
-                    <button type="button" onclick="switchMode('raise')" class="text-[11px] font-bold text-amber-700 dark:text-amber-400 hover:underline">Still stuck? Raise Ticket →</button>
+                <div class="pt-2 border-t border-slate-100 dark:border-slate-700/60 flex items-center justify-between">
+                    <span class="text-[11px] font-mono text-slate-400">Try these steps before logging a ticket</span>
+                    <button type="button" onclick="switchMode('raise')" class="text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline">Still stuck? Raise Ticket →</button>
                 </div>`;
         }
 
@@ -1656,7 +1684,7 @@
             const src = window.PBL_IT_SHIFTS || {
                 vikas: { start: 9.5, end: 17.5, days: [1, 2, 3, 4, 5], startLbl: '9:30 AM', endLbl: '5:30 PM' },
                 anil:  { start: 8.0, end: 15.75, days: [1, 2, 3, 4, 5], startLbl: '8:00 AM', endLbl: '3:45 PM' },
-                ashok: { start: 14.5, end: 21.5, days: [1, 2, 3, 4, 5, 6], startLbl: '2:30 PM', endLbl: '9:30 PM' }
+                ashok: { start: 14.25, end: 21.5, satStart: 8.5, satEnd: 16.5, days: [1, 2, 3, 4, 5, 6], startLbl: '2:15 PM', endLbl: '9:30 PM', satStartLbl: '8:30 AM', satEndLbl: '4:30 PM' }
             };
             const map = { vikas: src.vikas, anil: src.anil, ashok: src.ashok };
             let activeCount = 0;
@@ -1667,26 +1695,33 @@
                 const barWrap = document.querySelector(`[data-rbarwrap-id="${id}"]`);
                 const bar = document.querySelector(`[data-rbar-id="${id}"]`);
                 if (!badge || !sh) return;
+
+                const isSatCustom = dow === 6 && sh.satStart !== undefined;
+                const shStart = isSatCustom ? sh.satStart : sh.start;
+                const shEnd = isSatCustom ? sh.satEnd : sh.end;
+                const shStartLbl = isSatCustom ? (sh.satStartLbl || '8:30 AM') : sh.startLbl;
+                const shEndLbl = isSatCustom ? (sh.satEndLbl || '4:30 PM') : sh.endLbl;
+
                 if (isHol) {
                     badge.className = 'roster-badge px-2 py-0.5 rounded-full text-[8.5px] font-mono font-black uppercase shrink-0 bg-purple-50 text-purple-600 border border-purple-200 dark:bg-purple-500/15 dark:text-purple-300';
                     badge.textContent = 'HOLIDAY'; if (meta) meta.textContent = 'Gazetted Holiday'; if (barWrap) barWrap.classList.add('hidden');
                 } else if (!sh.days.includes(dow)) {
                     badge.className = 'roster-badge px-2 py-0.5 rounded-full text-[8.5px] font-mono font-black uppercase shrink-0 bg-slate-100 text-slate-500 border border-slate-200 dark:bg-slate-800 dark:text-slate-400';
                     badge.textContent = 'WEEKEND OFF'; if (meta) meta.textContent = dow === 0 ? 'Sunday Off' : 'Sat Off (Mon–Fri)'; if (barWrap) barWrap.classList.add('hidden');
-                } else if (cur >= sh.start && cur <= sh.end) {
+                } else if (cur >= shStart && cur <= shEnd) {
                     activeCount++;
-                    const pct = Math.min(100, Math.max(4, Math.round(((cur - sh.start) / (sh.end - sh.start)) * 100)));
-                    const rem = Math.max(1, Math.round((sh.end - cur) * 60));
+                    const pct = Math.min(100, Math.max(4, Math.round(((cur - shStart) / (shEnd - shStart)) * 100)));
+                    const rem = Math.max(1, Math.round((shEnd - cur) * 60));
                     badge.className = 'roster-badge px-2 py-0.5 rounded-full text-[8.5px] font-mono font-black uppercase shrink-0 bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-400';
                     badge.textContent = '● ON DUTY';
                     if (meta) meta.textContent = `Ends ${Math.floor(rem / 60) > 0 ? Math.floor(rem / 60) + 'h ' : ''}${rem % 60}m`;
                     if (barWrap && bar) { barWrap.classList.remove('hidden'); bar.style.width = `${pct}%`; }
-                } else if (cur < sh.start) {
+                } else if (cur < shStart) {
                     badge.className = 'roster-badge px-2 py-0.5 rounded-full text-[8.5px] font-mono font-black uppercase shrink-0 bg-sky-50 text-sky-600 border border-sky-200 dark:bg-sky-500/15 dark:text-sky-300';
-                    badge.textContent = 'UPCOMING'; if (meta) meta.textContent = `Starts ${sh.startLbl}`; if (barWrap) barWrap.classList.add('hidden');
+                    badge.textContent = 'UPCOMING'; if (meta) meta.textContent = `Starts ${shStartLbl}`; if (barWrap) barWrap.classList.add('hidden');
                 } else {
                     badge.className = 'roster-badge px-2 py-0.5 rounded-full text-[8.5px] font-mono font-black uppercase shrink-0 bg-slate-100 text-slate-500 border border-slate-200 dark:bg-slate-800 dark:text-slate-400';
-                    badge.textContent = 'OFF DUTY'; if (meta) meta.textContent = `Ended ${sh.endLbl}`; if (barWrap) barWrap.classList.add('hidden');
+                    badge.textContent = 'OFF DUTY'; if (meta) meta.textContent = `Ended ${shEndLbl}`; if (barWrap) barWrap.classList.add('hidden');
                 }
             });
 
@@ -2041,8 +2076,10 @@
             if (e.key === 'Escape') {
                 const empDrop = document.getElementById('dropdown');
                 const assetDrop = document.getElementById('assetDropdown');
+                const trackOv = document.getElementById('trackModalOverlay');
                 if (empDrop && !empDrop.classList.contains('hidden')) { empDrop.classList.add('hidden'); return; }
                 if (assetDrop && !assetDrop.classList.contains('hidden')) { assetDrop.classList.add('hidden'); return; }
+                if (trackOv && !trackOv.classList.contains('hidden')) { closeTrackModal(); return; }
                 closeModalWindow();
             }
         });
